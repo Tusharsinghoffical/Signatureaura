@@ -383,6 +383,22 @@ export const SAMPLE_PROPERTIES: Property[] = [
         caption: 'Grand society entrance gate & landscaped arrival driveway'
       },
       {
+        url: '/assets/aistudio/Under-Construction_Residential_Building_03baacab.jpeg',
+        caption: 'Active RCC superstructure elevation & full perimeter safety scaffolding at Sus-Balewadi site'
+      },
+      {
+        url: '/assets/aistudio/RCC_Steel_Reinforcement_Workers_9f02dc24.jpeg',
+        caption: 'TMT steel reinforcement tying & structural slab preparation'
+      },
+      {
+        url: '/assets/aistudio/Civil_Engineer___Site_Inspection_aaea9e8b.jpeg',
+        caption: 'Senior civil engineer conducting on-site structural & concrete quality audit'
+      },
+      {
+        url: '/assets/aistudio/Scaffolding___Exterior_Plastering_5cc96a00.jpeg',
+        caption: 'Double-coat exterior waterproof plastering & elevation profiling'
+      },
+      {
         url: '/assets/projects/aura-amenity-pool.jpg',
         caption: 'Clubhouse leisure swimming pool and sundeck'
       }
@@ -470,6 +486,22 @@ export const SAMPLE_PROPERTIES: Property[] = [
         caption: 'Bougainvillea landscaped podium garden & paved driveway'
       },
       {
+        url: '/assets/aistudio/IMG-20261116-WA0014_78fd81ee.jpg',
+        caption: 'Panvel tower superstructure casting & perimeter safety scaffolding milestone'
+      },
+      {
+        url: '/assets/aistudio/Exterior_Plastering___Building_Structure_1a3b7057.jpeg',
+        caption: 'Twin wing exterior plastering & weather-shield architectural primer coat'
+      },
+      {
+        url: '/assets/aistudio/RCC_Slab_Reinforcement___Electrical_Conduits_e0eb8e67.jpeg',
+        caption: 'Slab reinforcement steel mesh & concealed electrical conduit laying'
+      },
+      {
+        url: '/assets/aistudio/Plumbing___MEP_Installation_dc3058f5.jpeg',
+        caption: 'Concealed MEP plumbing lines & wall grooving quality check'
+      },
+      {
         url: '/assets/projects/aura-amenity-pool.jpg',
         caption: 'Society swimming pool and fitness leisure zone'
       }
@@ -555,6 +587,22 @@ export const SAMPLE_PROPERTIES: Property[] = [
       {
         url: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80',
         caption: 'Modern modular kitchen and dining space with granite countertops'
+      },
+      {
+        url: '/assets/aistudio/Indian_Workers___Brick_Masonry_7ecf27e6.jpeg',
+        caption: 'Precision red clay brick masonry & internal partition construction at Gangapur Road'
+      },
+      {
+        url: '/assets/aistudio/Electrical_Conduit_Installation_a884ec25.jpeg',
+        caption: 'Concealed FRLS electrical conduit chasing & ceiling wiring layout'
+      },
+      {
+        url: '/assets/aistudio/Scaffolding___Exterior_Plastering_5cc96a00.jpeg',
+        caption: 'Exterior double-coat plastering & balcony parapet finishing'
+      },
+      {
+        url: '/assets/aistudio/Civil_Engineer___Site_Inspection_aaea9e8b.jpeg',
+        caption: 'On-site engineering inspection & MahaRERA structural verification'
       },
       {
         url: '/assets/projects/aura-amenity-pool.jpg',

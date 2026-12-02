@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { 
   Building, 
@@ -14,7 +15,12 @@ import {
   Sparkles,
   Trash2,
   Bookmark,
-  CheckCircle2
+  CheckCircle2,
+  HardHat,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Expand
 } from 'lucide-react';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
@@ -24,6 +30,114 @@ import PropertyCard from '@/components/properties/PropertyCard';
 import PropertyFilters, { FilterState, LUXURY_AMENITIES } from '@/components/properties/PropertyFilters';
 import { SAMPLE_PROPERTIES } from '@/lib/data/sample-data';
 import { Property } from '@/types/real-estate';
+
+interface ConstructionPhoto {
+  id: string;
+  url: string;
+  title: string;
+  stage: string;
+  location: 'Pune' | 'Panvel, Mumbai' | 'Nashik';
+  siteName: string;
+}
+
+const CONSTRUCTION_GALLERY: ConstructionPhoto[] = [
+  {
+    id: 'con-1',
+    url: '/assets/aistudio/Under-Construction_Residential_Building_03baacab.jpeg',
+    title: 'Multi-Storey RCC Superstructure & Scaffolding',
+    stage: 'RCC Superstructure',
+    location: 'Pune',
+    siteName: 'Baner-Sus, Pune'
+  },
+  {
+    id: 'con-2',
+    url: '/assets/aistudio/IMG-20261116-WA0067_7b815992.jpg',
+    title: 'Active Tower Construction with Safety Netting & Crane',
+    stage: 'Tower Elevation',
+    location: 'Pune',
+    siteName: 'Sus-Balewadi, Pune'
+  },
+  {
+    id: 'con-3',
+    url: '/assets/aistudio/IMG-20261116-WA0014_78fd81ee.jpg',
+    title: 'High-Rise Wing RCC Slab Casting & Tower Crane',
+    stage: 'High-Rise Casting',
+    location: 'Panvel, Mumbai',
+    siteName: 'New Panvel, Mumbai'
+  },
+  {
+    id: 'con-4',
+    url: '/assets/aistudio/lJXkgFsTot5Gz6J1N5znEaXgWoJU_Z2qxXqvOJwSG_HIcgsngImunx6rv_URMrxbZxYqSBTzeMzdRPza3rdSKjQaO_PtISE-KuBcZGiQosR-JFCDTvrx_qkldgJIHSf8SZnQXX5vGmA6lBP1yZu8chtzrn6vA4udlW-pYvK7e3B5-McTU1Jfrhlo6De7R0Bt_86163b9b.jpeg',
+    title: 'Tower Crane Concrete Bucket Hoisting & Upper Slab Pour',
+    stage: 'Concrete Pouring',
+    location: 'Panvel, Mumbai',
+    siteName: 'Panvel Expressway, Mumbai'
+  },
+  {
+    id: 'con-5',
+    url: '/assets/aistudio/Exterior_Plastering___Building_Structure_1a3b7057.jpeg',
+    title: 'Twin Wing Exterior Plastering & Architectural Primer',
+    stage: 'Exterior Finishing',
+    location: 'Pune',
+    siteName: 'Baner-Sus, Pune'
+  },
+  {
+    id: 'con-6',
+    url: '/assets/aistudio/RCC_Steel_Reinforcement_Workers_9f02dc24.jpeg',
+    title: 'Mivan Formwork & High-Grade TMT Steel Reinforcement',
+    stage: 'Steel & Formwork',
+    location: 'Pune',
+    siteName: 'Sus-Balewadi, Pune'
+  },
+  {
+    id: 'con-7',
+    url: '/assets/aistudio/RCC_Slab_Reinforcement___Electrical_Conduits_e0eb8e67.jpeg',
+    title: 'RCC Deck Rebar Mesh & Concealed Electrical Conduits',
+    stage: 'Slab & Conduits',
+    location: 'Panvel, Mumbai',
+    siteName: 'New Panvel, Mumbai'
+  },
+  {
+    id: 'con-8',
+    url: '/assets/aistudio/Civil_Engineer___Site_Inspection_aaea9e8b.jpeg',
+    title: 'Senior Civil Engineer On-Site Structural Quality Audit',
+    stage: 'Quality Audit',
+    location: 'Nashik',
+    siteName: 'Gangapur Road, Nashik'
+  },
+  {
+    id: 'con-9',
+    url: '/assets/aistudio/Indian_Workers___Brick_Masonry_7ecf27e6.jpeg',
+    title: 'Precision Red Clay Brick Masonry & Partition Walls',
+    stage: 'Brick Masonry',
+    location: 'Nashik',
+    siteName: 'Gangapur Road, Nashik'
+  },
+  {
+    id: 'con-10',
+    url: '/assets/aistudio/Scaffolding___Exterior_Plastering_5cc96a00.jpeg',
+    title: 'Double-Coat Waterproof Exterior Plastering & Balconies',
+    stage: 'Waterproof Plaster',
+    location: 'Nashik',
+    siteName: 'Gangapur Road, Nashik'
+  },
+  {
+    id: 'con-11',
+    url: '/assets/aistudio/Electrical_Conduit_Installation_a884ec25.jpeg',
+    title: 'Concealed FRLS Electrical Conduit & Ceiling Piping',
+    stage: 'MEP & Electrical',
+    location: 'Pune',
+    siteName: 'Baner-Sus, Pune'
+  },
+  {
+    id: 'con-12',
+    url: '/assets/aistudio/Plumbing___MEP_Installation_dc3058f5.jpeg',
+    title: 'Internal Wall Grooving & Concealed Plumbing Alignment',
+    stage: 'Plumbing & MEP',
+    location: 'Panvel, Mumbai',
+    siteName: 'Panvel Expressway, Mumbai'
+  }
+];
 
 function getSavedSnapshot(): string {
   if (typeof window === 'undefined') return '[]';
@@ -54,6 +168,34 @@ function PropertiesContent() {
   const [properties] = useState<Property[]>(SAMPLE_PROPERTIES);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [activeTab, setActiveTab] = useState<'all' | 'saved'>(initialIsSaved ? 'saved' : 'all');
+  const [constructionCity, setConstructionCity] = useState<'All' | 'Pune' | 'Panvel, Mumbai' | 'Nashik'>('All');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const filteredConstructionPhotos = useMemo(() => {
+    if (constructionCity === 'All') return CONSTRUCTION_GALLERY;
+    return CONSTRUCTION_GALLERY.filter((item) => item.location === constructionCity);
+  }, [constructionCity]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % filteredConstructionPhotos.length
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + filteredConstructionPhotos.length) % filteredConstructionPhotos.length
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, filteredConstructionPhotos.length]);
 
   // Deep-linking: if URL contains ?item=slug or ?property=slug, navigate directly to residence
   useEffect(() => {
@@ -252,7 +394,7 @@ function PropertiesContent() {
               <p className="text-xs sm:text-sm text-[#777263] mt-1 max-w-2xl font-light leading-relaxed">
                 {activeTab === 'saved' 
                   ? 'Your private shortlisted portfolio. Heart residences to bookmark them for site visit bookings or partner consultation.'
-                  : 'Explore RERA-compliant trophy penthouses, heritage villas, and Grade-A commercial spaces across India.'}
+                  : 'Explore RERA-compliant residences with live on-site construction progress across Pune, Nashik, and Panvel, Mumbai.'}
               </p>
             </div>
 
@@ -264,10 +406,10 @@ function PropertiesContent() {
         </div>
 
         {/* =========================================================================
-            TOP VIEW SELECTOR: All Portfolio vs My Favorites
+            TOP VIEW SELECTOR: All Portfolio vs My Favorites + Jump to Construction
            ========================================================================= */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-2 border border-[#E2DCCB] rounded-2xl shadow-xs">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
@@ -279,7 +421,7 @@ function PropertiesContent() {
             >
               <Building2 className="w-4 h-4 text-[#C9A44C]" />
               <span>All Portfolio</span>
-              <span className="text-xs bg-white/20 text-stone-300 px-2 py-0.5 rounded-full font-mono">
+              <span className="text-xs bg-white/20 text-[#FAF9F4] px-2 py-0.5 rounded-full font-mono">
                 {properties.length}
               </span>
             </button>
@@ -289,23 +431,31 @@ function PropertiesContent() {
               onClick={() => setActiveTab('saved')}
               className={`touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] ${
                 activeTab === 'saved'
-                  ? 'bg-[#C9A44C] text-white shadow-xs font-semibold'
+                  ? 'bg-[#C9A44C] text-[#292719] shadow-xs font-semibold'
                   : 'text-[#777263] hover:text-[#302D22] hover:bg-[#FAF9F4]'
               }`}
             >
               <Heart className={`w-4 h-4 ${savedCount > 0 ? 'fill-red-500 text-red-500' : 'text-[#C9A44C]'}`} />
               <span>My Favorites</span>
-              <span className="text-xs bg-black/20 text-white px-2 py-0.5 rounded-full font-mono">
+              <span className="text-xs bg-black/15 px-2 py-0.5 rounded-full font-mono">
                 {savedCount}
               </span>
             </button>
+
+            <a
+              href="#construction-gallery"
+              className="touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] text-[#706028] hover:bg-[#F1EDE2]"
+            >
+              <HardHat className="w-4 h-4 text-[#C9A44C]" />
+              <span>Construction Gallery ({CONSTRUCTION_GALLERY.length})</span>
+            </a>
           </div>
 
           {activeTab === 'saved' && savedCount > 0 && (
             <button
               type="button"
               onClick={handleClearAllSaved}
-              className="touch-manipulation text-xs font-medium text-stone-500 hover:text-red-600 flex items-center gap-1 px-3 py-2 rounded-lg transition-colors min-h-[40px]"
+              className="touch-manipulation text-xs font-medium text-[#777263] hover:text-red-600 flex items-center gap-1 px-3 py-2 rounded-lg transition-colors min-h-[40px]"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear Saved Favorites</span>
@@ -345,12 +495,12 @@ function PropertiesContent() {
                 </div>
                 <h3 className="font-serif text-2xl text-[#302D22]">No Saved Favorites Yet</h3>
                 <p className="text-xs sm:text-sm text-[#777263] leading-relaxed font-light">
-                  You haven’t shortlisted any residences yet. Click the heart icon on any penthouse, villa, or commercial property to bookmark it here for direct partner consultation.
+                  You haven’t shortlisted any residences yet. Click the heart icon on any property to bookmark it here for direct partner consultation.
                 </p>
                 <div className="pt-2 flex justify-center">
                   <button
                     onClick={() => setActiveTab('all')}
-                    className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
+                    className="touch-manipulation bg-[#292719] hover:bg-[#706028] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
                   >
                     Browse Luxury Portfolio
                   </button>
@@ -368,7 +518,7 @@ function PropertiesContent() {
                 <div className="pt-2 flex justify-center gap-3">
                   <button
                     onClick={handleResetFilters}
-                    className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
+                    className="touch-manipulation bg-[#292719] hover:bg-[#706028] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
                   >
                     Reset All Filters
                   </button>
@@ -378,7 +528,166 @@ function PropertiesContent() {
           </div>
         )}
 
+        {/* =========================================================================
+            LIVE ON-SITE CONSTRUCTION PROGRESS & ENGINEERING GALLERY
+           ========================================================================= */}
+        <section
+          id="construction-gallery"
+          className="mt-16 pt-12 border-t border-[#E2DCCB] scroll-mt-24"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#706028] uppercase">
+                <HardHat className="w-4 h-4 text-[#C9A44C]" />
+                <span>On-Site Engineering Transparency</span>
+              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">
+                Live Construction Progress & Site Images
+              </h2>
+              <p className="text-xs sm:text-sm text-[#777263] max-w-2xl font-light leading-relaxed">
+                Real, unedited on-site photographs from our active residential developments across Pune, Panvel (Mumbai), and Nashik — documenting RCC superstructure, TMT reinforcement, masonry, exterior plastering, and MEP audits.
+              </p>
+            </div>
+
+            {/* Interactive Location Filter Bar */}
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F1EDE2] border border-[#E2DCCB] rounded-xl w-fit">
+              {(['All', 'Pune', 'Panvel, Mumbai', 'Nashik'] as const).map((city) => (
+                <button
+                  key={city}
+                  type="button"
+                  onClick={() => {
+                    setConstructionCity(city);
+                    setLightboxIndex(null);
+                  }}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 min-h-[38px] ${
+                    constructionCity === city
+                      ? 'bg-[#292719] text-[#FAF9F4] shadow-xs'
+                      : 'text-[#302D22] hover:bg-white/70'
+                  }`}
+                >
+                  {city === 'All' ? `All Sites (${CONSTRUCTION_GALLERY.length})` : city}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {filteredConstructionPhotos.map((photo, idx) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="group text-left bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#C9A44C]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292719]">
+                  <Image
+                    src={photo.url}
+                    alt={photo.title}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#292719]/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] text-[#FAF9F4]">
+                    <span className="font-medium truncate">{photo.stage}</span>
+                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#292719]/70 border border-[#C9A44C]/50 text-[#E5D18A] shrink-0">
+                      <Expand className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <h3 className="text-sm font-medium text-[#302D22] group-hover:text-[#706028] transition-colors leading-snug line-clamp-2">
+                    {photo.title}
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-xs text-[#777263]">
+                    <MapPin className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
+                    <span className="truncate">{photo.siteName}</span>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
       </main>
+
+      {/* Full-Screen Construction Photo Lightbox */}
+      {lightboxIndex !== null && filteredConstructionPhotos[lightboxIndex] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Construction site image viewer"
+          className="fixed inset-0 z-50 bg-[#1B1A10]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl bg-[#292719] border border-[#413D28] rounded-2xl overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5 border-b border-[#413D28]">
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-widest text-[#E5D18A] font-medium">
+                  {filteredConstructionPhotos[lightboxIndex].stage} · {filteredConstructionPhotos[lightboxIndex].siteName}
+                </p>
+                <h3 className="font-serif text-base sm:text-lg text-[#FAF9F4] truncate">
+                  {filteredConstructionPhotos[lightboxIndex].title}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-xs font-mono text-[#E5D18A]/80 tabular-nums">
+                  {lightboxIndex + 1} / {filteredConstructionPhotos.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Close image viewer"
+                  className="w-9 h-9 rounded-lg bg-[#363322] border border-[#413D28] text-[#FAF9F4] hover:text-[#E5D18A] flex items-center justify-center transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="relative aspect-[16/10] w-full bg-[#1B1A10]">
+              <Image
+                src={filteredConstructionPhotos[lightboxIndex].url}
+                alt={filteredConstructionPhotos[lightboxIndex].title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(
+                    (lightboxIndex - 1 + filteredConstructionPhotos.length) %
+                      filteredConstructionPhotos.length
+                  )
+                }
+                aria-label="Previous construction image"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#292719]/85 hover:bg-[#706028] border border-[#C9A44C]/50 text-[#FAF9F4] flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((lightboxIndex + 1) % filteredConstructionPhotos.length)
+                }
+                aria-label="Next construction image"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#292719]/85 hover:bg-[#706028] border border-[#C9A44C]/50 text-[#FAF9F4] flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
       <FloatingContactSystem />
