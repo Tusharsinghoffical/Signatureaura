@@ -224,7 +224,7 @@ function PropertiesContent() {
   const savedCount = savedIds.length;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col selection:bg-[#B99A63]/20">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col selection:bg-[#C9A44C]/20">
       <AnnouncementBar />
       <Navbar />
 
@@ -232,32 +232,32 @@ function PropertiesContent() {
         
         {/* Page Breadcrumbs & Header */}
         <div className="mb-6">
-          <div className="flex items-center gap-2 text-xs text-[#777777] mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#777263] mb-2">
             <span>Home</span>
             <span aria-hidden="true">/</span>
-            <span className="text-[#171717] font-medium">Properties Discovery</span>
+            <span className="text-[#302D22] font-medium">Properties Discovery</span>
             {activeTab === 'saved' && (
               <>
                 <span aria-hidden="true">/</span>
-                <span className="text-[#B99A63] font-semibold">Saved Favorites ({savedCount})</span>
+                <span className="text-[#C9A44C] font-semibold">Saved Favorites ({savedCount})</span>
               </>
             )}
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h1 className="font-serif text-3xl sm:text-4xl text-[#171717]">
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#302D22]">
                 {activeTab === 'saved' ? 'My Saved Favorites' : 'Luxury Real Estate Portfolio'}
               </h1>
-              <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-2xl font-light leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#777263] mt-1 max-w-2xl font-light leading-relaxed">
                 {activeTab === 'saved' 
                   ? 'Your private shortlisted portfolio. Heart residences to bookmark them for site visit bookings or partner consultation.'
                   : 'Explore RERA-compliant trophy penthouses, heritage villas, and Grade-A commercial spaces across India.'}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-stone-600 bg-white border border-[#E8E5DF] px-3 py-2 rounded-xl shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-[#B99A63]" />
+            <div className="flex items-center gap-2 text-xs text-[#777263] bg-white border border-[#E2DCCB] px-3 py-2 rounded-xl shadow-2xs">
+              <ShieldCheck className="w-4 h-4 text-[#C9A44C]" />
               <span>All Listings RERA Verified & Title Inspected</span>
             </div>
           </div>
@@ -266,18 +266,18 @@ function PropertiesContent() {
         {/* =========================================================================
             TOP VIEW SELECTOR: All Portfolio vs My Favorites
            ========================================================================= */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-2 border border-[#E8E5DF] rounded-2xl shadow-xs">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-2 border border-[#E2DCCB] rounded-2xl shadow-xs">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
               className={`touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] ${
                 activeTab === 'all'
-                  ? 'bg-[#171717] text-white shadow-xs font-semibold'
-                  : 'text-stone-600 hover:text-[#171717] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#292719] text-white shadow-xs font-semibold'
+                  : 'text-[#777263] hover:text-[#302D22] hover:bg-[#FAF9F4]'
               }`}
             >
-              <Building2 className="w-4 h-4 text-[#B99A63]" />
+              <Building2 className="w-4 h-4 text-[#C9A44C]" />
               <span>All Portfolio</span>
               <span className="text-xs bg-white/20 text-stone-300 px-2 py-0.5 rounded-full font-mono">
                 {properties.length}
@@ -289,11 +289,11 @@ function PropertiesContent() {
               onClick={() => setActiveTab('saved')}
               className={`touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] ${
                 activeTab === 'saved'
-                  ? 'bg-[#B99A63] text-white shadow-xs font-semibold'
-                  : 'text-stone-600 hover:text-[#171717] hover:bg-[#FAF9F5]'
+                  ? 'bg-[#C9A44C] text-white shadow-xs font-semibold'
+                  : 'text-[#777263] hover:text-[#302D22] hover:bg-[#FAF9F4]'
               }`}
             >
-              <Heart className={`w-4 h-4 ${savedCount > 0 ? 'fill-red-500 text-red-500' : 'text-[#B99A63]'}`} />
+              <Heart className={`w-4 h-4 ${savedCount > 0 ? 'fill-red-500 text-red-500' : 'text-[#C9A44C]'}`} />
               <span>My Favorites</span>
               <span className="text-xs bg-black/20 text-white px-2 py-0.5 rounded-full font-mono">
                 {savedCount}
@@ -337,20 +337,20 @@ function PropertiesContent() {
             ))}
           </div>
         ) : (
-          <div className="bg-white border border-[#E8E5DF] rounded-2xl p-8 sm:p-12 text-center max-w-lg mx-auto my-10 space-y-4 shadow-sm">
+          <div className="bg-white border border-[#E2DCCB] rounded-2xl p-8 sm:p-12 text-center max-w-lg mx-auto my-10 space-y-4 shadow-sm">
             {activeTab === 'saved' ? (
               <>
-                <div className="w-14 h-14 rounded-full bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mx-auto shadow-xs">
-                  <Bookmark className="w-6 h-6 text-[#B99A63]" />
+                <div className="w-14 h-14 rounded-full bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mx-auto shadow-xs">
+                  <Bookmark className="w-6 h-6 text-[#C9A44C]" />
                 </div>
-                <h3 className="font-serif text-2xl text-[#171717]">No Saved Favorites Yet</h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                <h3 className="font-serif text-2xl text-[#302D22]">No Saved Favorites Yet</h3>
+                <p className="text-xs sm:text-sm text-[#777263] leading-relaxed font-light">
                   You haven’t shortlisted any residences yet. Click the heart icon on any penthouse, villa, or commercial property to bookmark it here for direct partner consultation.
                 </p>
                 <div className="pt-2 flex justify-center">
                   <button
                     onClick={() => setActiveTab('all')}
-                    className="touch-manipulation bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
+                    className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
                   >
                     Browse Luxury Portfolio
                   </button>
@@ -358,17 +358,17 @@ function PropertiesContent() {
               </>
             ) : (
               <>
-                <div className="w-14 h-14 rounded-full bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mx-auto shadow-xs">
-                  <Search className="w-6 h-6 text-[#B99A63]" />
+                <div className="w-14 h-14 rounded-full bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mx-auto shadow-xs">
+                  <Search className="w-6 h-6 text-[#C9A44C]" />
                 </div>
-                <h3 className="font-serif text-2xl text-[#171717]">No Matching Residences Found</h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                <h3 className="font-serif text-2xl text-[#302D22]">No Matching Residences Found</h3>
+                <p className="text-xs sm:text-sm text-[#777263] leading-relaxed font-light">
                   We couldn’t find properties matching your price, BHK, or amenity criteria. Try resetting selected filters or ask our AI Property Assistant for off-market options.
                 </p>
                 <div className="pt-2 flex justify-center gap-3">
                   <button
                     onClick={handleResetFilters}
-                    className="touch-manipulation bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
+                    className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
                   >
                     Reset All Filters
                   </button>
@@ -389,10 +389,10 @@ function PropertiesContent() {
 export default function PropertiesPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#FAF9F5] flex items-center justify-center">
+      <div className="min-h-screen bg-[#FAF9F4] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <div className="w-8 h-8 border-2 border-[#171717] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-stone-600 uppercase tracking-widest font-mono">Loading Properties...</p>
+          <div className="w-8 h-8 border-2 border-[#292719] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs text-[#777263] uppercase tracking-widest font-mono">Loading Properties...</p>
         </div>
       </div>
     }>

@@ -157,7 +157,7 @@ export default function HomePage() {
   const featuredProperties = SAMPLE_PROPERTIES.filter(p => p.isFeatured).slice(0, 6);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col selection:bg-[#B99A63]/20">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col selection:bg-[#C9A44C]/20">
       
       {/* 1. Announcement Bar */}
       <AnnouncementBar />
@@ -170,7 +170,7 @@ export default function HomePage() {
         {/* =========================================================================
             3. HERO SECTION WITH EDITORIAL REAL ESTATE PHOTOGRAPHY & SEARCH
            ========================================================================= */}
-        <section className="relative min-h-[85vh] min-h-[85dvh] lg:min-h-[88vh] lg:min-h-[88dvh] flex items-center justify-center overflow-hidden bg-[#171717]">
+        <section className="relative min-h-[85vh] min-h-[85dvh] lg:min-h-[88vh] lg:min-h-[88dvh] flex items-center justify-center overflow-hidden bg-[#292719]">
           {/* Background Image with subtle cinematic dark overlay */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -187,20 +187,20 @@ export default function HomePage() {
               referrerPolicy="no-referrer"
             />
             {/* Elegant gradient overlay for text legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/40 to-[#171717]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#292719] via-[#292719]/45 to-[#292719]/65" />
           </div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-28 text-center flex flex-col items-center min-w-0">
             
             {/* Editorial kicker with SA Emblem */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-white/10 rounded-full border border-white/20 text-stone-200 text-xs tracking-widest uppercase mb-4 sm:mb-6 shadow-md">
-              <div className="relative w-7 h-7 sm:w-8 sm:h-8 shrink-0 drop-shadow-sm">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/10 rounded-full border border-white/20 text-stone-200 text-xs tracking-widest uppercase mb-4 sm:mb-6 shadow-md">
+              <div className="relative w-9 h-7 sm:w-10 sm:h-7 shrink-0 rounded-full bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-xs">
                 <Image
-                  src="/assets/branding/signature-aura-logo-official.png?v=20261105"
-                  alt="Signature Aura Developers Emblem"
+                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+                  alt="Signature Aura Developers"
                   fill
-                  sizes="32px"
-                  className="object-contain"
+                  sizes="40px"
+                  className="object-cover object-center"
                 />
               </div>
               <span className="font-medium tracking-wider">Curated Indian Luxury Real Estate</span>
@@ -209,7 +209,7 @@ export default function HomePage() {
             {/* Headline with fluid clamp typography */}
             <h1 className="font-serif text-[clamp(1.75rem,4.5vw+0.5rem,3.75rem)] font-normal text-white max-w-4xl tracking-tight leading-[1.15] text-center w-full min-w-0">
               Find a Place Where Your <br className="hidden sm:inline" />
-              <span className="italic font-light text-[#E8DFD0]">Next Chapter Begins.</span>
+              <span className="italic font-light text-[#E5D18A]">Next Chapter Begins.</span>
             </h1>
 
             {/* Supporting description */}
@@ -221,13 +221,13 @@ export default function HomePage() {
             <div className="w-full max-w-4xl mt-6 sm:mt-10 bg-white/97 p-4 sm:p-6 rounded-2xl shadow-2xl border border-white/40 text-left min-w-0 box-border">
               
               {/* Category Selector Tabs (swipeable horizontal strip) */}
-              <div className="flex items-center gap-1.5 sm:gap-2 border-b border-[#E8E5DF] pb-3 sm:pb-4 mb-4 overflow-x-auto scrollbar-none flex-nowrap w-full min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 border-b border-[#E2DCCB] pb-3 sm:pb-4 mb-4 overflow-x-auto scrollbar-none flex-nowrap w-full min-w-0">
                 <button
                   type="button"
                   onClick={() => setActiveTab('buy')}
                   className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
                     activeTab === 'buy'
-                      ? 'bg-[#171717] text-white shadow-xs'
+                      ? 'bg-[#292719] text-white shadow-xs'
                       : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
@@ -238,7 +238,7 @@ export default function HomePage() {
                   onClick={() => setActiveTab('rent')}
                   className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
                     activeTab === 'rent'
-                      ? 'bg-[#171717] text-white shadow-xs'
+                      ? 'bg-[#292719] text-white shadow-xs'
                       : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
@@ -249,7 +249,7 @@ export default function HomePage() {
                   onClick={() => setActiveTab('commercial')}
                   className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
                     activeTab === 'commercial'
-                      ? 'bg-[#171717] text-white shadow-xs'
+                      ? 'bg-[#292719] text-white shadow-xs'
                       : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
@@ -266,11 +266,11 @@ export default function HomePage() {
                     City / Market
                   </label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 text-[#B99A63] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <MapPin className="w-4 h-4 text-[#C9A44C] absolute left-3 top-1/2 -translate-y-1/2" />
                     <select
                       value={selectedCity}
                       onChange={(e) => setSelectedCity(e.target.value)}
-                      className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#302D22]"
                     >
                       <option value="All Cities">All 3 Locations</option>
                       <option value="Pune">Pune (Baner-Sus & Balewadi)</option>
@@ -286,11 +286,11 @@ export default function HomePage() {
                     Property Type
                   </label>
                   <div className="relative">
-                    <Building className="w-4 h-4 text-[#B99A63] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Building className="w-4 h-4 text-[#C9A44C] absolute left-3 top-1/2 -translate-y-1/2" />
                     <select
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#302D22]"
                     >
                       <option value="All Asset Types">All Asset Types</option>
                       <option value="Penthouse">Sky Penthouse</option>
@@ -316,7 +316,7 @@ export default function HomePage() {
                       value={keyword}
                       onChange={(e) => setKeyword(e.target.value)}
                       suppressHydrationWarning
-                      className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#171717] placeholder:text-stone-400"
+                      className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#302D22] placeholder:text-stone-400"
                     />
                   </div>
                 </div>
@@ -324,13 +324,13 @@ export default function HomePage() {
                 {/* Submit Action */}
                 <div className="sm:col-span-12 pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs text-stone-500">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#B99A63]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C9A44C]" />
                     <span>Verified RERA documentation for every single listing</span>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto bg-[#171717] hover:bg-[#B99A63] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase px-8 py-3 rounded-lg transition-all flex items-center justify-center gap-2 shadow-sm"
+                    className="w-full sm:w-auto bg-[#292719] hover:bg-[#C9A44C] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase px-8 py-3 rounded-lg transition-all flex items-center justify-center gap-2 shadow-sm"
                   >
                     <span>Search Residences</span>
                     <ArrowRight className="w-4 h-4" />
@@ -350,10 +350,10 @@ export default function HomePage() {
         <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Curated Portfolio
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
                 Featured Properties & Penthouses
               </h2>
               <p className="text-sm text-stone-600 mt-2 max-w-xl">
@@ -363,7 +363,7 @@ export default function HomePage() {
 
             <Link
               href="/properties"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#171717] hover:text-[#B99A63] uppercase transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#302D22] hover:text-[#706028] uppercase transition-colors"
             >
               <span>View All {SAMPLE_PROPERTIES.length} Properties</span>
               <ArrowRight className="w-4 h-4" />
@@ -380,13 +380,13 @@ export default function HomePage() {
         {/* =========================================================================
             9. EXPLORE BY PROPERTY TYPE
            ========================================================================= */}
-        <section className="cv-auto py-16 bg-[#F5F3EF] border-y border-[#E8E5DF]">
+        <section className="cv-auto py-16 bg-[#F1EDE2] border-y border-[#E2DCCB]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Specialized Asset Classes
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
                 Explore by Property Category
               </h2>
               <p className="text-sm text-stone-600 mt-2">
@@ -398,85 +398,85 @@ export default function HomePage() {
               
               <Link 
                 href="/properties?city=Pune" 
-                className="group bg-white p-6 rounded-xl border border-[#E8E5DF] hover:border-[#B99A63] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white p-6 rounded-xl border border-[#E2DCCB] hover:border-[#C9A44C] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mb-4 group-hover:scale-105 transition-transform">
                     <Building className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#171717] group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-lg text-[#302D22] group-hover:text-[#706028] transition-colors">
                     Pune IT Corridor Homes
                   </h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
                     Smart 2 & 3 BHK MahaRERA residences near Baner High Street, Sus-Balewadi, and Hinjawadi IT Park.
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E8E5DF] flex items-center justify-between text-xs text-[#777777]">
+                <div className="mt-5 pt-3 border-t border-[#E2DCCB] flex items-center justify-between text-xs text-[#777263]">
                   <span>Baner-Sus, Balewadi</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B99A63]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C9A44C]" />
                 </div>
               </Link>
 
               <Link 
                 href="/properties?city=Panvel%2C%20Mumbai" 
-                className="group bg-white p-6 rounded-xl border border-[#E8E5DF] hover:border-[#B99A63] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white p-6 rounded-xl border border-[#E2DCCB] hover:border-[#C9A44C] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mb-4 group-hover:scale-105 transition-transform">
                     <Building2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#171717] group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-lg text-[#302D22] group-hover:text-[#706028] transition-colors">
                     Panvel High-Rise Towers
                   </h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
                     Modern 2 BHK high-rise residences and OC-ready homes near Navi Mumbai Airport & Atal Setu.
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E8E5DF] flex items-center justify-between text-xs text-[#777777]">
+                <div className="mt-5 pt-3 border-t border-[#E2DCCB] flex items-center justify-between text-xs text-[#777263]">
                   <span>New Panvel, Mumbai</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B99A63]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C9A44C]" />
                 </div>
               </Link>
 
               <Link 
                 href="/properties?city=Nashik" 
-                className="group bg-white p-6 rounded-xl border border-[#E8E5DF] hover:border-[#B99A63] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white p-6 rounded-xl border border-[#E2DCCB] hover:border-[#C9A44C] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mb-4 group-hover:scale-105 transition-transform">
                     <Key className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#171717] group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-lg text-[#302D22] group-hover:text-[#706028] transition-colors">
                     Nashik Green Enclaves
                   </h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
                     Spacious ready-to-move 3 BHK homes along Gangapur Road with calm green vistas and zero GST.
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E8E5DF] flex items-center justify-between text-xs text-[#777777]">
+                <div className="mt-5 pt-3 border-t border-[#E2DCCB] flex items-center justify-between text-xs text-[#777263]">
                   <span>Gangapur Road, Nashik</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B99A63]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C9A44C]" />
                 </div>
               </Link>
 
               <Link 
                 href="/projects" 
-                className="group bg-white p-6 rounded-xl border border-[#E8E5DF] hover:border-[#B99A63] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="group bg-white p-6 rounded-xl border border-[#E2DCCB] hover:border-[#C9A44C] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mb-4 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mb-4 group-hover:scale-105 transition-transform">
                     <Sparkles className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#171717] group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-lg text-[#302D22] group-hover:text-[#706028] transition-colors">
                     Direct Flagship Launches
                   </h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
                     Direct developer allocations with live construction walkthroughs and flexible bank loan plans.
                   </p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-[#E8E5DF] flex items-center justify-between text-xs text-[#777777]">
+                <div className="mt-5 pt-3 border-t border-[#E2DCCB] flex items-center justify-between text-xs text-[#777263]">
                   <span>Pune & Panvel, Mumbai</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B99A63]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C9A44C]" />
                 </div>
               </Link>
 
@@ -490,10 +490,10 @@ export default function HomePage() {
         <section className="cv-auto py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Our 3 Prime Locations
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
                 Pune, Nashik & Panvel (Mumbai)
               </h2>
               <p className="text-sm text-stone-600 mt-2 max-w-xl">
@@ -503,7 +503,7 @@ export default function HomePage() {
 
             <Link
               href="/locations"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#171717] hover:text-[#B99A63] uppercase transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#302D22] hover:text-[#706028] uppercase transition-colors"
             >
               <span>Explore All 3 Locations</span>
               <ArrowRight className="w-4 h-4" />
@@ -535,10 +535,10 @@ export default function HomePage() {
                 </div>
 
                 <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] tracking-widest uppercase text-[#C5A869] block mb-1">
+                  <span className="text-[10px] tracking-widest uppercase text-[#C9A44C] block mb-1">
                     {loc.state}
                   </span>
-                  <h3 className="font-serif text-2xl group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-2xl group-hover:text-[#706028] transition-colors">
                     {loc.name}
                   </h3>
                   <p className="text-xs text-stone-300 mt-1 line-clamp-1">
@@ -560,11 +560,11 @@ export default function HomePage() {
         {/* =========================================================================
             13. FEATURED PROJECTS AND DEVELOPMENTS
            ========================================================================= */}
-        <section className="cv-auto py-20 bg-[#171717] text-white">
+        <section className="cv-auto py-20 bg-[#292719] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
-                <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+                <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                   Flagship Collaborations
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl text-white mt-1">
@@ -577,7 +577,7 @@ export default function HomePage() {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#C5A869] hover:text-white uppercase transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#C9A44C] hover:text-white uppercase transition-colors"
               >
                 <span>View All Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -593,7 +593,7 @@ export default function HomePage() {
                 return (
                   <div 
                     key={proj.id}
-                    className="bg-[#222222] border border-[#333333] hover:border-[#B99A63]/60 rounded-xl overflow-hidden shadow-lg transition-all group flex flex-col justify-between"
+                    className="bg-[#363322] border border-[#413D28] hover:border-[#C9A44C]/60 rounded-xl overflow-hidden shadow-lg transition-all group flex flex-col justify-between"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-stone-900">
                       <Image
@@ -607,11 +607,11 @@ export default function HomePage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute top-3 left-3 bg-[#171717]/80 text-[#B99A63] text-[10px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs font-medium">
+                      <div className="absolute top-3 left-3 bg-[#292719]/80 text-[#C9A44C] text-[10px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs font-medium">
                         {proj.status}
                       </div>
                       {(photoCount > 0 || videoCount > 0) && (
-                        <div className="absolute bottom-3 left-3 bg-[#171717]/85 text-stone-200 text-[10px] tracking-wide px-2.5 py-1 rounded backdrop-blur-xs font-medium">
+                        <div className="absolute bottom-3 left-3 bg-[#292719]/85 text-stone-200 text-[10px] tracking-wide px-2.5 py-1 rounded backdrop-blur-xs font-medium">
                           {photoCount} Site Photos{videoCount > 0 ? ` · ${videoCount} Videos` : ''}
                         </div>
                       )}
@@ -619,10 +619,10 @@ export default function HomePage() {
 
                     <div className="p-6 flex-1 flex flex-col justify-between">
                       <div>
-                        <span className="text-xs text-[#B99A63] block mb-1">
+                        <span className="text-xs text-[#C9A44C] block mb-1">
                           {proj.locality}, {proj.city}
                         </span>
-                        <h3 className="font-serif text-2xl text-white group-hover:text-[#B99A63] transition-colors">
+                        <h3 className="font-serif text-2xl text-white group-hover:text-[#706028] transition-colors">
                           {proj.title}
                         </h3>
                         <p className="text-xs text-stone-400 mt-2 leading-relaxed">
@@ -630,14 +630,14 @@ export default function HomePage() {
                         </p>
 
                         {previewPhotos.length > 0 && (
-                          <div className="mt-4 pt-4 border-t border-[#333333]">
+                          <div className="mt-4 pt-4 border-t border-[#413D28]">
                             <div className="flex items-center justify-between text-[11px] mb-2">
                               <span className="text-stone-400 uppercase tracking-wider font-semibold">
                                 Project Work Gallery
                               </span>
                               <Link
                                 href={`/projects/${proj.slug}#project-work`}
-                                className="text-[#B99A63] hover:text-white transition-colors font-medium"
+                                className="text-[#C9A44C] hover:text-white transition-colors font-medium"
                               >
                                 Inspect All
                               </Link>
@@ -647,7 +647,7 @@ export default function HomePage() {
                                 <Link
                                   key={item.id}
                                   href={`/projects/${proj.slug}#project-work`}
-                                  className="relative aspect-[4/3] rounded overflow-hidden bg-stone-900 border border-[#333333] hover:border-[#B99A63] transition-colors"
+                                  className="relative aspect-[4/3] rounded overflow-hidden bg-stone-900 border border-[#413D28] hover:border-[#C9A44C] transition-colors"
                                   title={item.title}
                                 >
                                   <Image
@@ -665,7 +665,7 @@ export default function HomePage() {
                           </div>
                         )}
 
-                        <div className="mt-4 pt-4 border-t border-[#333333] space-y-1.5 text-xs text-stone-300">
+                        <div className="mt-4 pt-4 border-t border-[#413D28] space-y-1.5 text-xs text-stone-300">
                           <div className="flex justify-between">
                             <span className="text-stone-500">Starting From:</span>
                             <span className="font-medium text-white">{proj.priceStartingFrom}</span>
@@ -681,18 +681,18 @@ export default function HomePage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 pt-4 border-t border-[#333333] flex items-center justify-between gap-2">
+                      <div className="mt-6 pt-4 border-t border-[#413D28] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-4">
                           <Link
                             href={`/projects/${proj.slug}`}
-                            className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#B99A63] flex items-center gap-1 transition-colors"
+                            className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#706028] flex items-center gap-1 transition-colors"
                           >
                             <span>Project Dossier</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                           <Link
                             href={`/projects/${proj.slug}#project-work`}
-                            className="text-xs font-medium text-stone-300 hover:text-[#B99A63] transition-colors"
+                            className="text-xs font-medium text-stone-300 hover:text-[#706028] transition-colors"
                           >
                             Project Work
                           </Link>
@@ -702,7 +702,7 @@ export default function HomePage() {
                           href={getWhatsAppLink(`Hello Signature Aura, please share the confidential brochure and unit plans for ${proj.title}.`)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-[#B99A63] hover:text-white transition-colors"
+                          className="text-xs text-[#C9A44C] hover:text-white transition-colors"
                         >
                           Enquire on WhatsApp
                         </a>
@@ -718,12 +718,12 @@ export default function HomePage() {
         {/* =========================================================================
             15. STATISTICS SECTION
            ========================================================================= */}
-        <section className="cv-auto py-16 bg-[#FAF9F5] border-b border-[#E8E5DF]">
+        <section className="cv-auto py-16 bg-[#FAF9F4] border-b border-[#E2DCCB]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 text-center">
               
-              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E8E5DF] lg:border-0 lg:border-r lg:border-[#E8E5DF] shadow-2xs lg:shadow-none">
-                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] block font-normal tabular-nums">
+              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E2DCCB] lg:border-0 lg:border-r lg:border-[#E2DCCB] shadow-2xs lg:shadow-none">
+                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#302D22] block font-normal tabular-nums">
                   ₹ 180+ Cr
                 </span>
                 <span className="text-[11px] sm:text-xs tracking-widest uppercase text-stone-600 mt-2 block font-medium">
@@ -732,8 +732,8 @@ export default function HomePage() {
                 <p className="text-[11px] text-stone-600 mt-1">Across Pune & Mumbai Corridors</p>
               </div>
 
-              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E8E5DF] lg:border-0 lg:border-r lg:border-[#E8E5DF] shadow-2xs lg:shadow-none">
-                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] block font-normal tabular-nums">
+              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E2DCCB] lg:border-0 lg:border-r lg:border-[#E2DCCB] shadow-2xs lg:shadow-none">
+                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#302D22] block font-normal tabular-nums">
                   100%
                 </span>
                 <span className="text-[11px] sm:text-xs tracking-widest uppercase text-stone-600 mt-2 block font-medium">
@@ -742,8 +742,8 @@ export default function HomePage() {
                 <p className="text-[11px] text-stone-600 mt-1">30-Year Legal Due Diligence</p>
               </div>
 
-              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E8E5DF] lg:border-0 lg:border-r lg:border-[#E8E5DF] shadow-2xs lg:shadow-none">
-                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] block font-normal tabular-nums">
+              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E2DCCB] lg:border-0 lg:border-r lg:border-[#E2DCCB] shadow-2xs lg:shadow-none">
+                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#302D22] block font-normal tabular-nums">
                   10+ Years
                 </span>
                 <span className="text-[11px] sm:text-xs tracking-widest uppercase text-stone-600 mt-2 block font-medium">
@@ -752,8 +752,8 @@ export default function HomePage() {
                 <p className="text-[11px] text-stone-600 mt-1">Headquartered in Baner-Sus, Pune</p>
               </div>
 
-              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E8E5DF] lg:border-0 shadow-2xs lg:shadow-none">
-                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#171717] block font-normal tabular-nums">
+              <div className="bg-white lg:bg-transparent p-5 lg:p-0 rounded-xl lg:rounded-none border border-[#E2DCCB] lg:border-0 shadow-2xs lg:shadow-none">
+                <span className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#302D22] block font-normal tabular-nums">
                   320+
                 </span>
                 <span className="text-[11px] sm:text-xs tracking-widest uppercase text-stone-600 mt-2 block font-medium">
@@ -789,8 +789,8 @@ export default function HomePage() {
               </div>
 
               {/* Floating quote card */}
-              <div className="absolute -bottom-4 right-2 sm:bottom-4 sm:-right-4 bg-white/95 backdrop-blur-md border border-[#E8E5DF] p-5 sm:p-6 rounded-xl shadow-xl max-w-[260px] sm:max-w-xs hidden sm:block">
-                <div className="flex items-center gap-1 text-[#B99A63] mb-2">
+              <div className="absolute -bottom-4 right-2 sm:bottom-4 sm:-right-4 bg-white/95 backdrop-blur-md border border-[#E2DCCB] p-5 sm:p-6 rounded-xl shadow-xl max-w-[260px] sm:max-w-xs hidden sm:block">
+                <div className="flex items-center gap-1 text-[#C9A44C] mb-2">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
@@ -807,10 +807,10 @@ export default function HomePage() {
             {/* Right Content */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+                <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                   Institutional Heritage & Corporate Trust
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1 leading-snug">
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1 leading-snug">
                   The Gold Standard in Indian Luxury Real Estate Advisory
                 </h2>
               </div>
@@ -823,8 +823,8 @@ export default function HomePage() {
                 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-[#B99A63]" />
-                    <h4 className="font-medium text-sm text-[#171717]">Forensic Title Diligence</h4>
+                    <ShieldCheck className="w-5 h-5 text-[#C9A44C]" />
+                    <h4 className="font-medium text-sm text-[#302D22]">Forensic Title Diligence</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
                     Every residential and commercial asset undergoes stringent RERA verification and 30-year search report auditing before presentation.
@@ -833,8 +833,8 @@ export default function HomePage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Key className="w-5 h-5 text-[#B99A63]" />
-                    <h4 className="font-medium text-sm text-[#171717]">Private Off-Market Dossiers</h4>
+                    <Key className="w-5 h-5 text-[#C9A44C]" />
+                    <h4 className="font-medium text-sm text-[#302D22]">Private Off-Market Dossiers</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
                     Access to high-profile penthouses and historical estates sold privately without public listings or media exposure.
@@ -843,8 +843,8 @@ export default function HomePage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Users2 className="w-5 h-5 text-[#B99A63]" />
-                    <h4 className="font-medium text-sm text-[#171717]">NRI & Global Family Concierge</h4>
+                    <Users2 className="w-5 h-5 text-[#C9A44C]" />
+                    <h4 className="font-medium text-sm text-[#302D22]">NRI & Global Family Concierge</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
                     Dedicated representation for NRIs in London, Dubai, Singapore, and Silicon Valley covering repatriation, tax structuring, and tenancy.
@@ -853,8 +853,8 @@ export default function HomePage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-[#B99A63]" />
-                    <h4 className="font-medium text-sm text-[#171717]">AI-Powered Precision</h4>
+                    <Sparkles className="w-5 h-5 text-[#C9A44C]" />
+                    <h4 className="font-medium text-sm text-[#302D22]">AI-Powered Precision</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
                     Instant property matching backed by Gemini AI, real-time inventory query, and instant WhatsApp advisor handoff.
@@ -866,13 +866,13 @@ export default function HomePage() {
               <div className="pt-4 flex items-center gap-4">
                 <Link
                   href="/about"
-                  className="bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded transition-all shadow"
+                  className="bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded transition-all shadow"
                 >
                   Our Leadership & Story
                 </Link>
                 <Link
                   href="/services"
-                  className="text-xs font-semibold tracking-wider uppercase text-[#171717] hover:text-[#B99A63] transition-colors"
+                  className="text-xs font-semibold tracking-wider uppercase text-[#302D22] hover:text-[#706028] transition-colors"
                 >
                   Explore Advisory Services →
                 </Link>
@@ -886,14 +886,14 @@ export default function HomePage() {
         {/* =========================================================================
             13.B FOUNDING PARTNERS & LEADERSHIP
            ========================================================================= */}
-        <section className="cv-auto py-20 bg-white border-t border-[#E8E5DF]">
+        <section className="cv-auto py-20 bg-white border-t border-[#E2DCCB]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
               <div>
-                <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+                <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                   Governing Leadership · Signature Aura Pvt. Ltd.
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
                   Founding Partners & Directors
                 </h2>
                 <p className="text-sm text-stone-600 mt-2 max-w-xl font-light">
@@ -902,18 +902,18 @@ export default function HomePage() {
               </div>
               <Link
                 href="/about"
-                className="text-xs font-semibold tracking-wider uppercase text-[#171717] hover:text-[#B99A63] flex items-center gap-1.5 transition-colors self-start sm:self-auto"
+                className="text-xs font-semibold tracking-wider uppercase text-[#302D22] hover:text-[#706028] flex items-center gap-1.5 transition-colors self-start sm:self-auto"
               >
                 <span>Read Full Board Dossier</span>
-                <ArrowRight className="w-4 h-4 text-[#B99A63]" />
+                <ArrowRight className="w-4 h-4 text-[#C9A44C]" />
               </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {FOUNDING_PARTNERS.map((partner, i) => (
-                <div key={i} className="bg-[#FAF9F5] border border-[#E8E5DF] hover:border-[#B99A63]/60 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
+                <div key={i} className="bg-[#FAF9F4] border border-[#E2DCCB] hover:border-[#C9A44C]/60 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all group flex flex-col justify-between">
                   {/* Photo Space Reserved / Photo Slot */}
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#171717] flex items-center justify-center">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#292719] flex items-center justify-center">
                     {partner.photo ? (
                       <Image
                         src={partner.photo}
@@ -925,17 +925,17 @@ export default function HomePage() {
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="w-full h-full relative flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#242424] via-[#1a1a1a] to-[#121212]">
-                        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#B99A63_1px,transparent_1px)] [background-size:16px_16px]" />
+                      <div className="w-full h-full relative flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#363322] via-[#292719] to-[#1F1D13]">
+                        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C9A44C_1px,transparent_1px)] [background-size:16px_16px]" />
                         
-                        <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#B99A63]/25 via-[#B99A63]/10 to-transparent border-2 border-[#B99A63]/80 flex items-center justify-center shadow-xl mb-4 group-hover:border-[#B99A63] group-hover:scale-105 transition-all">
-                          <span className="font-serif text-2xl sm:text-3xl font-medium tracking-widest text-[#E8D39E]">
+                        <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-[#C9A44C]/25 via-[#C9A44C]/10 to-transparent border-2 border-[#C9A44C]/80 flex items-center justify-center shadow-xl mb-4 group-hover:border-[#C9A44C] group-hover:scale-105 transition-all">
+                          <span className="font-serif text-2xl sm:text-3xl font-medium tracking-widest text-[#E5D18A]">
                             {partner.initials}
                           </span>
                         </div>
 
-                        <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B99A63]/20 border border-[#B99A63]/40 text-[#D8B978] text-[10px] uppercase font-semibold tracking-wider">
-                          <Camera className="w-3 h-3 text-[#B99A63]" />
+                        <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9A44C]/20 border border-[#C9A44C]/45 text-[#E5D18A] text-[10px] uppercase font-semibold tracking-wider">
+                          <Camera className="w-3 h-3 text-[#C9A44C]" />
                           <span>Photo Space Reserved</span>
                         </div>
 
@@ -945,17 +945,17 @@ export default function HomePage() {
                       </div>
                     )}
 
-                    <div className="absolute top-3 left-3 z-10 bg-[#171717]/85 backdrop-blur-xs text-[#E8D39E] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#B99A63]/40 tracking-wider uppercase">
+                    <div className="absolute top-3 left-3 z-10 bg-[#292719]/85 backdrop-blur-xs text-[#E5D18A] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#C9A44C]/45 tracking-wider uppercase">
                       Partner & Director
                     </div>
                   </div>
 
                   {/* Partner Details */}
                   <div className="p-5 flex flex-col">
-                    <span className="text-[10px] font-semibold tracking-widest text-[#B99A63] uppercase block mb-1">
+                    <span className="text-[10px] font-semibold tracking-widest text-[#C9A44C] uppercase block mb-1">
                       {partner.market}
                     </span>
-                    <h3 className="font-serif text-xl text-[#171717] font-medium leading-snug">
+                    <h3 className="font-serif text-xl text-[#302D22] font-medium leading-snug">
                       {partner.name}
                     </h3>
                     <p className="text-xs text-stone-500 mt-1 font-medium">
@@ -971,13 +971,13 @@ export default function HomePage() {
         {/* =========================================================================
             14. TESTIMONIALS SECTION
            ========================================================================= */}
-        <section className="cv-auto py-20 bg-[#F5F3EF] border-t border-[#E8E5DF]">
+        <section className="cv-auto py-20 bg-[#F1EDE2] border-t border-[#E2DCCB]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Client Accolades
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
                 Trusted by Homebuyers & Investors
               </h2>
               <p className="text-sm text-stone-600 mt-2">
@@ -989,10 +989,10 @@ export default function HomePage() {
               {SAMPLE_TESTIMONIALS.slice(0, 3).map((test) => (
                 <div 
                   key={test.id}
-                  className="bg-white p-8 rounded-xl border border-[#E8E5DF] shadow-xs flex flex-col justify-between"
+                  className="bg-white p-8 rounded-xl border border-[#E2DCCB] shadow-xs flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center gap-1 text-[#B99A63] mb-4">
+                    <div className="flex items-center gap-1 text-[#C9A44C] mb-4">
                       {[...Array(test.rating)].map((_, i) => (
                         <Star key={i} className="w-4 h-4 fill-current" />
                       ))}
@@ -1002,11 +1002,11 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-5 border-t border-[#E8E5DF]">
-                    <h4 className="font-semibold text-sm text-[#171717]">{test.clientName}</h4>
+                  <div className="mt-6 pt-5 border-t border-[#E2DCCB]">
+                    <h4 className="font-semibold text-sm text-[#302D22]">{test.clientName}</h4>
                     <p className="text-xs text-stone-500 mt-0.5">{test.designation}</p>
                     {test.propertyPurchased && (
-                      <p className="text-[11px] text-[#B99A63] font-medium mt-1">
+                      <p className="text-[11px] text-[#C9A44C] font-medium mt-1">
                         {test.propertyPurchased}
                       </p>
                     )}
@@ -1022,16 +1022,16 @@ export default function HomePage() {
            ========================================================================= */}
         <section className="cv-auto py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#171717] text-white rounded-2xl p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
+            <div className="bg-[#292719] text-white rounded-2xl p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
               
               {/* Background architectural glow */}
-              <div className="absolute top-0 right-0 w-96 h-96 bg-[#B99A63]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-96 h-96 bg-[#C9A44C]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
                 
                 {/* Left Content */}
                 <div className="lg:col-span-6 space-y-4">
-                  <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+                  <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                     Connect With Our Advisory Desk
                   </span>
                   <h2 className="font-serif text-3xl sm:text-4xl text-white leading-tight">
@@ -1044,7 +1044,7 @@ export default function HomePage() {
                   <div className="pt-4 flex flex-wrap gap-4 text-xs">
                     <a
                       href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-                      className="inline-flex items-center gap-2 bg-[#B99A63] hover:bg-[#a68853] text-[#171717] font-semibold px-5 py-3 rounded tracking-wider uppercase transition-all"
+                      className="inline-flex items-center gap-2 bg-[#C9A44C] hover:bg-[#706028] text-[#302D22] hover:text-[#FAF9F4] font-semibold px-5 py-3 rounded tracking-wider uppercase transition-all"
                     >
                       <Phone className="w-4 h-4" />
                       <span>{BUSINESS_CONFIG.phoneNumber}</span>
@@ -1063,8 +1063,8 @@ export default function HomePage() {
                 </div>
 
                 {/* Right Form */}
-                <div className="lg:col-span-6 bg-white text-[#171717] p-6 sm:p-8 rounded-xl shadow-lg border border-stone-200">
-                  <h3 className="font-serif text-xl text-[#171717] mb-1">
+                <div className="lg:col-span-6 bg-white text-[#302D22] p-6 sm:p-8 rounded-xl shadow-lg border border-stone-200">
+                  <h3 className="font-serif text-xl text-[#302D22] mb-1">
                     Direct Inquiry & Callback
                   </h3>
                   <p className="text-xs text-stone-600 mb-5">
@@ -1074,7 +1074,7 @@ export default function HomePage() {
                   {contactSuccess ? (
                     <div className="py-6 text-center space-y-3 animate-in fade-in">
                       <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-                      <h4 className="font-serif text-lg text-[#171717]">Inquiry Dispatched</h4>
+                      <h4 className="font-serif text-lg text-[#302D22]">Inquiry Dispatched</h4>
                       <p className="text-xs text-stone-600">
                         Redirecting you directly to our WhatsApp Advisory Concierge...
                       </p>
@@ -1103,7 +1103,7 @@ export default function HomePage() {
                           value={homeContact.name}
                           onChange={(e) => setHomeContact({ ...homeContact, name: e.target.value })}
                           suppressHydrationWarning
-                          className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#171717]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                         />
                       </div>
 
@@ -1119,7 +1119,7 @@ export default function HomePage() {
                             value={homeContact.phone}
                             onChange={(e) => setHomeContact({ ...homeContact, phone: e.target.value })}
                             suppressHydrationWarning
-                            className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#171717]"
+                            className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                           />
                         </div>
 
@@ -1134,7 +1134,7 @@ export default function HomePage() {
                             value={homeContact.email}
                             onChange={(e) => setHomeContact({ ...homeContact, email: e.target.value })}
                             suppressHydrationWarning
-                            className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#171717]"
+                            className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                           />
                         </div>
                       </div>
@@ -1146,7 +1146,7 @@ export default function HomePage() {
                         <select
                           value={homeContact.service}
                           onChange={(e) => setHomeContact({ ...homeContact, service: e.target.value })}
-                          className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#171717]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                         >
                           <option value="Buying Luxury Residential">Buying Luxury Residential</option>
                           <option value="Executive Rental / Lease">Executive Rental / Lease</option>
@@ -1165,14 +1165,14 @@ export default function HomePage() {
                           placeholder="Preferred locations, budget, or timelines..."
                           value={homeContact.message}
                           onChange={(e) => setHomeContact({ ...homeContact, message: e.target.value })}
-                          className="w-full bg-[#FAF9F5] border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#171717]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full bg-[#171717] hover:bg-[#B99A63] text-white disabled:opacity-50 text-xs font-semibold tracking-wider uppercase py-3 rounded transition-all flex items-center justify-center gap-2 shadow"
+                        className="w-full bg-[#292719] hover:bg-[#C9A44C] text-white disabled:opacity-50 text-xs font-semibold tracking-wider uppercase py-3 rounded transition-all flex items-center justify-center gap-2 shadow"
                       >
                         {isSubmitting ? 'Registering...' : 'Submit Advisory Request'}
                         <Send className="w-3.5 h-3.5" />

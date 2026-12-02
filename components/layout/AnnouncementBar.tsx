@@ -11,16 +11,16 @@ export default function AnnouncementBar() {
   if (!isVisible) return null;
 
   return (
-    <div className="bg-[#171717] text-[#FAF9F5] text-xs py-2 px-4 border-b border-[#2D2D2D] transition-all">
+    <div className="bg-[#292719] text-[#FAF9F4] text-xs py-2 px-4 border-b border-[#413D28] transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Left: Highlight message */}
         <div className="flex items-center gap-2 truncate">
           <span className="flex h-2 w-2 relative flex-shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B99A63] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#B99A63]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C9A44C] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C9A44C]"></span>
           </span>
-          <span className="text-[#C5A869] font-medium tracking-wide flex items-center gap-1.5 flex-shrink-0">
-            <Sparkles className="w-3.5 h-3.5 text-[#B99A63]" />
+          <span className="text-[#C9A44C] font-medium tracking-wide flex items-center gap-1.5 flex-shrink-0">
+            <Sparkles className="w-3.5 h-3.5 text-[#C9A44C]" />
             Exclusive Viewings:
           </span>
           <span className="text-stone-300 truncate">
@@ -41,9 +41,9 @@ export default function AnnouncementBar() {
         <div className="hidden md:flex items-center gap-5 flex-shrink-0">
           <a 
             href={`tel:${BUSINESS_CONFIG.phoneRaw}`} 
-            className="flex items-center gap-1.5 text-stone-300 hover:text-[#C5A869] transition-colors"
+            className="flex items-center gap-1.5 text-stone-300 hover:text-[#C9A44C] transition-colors"
           >
-            <Phone className="w-3 h-3 text-[#B99A63]" />
+            <Phone className="w-3 h-3 text-[#C9A44C]" />
             <span>VIP Desk: {BUSINESS_CONFIG.phoneNumber}</span>
           </a>
           <button 

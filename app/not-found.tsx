@@ -7,29 +7,30 @@ import Footer from '@/components/layout/Footer';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full text-center">
-        <div className="bg-white border border-[#E8E5DF] rounded-3xl p-8 sm:p-14 shadow-sm space-y-6 w-full max-w-2xl">
-          <div className="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto drop-shadow-md">
+        <div className="bg-white border border-[#E2DCCB] rounded-3xl p-8 sm:p-14 shadow-sm space-y-6 w-full max-w-2xl">
+          <div className="relative w-36 h-28 sm:w-40 sm:h-32 mx-auto overflow-hidden">
             <Image
-              src="/assets/branding/signature-aura-logo-official.png?v=20261105"
+              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
               alt="Signature Aura Developers"
               fill
-              className="object-contain"
+              sizes="(max-width: 640px) 144px, 160px"
+              className="object-cover object-center"
               priority
             />
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-mono font-semibold tracking-widest text-[#B99A63] uppercase">
+            <span className="text-xs font-mono font-semibold tracking-widest text-[#706028] uppercase">
               404 — Residence Not Found
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl text-[#171717]">
+            <h1 className="font-serif text-3xl sm:text-4xl text-[#302D22]">
               Property or Page Unlisted
             </h1>
-            <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto leading-relaxed font-light">
+            <p className="text-xs sm:text-sm text-[#777263] max-w-md mx-auto leading-relaxed font-light">
               The requested address or development dossier is unavailable or may have undergone private acquisition.
             </p>
           </div>
@@ -37,7 +38,7 @@ export default function NotFound() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href="/"
-              className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold uppercase tracking-wider px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
+              className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 bg-[#292719] hover:bg-[#706028] text-[#FAF9F4] text-xs font-semibold uppercase tracking-wider px-6 py-3 rounded-xl transition-all shadow min-h-[44px]"
             >
               <Home className="w-4 h-4" />
               <span>Return Home</span>
@@ -45,9 +46,9 @@ export default function NotFound() {
 
             <Link
               href="/properties"
-              className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 bg-[#FAF9F5] hover:bg-[#E8E5DF] text-[#171717] border border-[#E8E5DF] text-xs font-semibold uppercase tracking-wider px-6 py-3 rounded-xl transition-all min-h-[44px]"
+              className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 bg-[#FAF9F4] hover:bg-[#F1EDE2] text-[#302D22] border border-[#E2DCCB] text-xs font-semibold uppercase tracking-wider px-6 py-3 rounded-xl transition-all min-h-[44px]"
             >
-              <Search className="w-4 h-4 text-[#B99A63]" />
+              <Search className="w-4 h-4 text-[#C9A44C]" />
               <span>Browse Portfolio</span>
             </Link>
           </div>

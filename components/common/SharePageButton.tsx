@@ -68,28 +68,28 @@ export const SharePageButton: React.FC<SharePageButtonProps> = ({
   if (variant === 'gold') {
     styleClasses += isSuccess
       ? 'bg-emerald-600 text-white shadow-sm'
-      : 'bg-[#B99A63] hover:bg-[#A3844D] text-white shadow-sm';
+      : 'bg-[#C9A44C] hover:bg-[#A3844D] text-white shadow-sm';
   } else if (variant === 'dark') {
     styleClasses += isSuccess
       ? 'bg-emerald-600 text-white'
-      : 'bg-[#171717] hover:bg-[#252525] text-white border border-[#B99A63]/40 shadow-sm';
+      : 'bg-[#292719] hover:bg-[#252525] text-white border border-[#C9A44C]/40 shadow-sm';
   } else if (variant === 'ghost') {
     styleClasses += isSuccess
       ? 'text-emerald-500'
-      : 'text-stone-500 hover:text-[#B99A63] bg-transparent';
+      : 'text-stone-500 hover:text-[#C9A44C] bg-transparent';
   } else if (variant === 'icon') {
     styleClasses += isSuccess
       ? 'bg-emerald-50 border border-emerald-400 text-emerald-600 rounded-full shadow-xs'
-      : 'bg-white/90 hover:bg-white text-stone-700 hover:text-[#B99A63] border border-[#E8E5DF] hover:border-[#B99A63] rounded-full shadow-xs backdrop-blur-xs';
+      : 'bg-white/90 hover:bg-white text-stone-700 hover:text-[#C9A44C] border border-[#E2DCCB] hover:border-[#C9A44C] rounded-full shadow-xs backdrop-blur-xs';
   } else if (variant === 'outline') {
     styleClasses += isSuccess
       ? 'border border-emerald-400 bg-emerald-50 text-emerald-600'
-      : 'border border-[#E8E5DF] bg-white text-stone-700 hover:border-stone-400';
+      : 'border border-[#E2DCCB] bg-white text-stone-700 hover:border-stone-400';
   } else {
     // Default: 'luxury'
     styleClasses += isSuccess
       ? 'border border-emerald-500/80 bg-emerald-50 text-emerald-700 shadow-xs'
-      : 'border border-[#E8E5DF] bg-white text-[#171717] hover:border-[#B99A63] hover:text-[#B99A63] shadow-xs';
+      : 'border border-[#E2DCCB] bg-white text-[#302D22] hover:border-[#C9A44C] hover:text-[#C9A44C] shadow-xs';
   }
 
   return (

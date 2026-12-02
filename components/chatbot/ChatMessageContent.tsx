@@ -35,10 +35,10 @@ function renderInlineContent(text: string, isUser = false, isDark = false) {
     if (linkText && linkUrl) {
       const isInternal = linkUrl.startsWith('/');
       const linkClass = isUser
-        ? 'text-[#FAF9F5] font-semibold underline underline-offset-2 hover:text-[#E8D39E] transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]'
+        ? 'text-[#FAF9F4] font-semibold underline underline-offset-2 hover:text-[#E5D18A] transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]'
         : isDark
-        ? 'text-[#E8D39E] font-semibold underline underline-offset-2 hover:text-white transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]'
-        : 'text-[#845E1B] font-semibold underline underline-offset-2 hover:text-[#5E400F] transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]';
+        ? 'text-[#E5D18A] font-semibold underline underline-offset-2 hover:text-white transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]'
+        : 'text-[#706028] font-semibold underline underline-offset-2 hover:text-[#5E400F] transition-colors inline-flex items-center gap-0.5 mx-0.5 break-words [overflow-wrap:anywhere]';
 
       if (isInternal) {
         elements.push(
@@ -68,10 +68,10 @@ function renderInlineContent(text: string, isUser = false, isDark = false) {
     } else if (doubleBold || singleBold) {
       const boldText = doubleBold || singleBold;
       const boldClass = isUser
-        ? 'text-[#FAF9F5] font-bold'
+        ? 'text-[#FAF9F4] font-bold'
         : isDark
         ? 'text-white font-bold'
-        : 'text-[#171717] font-bold';
+        : 'text-[#302D22] font-bold';
 
       elements.push(
         <strong
@@ -83,10 +83,10 @@ function renderInlineContent(text: string, isUser = false, isDark = false) {
       );
     } else if (code) {
       const codeClass = isUser
-        ? 'bg-white/20 text-[#FAF9F5] border-white/30 font-medium'
+        ? 'bg-white/20 text-[#FAF9F4] border-white/30 font-medium'
         : isDark
-        ? 'bg-[#B99A63]/25 text-[#E8D39E] border-[#B99A63]/40 font-medium'
-        : 'bg-[#B99A63]/15 text-[#735118] border-[#B99A63]/30 font-medium';
+        ? 'bg-[#C9A44C]/25 text-[#E5D18A] border-[#C9A44C]/40 font-medium'
+        : 'bg-[#C9A44C]/15 text-[#735118] border-[#C9A44C]/30 font-medium';
 
       elements.push(
         <code
@@ -118,7 +118,7 @@ export default function ChatMessageContent({ content, isUser = false, isDark = f
   return (
     <div
       className={`space-y-2 text-[13.5px] sm:text-sm leading-relaxed break-words min-w-0 ${
-        isUser ? 'text-[#FAF9F5]' : isDark ? 'text-stone-200' : 'text-[#222222]'
+        isUser ? 'text-[#FAF9F4]' : isDark ? 'text-stone-200' : 'text-[#302D22]'
       }`}
     >
       {blocks.map((block, bIdx) => {
@@ -132,10 +132,10 @@ export default function ChatMessageContent({ content, isUser = false, isDark = f
               key={bIdx}
               className={`font-serif font-bold text-sm sm:text-base pb-1 mt-1 border-b break-words ${
                 isUser
-                  ? 'text-[#FAF9F5] border-white/20'
+                  ? 'text-[#FAF9F4] border-white/20'
                   : isDark
-                  ? 'text-[#E8D39E] border-[#B99A63]/30'
-                  : 'text-[#845E1B] border-[#B99A63]/30'
+                  ? 'text-[#E5D18A] border-[#C9A44C]/30'
+                  : 'text-[#706028] border-[#C9A44C]/30'
               }`}
             >
               {renderInlineContent(headingText, isUser, isDark)}
@@ -157,7 +157,7 @@ export default function ChatMessageContent({ content, isUser = false, isDark = f
                 const cleanLine = line.trim().replace(/^[•\-\*]\s+/, '').replace(/^\d+\.\s+/, '');
                 return (
                   <li key={lIdx} className="flex items-start gap-2 min-w-0">
-                    <span className={`${isDark ? 'text-[#B99A63]' : 'text-[#845E1B]'} mt-1 shrink-0 text-[10px]`}>◆</span>
+                    <span className={`${isDark ? 'text-[#C9A44C]' : 'text-[#706028]'} mt-1 shrink-0 text-[10px]`}>◆</span>
                     <span className="flex-1 min-w-0 break-words">
                       {renderInlineContent(cleanLine, isUser, isDark)}
                     </span>

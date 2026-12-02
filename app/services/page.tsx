@@ -80,7 +80,7 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col">
       <AnnouncementBar />
       <Navbar />
 
@@ -88,13 +88,13 @@ export default function ServicesPage() {
         
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase block mb-2">
+          <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase block mb-2">
             Advisory Capabilities
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-[#171717] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl text-[#302D22] leading-tight">
             Comprehensive Real Estate Advisory for Discerning Capital
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#777263] font-light leading-relaxed">
             From single-transaction acquisition to institutional commercial leasing and cross-border NRI estate structuring, our specialized desks deliver precision and fiduciary integrity.
           </p>
         </div>
@@ -107,23 +107,23 @@ export default function ServicesPage() {
             return (
               <div 
                 key={i} 
-                className="bg-white border border-[#E8E5DF] hover:border-[#B99A63] rounded-xl p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-xl p-8 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F5] border border-[#E8E5DF] flex items-center justify-center text-[#B99A63] mb-5">
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF9F4] border border-[#E2DCCB] flex items-center justify-center text-[#C9A44C] mb-5">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-2xl text-[#171717]">{svc.title}</h3>
-                  <span className="text-xs text-[#B99A63] font-medium block mt-1">{svc.tagline}</span>
-                  <p className="text-xs text-stone-600 mt-3.5 leading-relaxed font-light">
+                  <h3 className="font-serif text-2xl text-[#302D22]">{svc.title}</h3>
+                  <span className="text-xs text-[#C9A44C] font-medium block mt-1">{svc.tagline}</span>
+                  <p className="text-xs text-[#777263] mt-3.5 leading-relaxed font-light">
                     {svc.desc}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-[#E8E5DF] flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-[#E2DCCB] flex items-center justify-between">
                   <Link
                     href={`/contact?subject=${encodeURIComponent(svc.enquirySubject)}`}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#171717] hover:text-[#B99A63] flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold uppercase tracking-wider text-[#302D22] hover:text-[#C9A44C] flex items-center gap-1.5 transition-colors"
                   >
                     <span>Request Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -145,9 +145,9 @@ export default function ServicesPage() {
         </div>
 
         {/* Bottom CTA Card */}
-        <div className="mt-16 bg-[#171717] text-white rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+        <div className="mt-16 bg-[#292719] text-white rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div>
-            <span className="text-xs text-[#B99A63] uppercase tracking-widest font-semibold block mb-1">
+            <span className="text-xs text-[#C9A44C] uppercase tracking-widest font-semibold block mb-1">
               Personalized Representation
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl text-white">
@@ -161,7 +161,7 @@ export default function ServicesPage() {
           <div className="flex items-center gap-4 flex-shrink-0">
             <a
               href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-              className="bg-[#B99A63] hover:bg-[#a68853] text-[#171717] font-semibold text-xs tracking-wider uppercase px-6 py-3 rounded transition-all shadow"
+              className="bg-[#C9A44C] hover:bg-[#706028] text-[#302D22] font-semibold text-xs tracking-wider uppercase px-6 py-3 rounded transition-all shadow"
             >
               Call Concierge Desk
             </a>

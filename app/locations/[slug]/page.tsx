@@ -56,7 +56,7 @@ export default async function LocationDetailPage({
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col">
       <AnnouncementBar />
       <Navbar />
 
@@ -72,7 +72,7 @@ export default async function LocationDetailPage({
         </div>
 
         {/* Hero Banner */}
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-stone-900 shadow-xl border border-[#E8E5DF] mb-12">
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-stone-900 shadow-xl border border-[#E2DCCB] mb-12">
           <Image
             src={location.heroImage}
             alt={location.name}
@@ -84,7 +84,7 @@ export default async function LocationDetailPage({
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
           
           <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 text-white max-w-3xl">
-            <span className="text-xs tracking-widest text-[#B99A63] uppercase block mb-1">
+            <span className="text-xs tracking-widest text-[#C9A44C] uppercase block mb-1">
               Prime Market Dossier · {location.state}
             </span>
             <h1 className="font-serif text-3xl sm:text-5xl">{location.name}</h1>
@@ -107,16 +107,16 @@ export default async function LocationDetailPage({
         <section className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Active Listings
               </span>
-              <h2 className="font-serif text-3xl text-[#171717] mt-1">
+              <h2 className="font-serif text-3xl text-[#302D22] mt-1">
                 Luxury Properties in {location.name}
               </h2>
             </div>
             <Link
               href={`/properties?city=${encodeURIComponent(location.name)}`}
-              className="text-xs font-semibold uppercase tracking-wider text-[#171717] hover:text-[#B99A63]"
+              className="text-xs font-semibold uppercase tracking-wider text-[#302D22] hover:text-[#C9A44C]"
             >
               Filter in Catalog →
             </Link>
@@ -129,8 +129,8 @@ export default async function LocationDetailPage({
               ))}
             </div>
           ) : (
-            <div className="p-12 text-center bg-white border border-[#E8E5DF] rounded-xl">
-              <p className="text-stone-600 text-sm">
+            <div className="p-12 text-center bg-white border border-[#E2DCCB] rounded-xl">
+              <p className="text-[#777263] text-sm">
                 No public listings are currently visible for {location.name}. Please connect with our concierge for private off-market options.
               </p>
             </div>

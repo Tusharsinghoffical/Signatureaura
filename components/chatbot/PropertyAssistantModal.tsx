@@ -392,18 +392,18 @@ export default function PropertyAssistantModal({
       >
         <div
           onClick={() => setIsMinimized(false)}
-          className="flex items-center gap-2.5 bg-[#141416] hover:bg-[#1E1E22] text-[#FAF9F5] border border-[#B99A63]/60 rounded-full py-2 pl-2.5 pr-2 shadow-2xl transition-colors cursor-pointer touch-manipulation min-h-[46px]"
+          className="flex items-center gap-2.5 bg-[#292719] hover:bg-[#363322] text-[#FAF9F4] border border-[#C9A44C]/60 rounded-full py-2 pl-2.5 pr-2 shadow-2xl transition-colors cursor-pointer touch-manipulation min-h-[46px]"
         >
-          <div className="w-8 h-8 rounded-full bg-[#222226] border border-[#B99A63]/50 flex items-center justify-center shrink-0">
-            <BotMessageSquare className="w-4 h-4 text-[#E8D39E]" />
+          <div className="w-8 h-8 rounded-full bg-[#363322] border border-[#C9A44C]/50 flex items-center justify-center shrink-0">
+            <BotMessageSquare className="w-4 h-4 text-[#E5D18A]" />
           </div>
           <div className="flex flex-col text-left pr-1">
-            <span className="text-xs font-medium text-[#FAF9F5] leading-tight whitespace-nowrap">
+            <span className="text-xs font-medium text-[#FAF9F4] leading-tight whitespace-nowrap">
               Aura Concierge
             </span>
             <span className="text-[11px] text-stone-400 flex items-center gap-1 leading-tight">
               <span>Resume chat</span>
-              <ChevronUp className="w-3 h-3 text-[#B99A63]" />
+              <ChevronUp className="w-3 h-3 text-[#C9A44C]" />
             </span>
           </div>
           <button
@@ -446,9 +446,9 @@ export default function PropertyAssistantModal({
       <div
         role="dialog"
         aria-label="Signature Aura Property Concierge"
-        className={`relative flex flex-col bg-[#FAF9F5] overflow-hidden pointer-events-auto transition-all duration-200 ease-out
+        className={`relative flex flex-col bg-[#FAF9F4] overflow-hidden pointer-events-auto transition-all duration-200 ease-out
           w-full h-[100dvh] max-h-[100dvh] rounded-none border-0 shadow-none
-          sm:rounded-2xl sm:border sm:border-[#DFD9CE] sm:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.28)]
+          sm:rounded-2xl sm:border sm:border-[#E2DCCB] sm:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.28)]
           ${
             isExpanded
               ? 'sm:w-[min(860px,calc(100vw-2.5rem))] sm:h-[min(760px,calc(100dvh-2.5rem))] sm:max-h-[90dvh]'
@@ -457,14 +457,14 @@ export default function PropertyAssistantModal({
         `}
       >
         {/* Single Architectural Dark Header */}
-        <header className="bg-[#141416] text-[#FAF9F5] px-3.5 sm:px-4 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 sm:py-3 border-b border-[#26262A] shrink-0">
+        <header className="bg-[#292719] text-[#FAF9F4] px-3.5 sm:px-4 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 sm:py-3 border-b border-[#413D28] shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1E1E22] border border-[#B99A63]/60 flex items-center justify-center shrink-0">
-                <BotMessageSquare className="w-4 h-4 text-[#E8D39E]" />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#363322] border border-[#C9A44C]/60 flex items-center justify-center shrink-0">
+                <BotMessageSquare className="w-4 h-4 text-[#E5D18A]" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-serif text-sm sm:text-[15px] font-medium text-[#FAF9F5] truncate leading-snug">
+                <h3 className="font-serif text-sm sm:text-[15px] font-medium text-[#FAF9F4] truncate leading-snug">
                   Signature Aura Concierge
                 </h3>
                 <p className="text-[11px] text-stone-400 truncate leading-tight flex items-center gap-1.5">
@@ -523,15 +523,15 @@ export default function PropertyAssistantModal({
         </header>
 
         {/* Unified Segmented Navigation + Quick Connect Bar */}
-        <div className="bg-[#F3EFE6] border-b border-[#E5E0D5] px-3 py-1.5 sm:py-2 flex items-center justify-between gap-2 shrink-0">
+        <div className="bg-[#F1EDE2] border-b border-[#E5E0D5] px-3 py-1.5 sm:py-2 flex items-center justify-between gap-2 shrink-0">
           <div className="inline-flex items-center bg-[#E7E2D6] p-0.5 rounded-lg min-w-0">
             <button
               type="button"
               onClick={() => setActiveTab('chat')}
               className={`touch-manipulation px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 min-h-[34px] ${
                 activeTab === 'chat'
-                  ? 'bg-[#141416] text-[#FAF9F5] shadow-2xs'
-                  : 'text-stone-700 hover:text-[#141416]'
+                  ? 'bg-[#292719] text-[#FAF9F4] shadow-2xs'
+                  : 'text-stone-700 hover:text-[#302D22]'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5 shrink-0" />
@@ -544,8 +544,8 @@ export default function PropertyAssistantModal({
               onClick={() => setActiveTab('inventory')}
               className={`touch-manipulation px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5 min-h-[34px] tabular-nums ${
                 activeTab === 'inventory'
-                  ? 'bg-[#141416] text-[#FAF9F5] shadow-2xs'
-                  : 'text-stone-700 hover:text-[#141416]'
+                  ? 'bg-[#292719] text-[#FAF9F4] shadow-2xs'
+                  : 'text-stone-700 hover:text-[#302D22]'
               }`}
             >
               <Building className="w-3.5 h-3.5 shrink-0" />
@@ -558,9 +558,9 @@ export default function PropertyAssistantModal({
               href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
               title="Call Advisory Desk"
               aria-label="Call Advisory Desk"
-              className="touch-manipulation inline-flex items-center justify-center gap-1 w-9 h-9 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-lg bg-white border border-[#E2DDD2] hover:border-[#B99A63] text-[#171717] text-xs font-medium transition-colors sm:min-h-[34px]"
+              className="touch-manipulation inline-flex items-center justify-center gap-1 w-9 h-9 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-lg bg-white border border-[#E2DCCB] hover:border-[#C9A44C] text-[#302D22] text-xs font-medium transition-colors sm:min-h-[34px]"
             >
-              <Phone className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#845E1B]" />
+              <Phone className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#706028]" />
               <span className="hidden sm:inline">Call</span>
             </a>
 
@@ -597,7 +597,7 @@ export default function PropertyAssistantModal({
           <>
             {/* Horizontal Quick Prompts Strip: Always visible on desktop/tablet; on mobile hidden once conversation starts so keyboard leaves ample room */}
             <div
-              className={`bg-white border-b border-[#EAE5DA] px-3 py-2 items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0 ${
+              className={`bg-white border-b border-[#E2DCCB] px-3 py-2 items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0 ${
                 messages.length <= 1 ? 'flex' : 'hidden sm:flex'
               }`}
             >
@@ -606,7 +606,7 @@ export default function PropertyAssistantModal({
                   key={item.label}
                   type="button"
                   onClick={() => handleSend(item.query)}
-                  className="touch-manipulation whitespace-nowrap shrink-0 text-xs font-medium text-stone-700 hover:text-[#141416] bg-[#FAF9F5] hover:bg-[#F0ECE2] border border-[#E6E1D6] hover:border-[#B99A63]/60 px-3 py-1.5 rounded-lg transition-colors min-h-[34px]"
+                  className="touch-manipulation whitespace-nowrap shrink-0 text-xs font-medium text-stone-700 hover:text-[#302D22] bg-[#FAF9F4] hover:bg-[#F0ECE2] border border-[#E2DCCB] hover:border-[#C9A44C]/60 px-3 py-1.5 rounded-lg transition-colors min-h-[34px]"
                 >
                   {item.label}
                 </button>
@@ -614,7 +614,7 @@ export default function PropertyAssistantModal({
             </div>
 
             {/* Scrollable Messages Area */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 sm:px-3.5 py-3.5 sm:py-4 space-y-4 bg-[#FAF9F5] chatbot-scroll-container">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-3 sm:px-3.5 py-3.5 sm:py-4 space-y-4 bg-[#FAF9F4] chatbot-scroll-container">
               {messages.map((msg, idx) => {
                 const isUser = msg.role === 'user';
                 const showFollowUps =
@@ -636,8 +636,8 @@ export default function PropertyAssistantModal({
                     <div
                       className={`max-w-[94%] sm:max-w-[86%] min-w-0 px-3.5 py-3 text-[13.5px] sm:text-sm leading-relaxed ${
                         isUser
-                          ? 'bg-[#141416] text-[#FAF9F5] rounded-2xl rounded-tr-sm shadow-xs'
-                          : 'bg-white border border-[#E6E1D6] text-[#1F1F1F] rounded-2xl rounded-tl-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+                          ? 'bg-[#292719] text-[#FAF9F4] rounded-2xl rounded-tr-sm shadow-xs'
+                          : 'bg-white border border-[#E2DCCB] text-[#1F1F1F] rounded-2xl rounded-tl-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
                       }`}
                     >
                       <ChatMessageContent
@@ -648,15 +648,15 @@ export default function PropertyAssistantModal({
 
                       {/* Matched Real Estate Cards */}
                       {msg.matchedProperties && msg.matchedProperties.length > 0 && (
-                        <div className="mt-3 pt-3 border-t border-[#EFECE4] space-y-2.5">
+                        <div className="mt-3 pt-3 border-t border-[#F1EDE2] space-y-2.5">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-medium text-stone-600">
+                            <span className="font-medium text-[#777263]">
                               Matching Properties ({msg.matchedProperties.length})
                             </span>
                             <button
                               type="button"
                               onClick={() => setActiveTab('inventory')}
-                              className="text-[#845E1B] hover:text-[#141416] font-medium transition-colors"
+                              className="text-[#706028] hover:text-[#302D22] font-medium transition-colors"
                             >
                               View all listings →
                             </button>
@@ -676,7 +676,7 @@ export default function PropertyAssistantModal({
                               return (
                                 <div
                                   key={prop.id}
-                                  className="p-2.5 bg-[#FAF9F5] border border-[#E6E1D6] hover:border-[#B99A63]/60 rounded-xl transition-colors flex flex-col gap-2.5 min-w-0"
+                                  className="p-2.5 bg-[#FAF9F4] border border-[#E2DCCB] hover:border-[#C9A44C]/60 rounded-xl transition-colors flex flex-col gap-2.5 min-w-0"
                                 >
                                   <div className="flex items-start gap-2.5 min-w-0">
                                     {/* Property Thumbnail */}
@@ -691,20 +691,20 @@ export default function PropertyAssistantModal({
                                           referrerPolicy="no-referrer"
                                         />
                                       ) : (
-                                        <div className="w-full h-full flex items-center justify-center bg-[#141416]">
-                                          <Building className="w-5 h-5 text-[#B99A63]" />
+                                        <div className="w-full h-full flex items-center justify-center bg-[#292719]">
+                                          <Building className="w-5 h-5 text-[#C9A44C]" />
                                         </div>
                                       )}
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                      <h4 className="font-serif text-[13px] font-semibold text-[#141416] line-clamp-1">
+                                      <h4 className="font-serif text-[13px] font-semibold text-[#302D22] line-clamp-1">
                                         {prop.title}
                                       </h4>
-                                      <p className="text-xs font-semibold text-[#845E1B] tabular-nums mt-0.5">
+                                      <p className="text-xs font-semibold text-[#706028] tabular-nums mt-0.5">
                                         {prop.priceDisplay || prop.price}
                                       </p>
-                                      <p className="text-[11px] text-stone-600 truncate mt-0.5">
+                                      <p className="text-[11px] text-[#777263] truncate mt-0.5">
                                         {locationLabel}
                                         {prop.bedrooms && prop.bedrooms > 0
                                           ? ` · ${prop.bedrooms} BHK`
@@ -721,11 +721,11 @@ export default function PropertyAssistantModal({
                                     </div>
                                   </div>
 
-                                  <div className="pt-2 border-t border-[#EAE5DA] flex flex-wrap items-center justify-between gap-2">
+                                  <div className="pt-2 border-t border-[#E2DCCB] flex flex-wrap items-center justify-between gap-2">
                                     <Link
                                       href={`/properties/${prop.slug}`}
                                       onClick={() => setIsMinimized(true)}
-                                      className="touch-manipulation text-xs font-medium text-stone-700 hover:text-[#141416] inline-flex items-center gap-0.5 px-1.5 py-1.5 min-h-[38px]"
+                                      className="touch-manipulation text-xs font-medium text-stone-700 hover:text-[#302D22] inline-flex items-center gap-0.5 px-1.5 py-1.5 min-h-[38px]"
                                     >
                                       <span>Details</span>
                                       <ChevronRight className="w-3.5 h-3.5" />
@@ -735,7 +735,7 @@ export default function PropertyAssistantModal({
                                       <button
                                         type="button"
                                         onClick={() => setBookingProperty(prop)}
-                                        className="touch-manipulation inline-flex items-center gap-1 bg-[#141416] hover:bg-[#B99A63] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors min-h-[38px] whitespace-nowrap"
+                                        className="touch-manipulation inline-flex items-center gap-1 bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors min-h-[38px] whitespace-nowrap"
                                       >
                                         <Calendar className="w-3.5 h-3.5" />
                                         <span>Book Visit</span>
@@ -764,14 +764,14 @@ export default function PropertyAssistantModal({
 
                       {/* Subtle Source Links */}
                       {msg.sources && msg.sources.length > 0 && (
-                        <div className="mt-2.5 pt-2 border-t border-[#EFECE4] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-500">
+                        <div className="mt-2.5 pt-2 border-t border-[#F1EDE2] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-500">
                           <span>Sources:</span>
                           {msg.sources.slice(0, 2).map((source, sIdx) => (
                             <Link
                               key={sIdx}
                               href={source.url}
                               onClick={() => setIsMinimized(true)}
-                              className="inline-flex items-center gap-1 text-stone-700 hover:text-[#845E1B] underline underline-offset-2 truncate max-w-[190px]"
+                              className="inline-flex items-center gap-1 text-stone-700 hover:text-[#706028] underline underline-offset-2 truncate max-w-[190px]"
                             >
                               <span className="truncate">{source.title}</span>
                               <ExternalLink className="w-2.5 h-2.5 shrink-0" />
@@ -789,7 +789,7 @@ export default function PropertyAssistantModal({
                             key={qIdx}
                             type="button"
                             onClick={() => handleSend(q)}
-                            className="touch-manipulation text-xs text-stone-700 hover:text-[#141416] bg-white hover:bg-[#F3EFE6] border border-[#E2DDD2] hover:border-[#B99A63] px-3 py-2 rounded-lg transition-colors text-left min-h-[38px]"
+                            className="touch-manipulation text-xs text-stone-700 hover:text-[#302D22] bg-white hover:bg-[#F1EDE2] border border-[#E2DCCB] hover:border-[#C9A44C] px-3 py-2 rounded-lg transition-colors text-left min-h-[38px]"
                           >
                             {q}
                           </button>
@@ -802,13 +802,13 @@ export default function PropertyAssistantModal({
 
               {/* In-Chat Site Visit Booking Form */}
               {bookingProperty && (
-                <div className="bg-white border border-[#B99A63] p-4 rounded-xl shadow-md space-y-3 animate-in fade-in duration-150">
+                <div className="bg-white border border-[#C9A44C] p-4 rounded-xl shadow-md space-y-3 animate-in fade-in duration-150">
                   <div className="flex justify-between items-start gap-2">
                     <div>
-                      <span className="text-[11px] font-semibold text-[#845E1B] block">
+                      <span className="text-[11px] font-semibold text-[#706028] block">
                         Private Site Visit Request
                       </span>
-                      <h4 className="font-serif text-sm sm:text-base font-semibold text-[#141416]">
+                      <h4 className="font-serif text-sm sm:text-base font-semibold text-[#302D22]">
                         {bookingProperty.title}
                       </h4>
                       <p className="text-xs text-stone-500">
@@ -854,7 +854,7 @@ export default function PropertyAssistantModal({
                             setBookingForm({ ...bookingForm, fullName: e.target.value })
                           }
                           suppressHydrationWarning
-                          className="w-full bg-[#FAF9F5] border border-[#DFD9CE] focus:border-[#141416] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
                         />
                       </div>
                       <div>
@@ -870,7 +870,7 @@ export default function PropertyAssistantModal({
                             setBookingForm({ ...bookingForm, phone: e.target.value })
                           }
                           suppressHydrationWarning
-                          className="w-full bg-[#FAF9F5] border border-[#DFD9CE] focus:border-[#141416] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
                         />
                       </div>
                     </div>
@@ -889,7 +889,7 @@ export default function PropertyAssistantModal({
                             setBookingForm({ ...bookingForm, email: e.target.value })
                           }
                           suppressHydrationWarning
-                          className="w-full bg-[#FAF9F5] border border-[#DFD9CE] focus:border-[#141416] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
                         />
                       </div>
                       <div>
@@ -905,7 +905,7 @@ export default function PropertyAssistantModal({
                             setBookingForm({ ...bookingForm, visitDate: e.target.value })
                           }
                           suppressHydrationWarning
-                          className="w-full bg-[#FAF9F5] border border-[#DFD9CE] focus:border-[#141416] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
+                          className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-hidden px-3 py-2 rounded-lg text-base sm:text-xs min-h-[40px]"
                         />
                       </div>
                     </div>
@@ -914,14 +914,14 @@ export default function PropertyAssistantModal({
                       <button
                         type="button"
                         onClick={() => setBookingProperty(null)}
-                        className="touch-manipulation px-3.5 py-2 text-xs text-stone-600 hover:text-stone-900 min-h-[38px]"
+                        className="touch-manipulation px-3.5 py-2 text-xs text-[#777263] hover:text-stone-900 min-h-[38px]"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isBookingSubmitting}
-                        className="touch-manipulation bg-[#141416] hover:bg-[#B99A63] text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5 min-h-[38px]"
+                        className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5 min-h-[38px]"
                       >
                         <span>
                           {isBookingSubmitting ? 'Reserving...' : 'Confirm Viewing'}
@@ -937,9 +937,9 @@ export default function PropertyAssistantModal({
               {isLoading && (
                 <div className="flex items-center gap-2 text-stone-500 text-xs py-1 px-1">
                   <div className="flex gap-1 items-center">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce [animation-delay:0.15s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce [animation-delay:0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce [animation-delay:0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce [animation-delay:0.3s]" />
                   </div>
                   <span>Checking verified inventory...</span>
                 </div>
@@ -954,9 +954,9 @@ export default function PropertyAssistantModal({
                 e.preventDefault();
                 handleSend();
               }}
-              className="px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E6E1D6] shrink-0"
+              className="px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E2DCCB] shrink-0"
             >
-              <div className="flex items-center gap-2 bg-[#FAF9F5] border border-[#DFD9CE] focus-within:border-[#B99A63] focus-within:bg-white rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-colors">
+              <div className="flex items-center gap-2 bg-[#FAF9F4] border border-[#E2DCCB] focus-within:border-[#C9A44C] focus-within:bg-white rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-colors">
                 <input
                   ref={inputRef}
                   type="text"
@@ -964,13 +964,13 @@ export default function PropertyAssistantModal({
                   onChange={(e) => setInput(e.target.value)}
                   suppressHydrationWarning
                   placeholder="Ask about Baner 2 BHK, Aura Sky, prices..."
-                  className="flex-1 min-w-0 bg-transparent focus:outline-hidden text-base sm:text-xs text-[#141416] placeholder:text-stone-400 min-h-[38px]"
+                  className="flex-1 min-w-0 bg-transparent focus:outline-hidden text-base sm:text-xs text-[#302D22] placeholder:text-stone-400 min-h-[38px]"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
                   aria-label="Send message"
-                  className="touch-manipulation bg-[#141416] hover:bg-[#B99A63] disabled:opacity-35 text-white w-10 h-10 rounded-xl transition-colors flex items-center justify-center shrink-0"
+                  className="touch-manipulation bg-[#292719] hover:bg-[#C9A44C] disabled:opacity-35 text-white w-10 h-10 rounded-xl transition-colors flex items-center justify-center shrink-0"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -983,9 +983,9 @@ export default function PropertyAssistantModal({
             TAB 2: VERIFIED LISTINGS VIEW
            ========================================================================= */}
         {activeTab === 'inventory' && (
-          <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF9F5]">
+          <div className="flex-1 flex flex-col overflow-hidden bg-[#FAF9F4]">
             {/* City Filter Bar */}
-            <div className="px-3 py-2 bg-white border-b border-[#EAE5DA] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+            <div className="px-3 py-2 bg-white border-b border-[#E2DCCB] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
               {['All', 'Pune', 'Nashik', 'Panvel, Mumbai'].map((city) => (
                 <button
                   key={city}
@@ -993,8 +993,8 @@ export default function PropertyAssistantModal({
                   onClick={() => setInventoryCityFilter(city)}
                   className={`touch-manipulation whitespace-nowrap shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors min-h-[34px] ${
                     inventoryCityFilter === city
-                      ? 'bg-[#141416] text-white'
-                      : 'bg-[#FAF9F5] text-stone-700 hover:text-[#141416] border border-[#E6E1D6]'
+                      ? 'bg-[#292719] text-white'
+                      : 'bg-[#FAF9F4] text-stone-700 hover:text-[#302D22] border border-[#E2DCCB]'
                   }`}
                 >
                   {city}
@@ -1004,11 +1004,11 @@ export default function PropertyAssistantModal({
 
             {/* Scrollable Listings */}
             <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-3 sm:p-4 space-y-3 chatbot-scroll-container pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <div className="flex items-center justify-between text-xs text-stone-600">
-                <span className="font-medium text-[#141416] tabular-nums">
+              <div className="flex items-center justify-between text-xs text-[#777263]">
+                <span className="font-medium text-[#302D22] tabular-nums">
                   {filteredInventory.length} Verified Properties
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] text-[#845E1B]">
+                <span className="inline-flex items-center gap-1 text-[11px] text-[#706028]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>MahaRERA Audited</span>
                 </span>
@@ -1021,7 +1021,7 @@ export default function PropertyAssistantModal({
                   <button
                     type="button"
                     onClick={() => setInventoryCityFilter('All')}
-                    className="text-xs text-[#845E1B] underline font-medium"
+                    className="text-xs text-[#706028] underline font-medium"
                   >
                     Show all locations
                   </button>
@@ -1039,7 +1039,7 @@ export default function PropertyAssistantModal({
                     return (
                       <div
                         key={prop.id}
-                        className="bg-white border border-[#E6E1D6] rounded-xl overflow-hidden shadow-2xs hover:border-[#B99A63]/60 transition-colors flex flex-col justify-between group"
+                        className="bg-white border border-[#E2DCCB] rounded-xl overflow-hidden shadow-2xs hover:border-[#C9A44C]/60 transition-colors flex flex-col justify-between group"
                       >
                         <div className="relative aspect-[16/9] w-full bg-stone-200 overflow-hidden">
                           {thumbUrl ? (
@@ -1052,8 +1052,8 @@ export default function PropertyAssistantModal({
                               referrerPolicy="no-referrer"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-[#141416] text-stone-400">
-                              <Building className="w-8 h-8 text-[#B99A63]" />
+                            <div className="w-full h-full flex items-center justify-center bg-[#292719] text-stone-400">
+                              <Building className="w-8 h-8 text-[#C9A44C]" />
                             </div>
                           )}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
@@ -1061,7 +1061,7 @@ export default function PropertyAssistantModal({
                           <div className="absolute bottom-2.5 left-3 right-3 flex justify-between items-end gap-2 text-white">
                             <div className="min-w-0">
                               <p className="text-[11px] text-stone-200 flex items-center gap-1 truncate">
-                                <MapPin className="w-3 h-3 text-[#E8D39E] shrink-0" />
+                                <MapPin className="w-3 h-3 text-[#E5D18A] shrink-0" />
                                 <span className="truncate">
                                   {locality}, {city}
                                 </span>
@@ -1070,14 +1070,14 @@ export default function PropertyAssistantModal({
                                 {prop.title}
                               </h4>
                             </div>
-                            <span className="text-sm font-semibold text-[#E8DFD0] shrink-0 tabular-nums">
+                            <span className="text-sm font-semibold text-[#E5D18A] shrink-0 tabular-nums">
                               {prop.priceDisplay || prop.price}
                             </span>
                           </div>
                         </div>
 
                         <div className="p-3 space-y-2.5">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-stone-600 tabular-nums">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#777263] tabular-nums">
                             <span>
                               {prop.bedrooms && prop.bedrooms > 0
                                 ? `${prop.bedrooms} BHK`
@@ -1097,11 +1097,11 @@ export default function PropertyAssistantModal({
                             </p>
                           )}
 
-                          <div className="pt-2 border-t border-[#EFECE4] flex items-center justify-between gap-2">
+                          <div className="pt-2 border-t border-[#F1EDE2] flex items-center justify-between gap-2">
                             <Link
                               href={`/properties/${prop.slug}`}
                               onClick={() => setIsMinimized(true)}
-                              className="touch-manipulation text-xs font-medium text-[#141416] hover:text-[#845E1B] inline-flex items-center gap-1 min-h-[38px] px-2"
+                              className="touch-manipulation text-xs font-medium text-[#302D22] hover:text-[#706028] inline-flex items-center gap-1 min-h-[38px] px-2"
                             >
                               <span>Details</span>
                               <ChevronRight className="w-3.5 h-3.5" />
@@ -1114,7 +1114,7 @@ export default function PropertyAssistantModal({
                                   setBookingProperty(prop);
                                   setActiveTab('chat');
                                 }}
-                                className="touch-manipulation inline-flex items-center gap-1.5 bg-[#141416] hover:bg-[#B99A63] text-white text-xs font-medium px-3 py-2 rounded-lg transition-colors min-h-[38px]"
+                                className="touch-manipulation inline-flex items-center gap-1.5 bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-medium px-3 py-2 rounded-lg transition-colors min-h-[38px]"
                               >
                                 <Calendar className="w-3.5 h-3.5" />
                                 <span>Book Visit</span>

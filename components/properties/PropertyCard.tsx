@@ -71,7 +71,7 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
 
   if (viewMode === 'list') {
     return (
-      <div className="bg-white border border-[#E8E5DF] hover:border-[#B99A63]/60 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col md:flex-row group">
+      <div className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C]/60 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col md:flex-row group">
         
         {/* Image column */}
         <div className="relative md:w-80 h-64 md:h-auto overflow-hidden bg-stone-900 flex-shrink-0">
@@ -92,11 +92,11 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
           {/* Badges / indicators */}
           <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
             {property.isFeatured && (
-              <span className="bg-[#171717]/92 text-[#FAF9F5] text-[10px] tracking-wider uppercase px-2 py-0.5 rounded font-medium">
+              <span className="bg-[#292719]/92 text-[#FAF9F4] text-[10px] tracking-wider uppercase px-2 py-0.5 rounded font-medium">
                 Signature Collection
               </span>
             )}
-            <span className="bg-[#B99A63] text-white text-[10px] tracking-wider uppercase px-2 py-0.5 rounded font-medium">
+            <span className="bg-[#C9A44C] text-white text-[10px] tracking-wider uppercase px-2 py-0.5 rounded font-medium">
               For {property.listingType === 'buy' ? 'Sale' : 'Lease'}
             </span>
           </div>
@@ -105,7 +105,7 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
           <button
             onClick={toggleSave}
             aria-label={isSaved ? "Remove from saved" : "Save property"}
-            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#171717] flex items-center justify-center shadow-md transition-all touch-manipulation z-10"
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#302D22] flex items-center justify-center shadow-md transition-all touch-manipulation z-10"
           >
             <Heart className={`w-4 h-4 ${isSaved ? 'fill-red-500 text-red-500' : 'text-stone-700'}`} />
           </button>
@@ -115,14 +115,14 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
         <div className="p-6 flex-1 flex flex-col justify-between">
           <div>
             {/* Metadata unboxed */}
-            <div className="flex items-center gap-2 text-xs text-[#777777] mb-1.5">
+            <div className="flex items-center gap-2 text-xs text-[#777263] mb-1.5">
               <span>{property.propertyType}</span>
               <span aria-hidden="true">·</span>
               <span>{property.location.locality}, {property.location.city}</span>
               {property.isReraApproved && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#B99A63] font-medium flex items-center gap-1">
+                  <span className="text-[#C9A44C] font-medium flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     RERA
                   </span>
@@ -132,48 +132,48 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
 
             {/* Title */}
             <Link href={`/properties/${property.slug}`}>
-              <h3 className="font-serif text-xl text-[#171717] group-hover:text-[#B99A63] transition-colors leading-snug">
+              <h3 className="font-serif text-xl text-[#302D22] group-hover:text-[#C9A44C] transition-colors leading-snug">
                 {property.title}
               </h3>
             </Link>
 
-            <p className="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+            <p className="text-xs text-[#777263] mt-2 line-clamp-2 leading-relaxed">
               {property.description}
             </p>
 
             {/* Specs row */}
-            <div className="flex flex-wrap items-center gap-5 mt-4 pt-4 border-t border-[#E8E5DF] text-xs text-[#444444]">
+            <div className="flex flex-wrap items-center gap-5 mt-4 pt-4 border-t border-[#E2DCCB] text-xs text-[#777263]">
               {property.bedrooms > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <Bed className="w-4 h-4 text-[#B99A63]" />
+                  <Bed className="w-4 h-4 text-[#C9A44C]" />
                   <span>{property.bedrooms} Beds</span>
                 </div>
               )}
               {property.bathrooms > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <Bath className="w-4 h-4 text-[#B99A63]" />
+                  <Bath className="w-4 h-4 text-[#C9A44C]" />
                   <span>{property.bathrooms} Baths</span>
                 </div>
               )}
               <div className="flex items-center gap-1.5">
-                <Maximize2 className="w-4 h-4 text-[#B99A63]" />
+                <Maximize2 className="w-4 h-4 text-[#C9A44C]" />
                 <span>{(property.carpetAreaSqFt || 0).toLocaleString('en-IN')} sq.ft. carpet</span>
               </div>
             </div>
           </div>
 
           {/* Price & CTA */}
-          <div className="mt-5 pt-4 border-t border-[#E8E5DF] flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5 pt-4 border-t border-[#E2DCCB] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-[11px] text-[#777777] uppercase tracking-wider block">Offered At</span>
-              <span className="font-serif text-2xl font-normal text-[#171717]">
+              <span className="text-[11px] text-[#777263] uppercase tracking-wider block">Offered At</span>
+              <span className="font-serif text-2xl font-normal text-[#302D22]">
                 {property.priceDisplay}
               </span>
             </div>
 
             <Link
               href={`/properties/${property.slug}`}
-              className="inline-flex items-center gap-1.5 bg-[#171717] group-hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded transition-all"
+              className="inline-flex items-center gap-1.5 bg-[#292719] group-hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded transition-all"
             >
               <span>Explore Residence</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -187,7 +187,7 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
 
   // Grid view (default)
   return (
-    <div className="bg-white border border-[#E5E2DC] hover:border-[#D4AF37] rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
+    <div className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
       
       {/* Property Image Container */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-900">
@@ -212,11 +212,11 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
           {property.isFeatured && (
-            <span className="bg-[#0D0D0F]/92 text-white border border-white/20 text-[10px] tracking-wider uppercase px-2.5 py-1 rounded font-medium">
+            <span className="bg-[#292719]/92 text-white border border-white/20 text-[10px] tracking-wider uppercase px-2.5 py-1 rounded font-medium">
               Signature Trophy
             </span>
           )}
-          <span className="bg-[#D4AF37] text-[#0D0D0F] text-[10px] tracking-wider uppercase px-2.5 py-1 rounded font-bold">
+          <span className="bg-[#C9A44C] text-[#302D22] text-[10px] tracking-wider uppercase px-2.5 py-1 rounded font-bold">
             For {property.listingType === 'buy' ? 'Sale' : 'Lease'}
           </span>
         </div>
@@ -225,21 +225,21 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
         <button
           onClick={toggleSave}
           aria-label={isSaved ? "Remove from saved" : "Save property"}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0D0D0F]/85 hover:bg-[#0D0D0F] text-white flex items-center justify-center border border-white/15 transition-colors shadow touch-manipulation z-10"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#292719]/85 hover:bg-[#292719] text-white flex items-center justify-center border border-white/15 transition-colors shadow touch-manipulation z-10"
         >
-          <Heart className={`w-4 h-4 ${isSaved ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-stone-300'}`} />
+          <Heart className={`w-4 h-4 ${isSaved ? 'fill-[#C9A44C] text-[#C9A44C]' : 'text-stone-300'}`} />
         </button>
 
         {/* Price Tag Overlay with Champagne Gold Font */}
-        <div className="absolute bottom-3 left-3 bg-[#0D0D0F]/92 border border-white/10 text-white px-3 py-1.5 rounded-lg shadow-md">
-          <span className="font-serif text-lg font-normal tracking-wide text-[#E8DFD0]">
+        <div className="absolute bottom-3 left-3 bg-[#292719]/92 border border-white/10 text-white px-3 py-1.5 rounded-lg shadow-md">
+          <span className="font-serif text-lg font-normal tracking-wide text-[#E5D18A]">
             {property.priceDisplay}
           </span>
         </div>
 
         {/* Locality badge on right */}
         <div className="absolute bottom-3 right-3 text-[11px] text-stone-200 bg-black/75 px-2 py-1 rounded flex items-center gap-1">
-          <MapPin className="w-3 h-3 text-[#D4AF37]" />
+          <MapPin className="w-3 h-3 text-[#C9A44C]" />
           <span>{property.location.city}</span>
         </div>
       </div>
@@ -255,7 +255,7 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
             {property.isReraApproved && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#B99A63] font-medium flex items-center gap-0.5">
+                <span className="text-[#C9A44C] font-medium flex items-center gap-0.5">
                   <ShieldCheck className="w-3 h-3" />
                   RERA
                 </span>
@@ -265,18 +265,18 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
 
           {/* Title */}
           <Link href={`/properties/${property.slug}`}>
-            <h3 className="font-serif text-xl text-[#0D0D0F] group-hover:text-[#B99A63] transition-colors leading-snug line-clamp-1 font-normal">
+            <h3 className="font-serif text-xl text-[#302D22] group-hover:text-[#C9A44C] transition-colors leading-snug line-clamp-1 font-normal">
               {property.title}
             </h3>
           </Link>
 
-          <p className="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed font-light">
+          <p className="text-xs text-[#777263] mt-2 line-clamp-2 leading-relaxed font-light">
             {property.tagline || property.description}
           </p>
         </div>
 
         {/* Specs footer */}
-        <div className="mt-4 pt-3.5 border-t border-[#EAE7E1] flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700">
+        <div className="mt-4 pt-3.5 border-t border-[#E2DCCB] flex flex-wrap items-center justify-between gap-2 text-xs text-stone-700">
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             {property.bedrooms > 0 && (
               <span className="font-medium" title={`${property.bedrooms} Bedrooms`}>{property.bedrooms} BHK</span>
@@ -289,7 +289,7 @@ function PropertyCard({ property, viewMode = 'grid' }: PropertyCardProps) {
 
           <Link
             href={`/properties/${property.slug}`}
-            className="text-xs font-semibold uppercase tracking-wider text-[#0D0D0F] group-hover:text-[#B99A63] flex items-center gap-1 transition-colors"
+            className="text-xs font-semibold uppercase tracking-wider text-[#302D22] group-hover:text-[#C9A44C] flex items-center gap-1 transition-colors"
           >
             <span>Dossier</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

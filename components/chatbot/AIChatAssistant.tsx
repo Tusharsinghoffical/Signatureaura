@@ -462,7 +462,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
         {!isOpen && (
           <div className="relative group">
             {/* Glowing Pulsing Ring */}
-            <span className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-[#B99A63] to-amber-500 opacity-70 blur-xs group-hover:opacity-100 animate-pulse transition duration-500" />
+            <span className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-[#C9A44C] to-amber-500 opacity-70 blur-xs group-hover:opacity-100 animate-pulse transition duration-500" />
 
             <button
               onClick={() => {
@@ -470,12 +470,12 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                 setUnreadCount(0);
               }}
               aria-label="Open 24/7 AI Chat Assistant"
-              className="relative flex items-center gap-2.5 bg-[#171717] hover:bg-[#222222] text-[#FAF9F5] border border-[#B99A63]/60 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
+              className="relative flex items-center gap-2.5 bg-[#292719] hover:bg-[#363322] text-[#FAF9F4] border border-[#C9A44C]/60 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
             >
               {/* Avatar Icon with Online Badge */}
-              <div className="relative w-8 h-8 rounded-full bg-[#B99A63]/20 border border-[#B99A63] flex items-center justify-center shrink-0">
-                <Bot className="w-4 h-4 text-[#E8D39E]" />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#171717]" />
+              <div className="relative w-8 h-8 rounded-full bg-[#C9A44C]/20 border border-[#C9A44C] flex items-center justify-center shrink-0">
+                <Bot className="w-4 h-4 text-[#E5D18A]" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#292719]" />
               </div>
 
               <div className="text-left hidden sm:block">
@@ -505,14 +505,14 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
         <div 
           role="dialog"
           aria-label="AI Chat Assistant"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] max-w-[430px] h-[85vh] max-h-[660px] flex flex-col bg-[#141416]/95 backdrop-blur-xl border border-[#2D2D32] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] max-w-[430px] h-[85vh] max-h-[660px] flex flex-col bg-[#292719]/95 backdrop-blur-xl border border-[#413D28] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300"
         >
           {/* Header Bar */}
-          <div className="bg-[#1C1C20] px-4 py-3.5 border-b border-[#2D2D32] flex items-center justify-between shrink-0">
+          <div className="bg-[#363322] px-4 py-3.5 border-b border-[#413D28] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-full bg-[#B99A63]/25 border border-[#B99A63] flex items-center justify-center shrink-0 shadow-inner">
-                <Bot className="w-5 h-5 text-[#E8D39E]" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#1C1C20]" />
+              <div className="relative w-9 h-9 rounded-full bg-[#C9A44C]/25 border border-[#C9A44C] flex items-center justify-center shrink-0 shadow-inner">
+                <Bot className="w-5 h-5 text-[#E5D18A]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#363322]" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -554,13 +554,13 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
           </div>
 
           {/* Quick Action Pills Strip below Header */}
-          <div className="bg-[#18181B] px-3 py-2 border-b border-[#2D2D32] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0 touch-action-pan-x">
+          <div className="bg-[#292719] px-3 py-2 border-b border-[#413D28] flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0 touch-action-pan-x">
             <button
               type="button"
               onClick={() => setShowBookingForm(prev => !prev)}
-              className="text-[11px] bg-[#B99A63]/20 hover:bg-[#B99A63]/30 text-[#E8D39E] border border-[#B99A63]/50 px-2.5 py-1 rounded-full whitespace-nowrap transition-all font-medium flex items-center gap-1 shrink-0"
+              className="text-[11px] bg-[#C9A44C]/20 hover:bg-[#C9A44C]/30 text-[#E5D18A] border border-[#C9A44C]/50 px-2.5 py-1 rounded-full whitespace-nowrap transition-all font-medium flex items-center gap-1 shrink-0"
             >
-              <Calendar className="w-3 h-3 text-[#B99A63]" />
+              <Calendar className="w-3 h-3 text-[#C9A44C]" />
               <span>{showBookingForm ? 'Back to Chat' : '📅 Book Strategy Call'}</span>
             </button>
             <button
@@ -597,11 +597,11 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
               3. IN-CHAT STRATEGY CALL BOOKING FORM (Toggleable)
              ===================================================================== */}
           {showBookingForm ? (
-            <div className="flex-1 overflow-y-auto p-4 bg-[#101012] text-stone-200">
-              <div className="bg-[#1A1A1E] border border-[#2D2D32] rounded-2xl p-4 sm:p-5 shadow-lg">
+            <div className="flex-1 overflow-y-auto p-4 bg-[#292719] text-stone-200">
+              <div className="bg-[#363322] border border-[#413D28] rounded-2xl p-4 sm:p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3 border-b border-stone-800 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#B99A63]" />
+                    <Calendar className="w-4 h-4 text-[#C9A44C]" />
                     <h4 className="font-serif text-sm font-semibold text-white">
                       Book Free 30-Min Strategy Call
                     </h4>
@@ -626,7 +626,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                       placeholder="e.g. Rahul Sharma"
                       value={bookingData.name}
                       onChange={e => setBookingData({ ...bookingData, name: e.target.value })}
-                      className="w-full bg-[#121214] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#B99A63]"
+                      className="w-full bg-[#292719] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#C9A44C]"
                     />
                   </div>
 
@@ -640,7 +640,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                       placeholder="+91 98765 43210"
                       value={bookingData.phone}
                       onChange={e => setBookingData({ ...bookingData, phone: e.target.value })}
-                      className="w-full bg-[#121214] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#B99A63]"
+                      className="w-full bg-[#292719] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#C9A44C]"
                     />
                   </div>
 
@@ -651,7 +651,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                     <select
                       value={bookingData.service}
                       onChange={e => setBookingData({ ...bookingData, service: e.target.value })}
-                      className="w-full bg-[#121214] border border-stone-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#B99A63]"
+                      className="w-full bg-[#292719] border border-stone-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#C9A44C]"
                     >
                       {CHAT_CONFIG.CORE_SERVICES.map((s, idx) => (
                         <option key={idx} value={s} className="bg-stone-900 text-white">
@@ -669,7 +669,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                       type="date"
                       value={bookingData.date}
                       onChange={e => setBookingData({ ...bookingData, date: e.target.value })}
-                      className="w-full bg-[#121214] border border-stone-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#B99A63]"
+                      className="w-full bg-[#292719] border border-stone-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#C9A44C]"
                     />
                   </div>
 
@@ -682,13 +682,13 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                       placeholder="Tell us what you are looking to automate or build..."
                       value={bookingData.description}
                       onChange={e => setBookingData({ ...bookingData, description: e.target.value })}
-                      className="w-full bg-[#121214] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#B99A63] resize-none"
+                      className="w-full bg-[#292719] border border-stone-700 rounded-lg px-3 py-2 text-white placeholder-stone-500 focus:outline-none focus:border-[#C9A44C] resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-[#B99A63] to-amber-600 hover:from-[#c5a86f] hover:to-amber-500 text-[#171717] font-semibold py-2.5 rounded-lg shadow-md transition-all flex items-center justify-center gap-1.5"
+                    className="w-full bg-gradient-to-r from-[#C9A44C] to-amber-600 hover:from-[#c5a86f] hover:to-amber-500 text-[#302D22] font-semibold py-2.5 rounded-lg shadow-md transition-all flex items-center justify-center gap-1.5"
                   >
                     <span>Confirm & Schedule Call</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -700,7 +700,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
             /* =====================================================================
                 4. MESSAGES STREAM (With TTS, Copy, Assumption Chips & Rich Markdown)
                ===================================================================== */
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#101012] text-xs sm:text-sm">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#292719] text-xs sm:text-sm">
               {messages.map((m) => (
                 <div
                   key={m.id}
@@ -709,15 +709,15 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                   <div
                     className={`relative max-w-[88%] p-3.5 rounded-2xl leading-relaxed shadow-sm ${
                       m.role === 'user'
-                        ? 'bg-gradient-to-r from-[#B99A63] to-amber-600 text-[#171717] font-medium rounded-br-xs'
-                        : 'bg-[#1A1A1E] text-stone-200 border border-[#2D2D32] rounded-bl-xs'
+                        ? 'bg-gradient-to-r from-[#C9A44C] to-amber-600 text-[#302D22] font-medium rounded-br-xs'
+                        : 'bg-[#363322] text-stone-200 border border-[#413D28] rounded-bl-xs'
                     }`}
                   >
                     {/* Bot Header Badge */}
                     {m.role === 'assistant' && (
-                      <div className="flex items-center justify-between gap-1.5 mb-2 pb-1.5 border-b border-stone-800 text-[10px] text-[#B99A63]">
+                      <div className="flex items-center justify-between gap-1.5 mb-2 pb-1.5 border-b border-stone-800 text-[10px] text-[#C9A44C]">
                         <div className="flex items-center gap-1 font-mono uppercase">
-                          <Database className="w-2.5 h-2.5 text-[#B99A63]" />
+                          <Database className="w-2.5 h-2.5 text-[#C9A44C]" />
                           <span>Knowledge Grounded</span>
                         </div>
 
@@ -765,9 +765,9 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                         <button
                           type="button"
                           onClick={() => setShowBookingForm(true)}
-                          className="w-full bg-[#B99A63]/20 hover:bg-[#B99A63]/30 text-[#E8D39E] border border-[#B99A63]/50 py-1.5 px-3 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5"
+                          className="w-full bg-[#C9A44C]/20 hover:bg-[#C9A44C]/30 text-[#E5D18A] border border-[#C9A44C]/50 py-1.5 px-3 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5"
                         >
-                          <Calendar className="w-3 h-3 text-[#B99A63]" />
+                          <Calendar className="w-3 h-3 text-[#C9A44C]" />
                           <span>Book Free 30-Min Strategy Call</span>
                         </button>
                       </div>
@@ -799,10 +799,10 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                             key={cIdx}
                             type="button"
                             onClick={() => handleSend(chip)}
-                            className="text-[11px] bg-[#18181B] hover:bg-[#B99A63]/25 text-stone-300 hover:text-white border border-stone-800 hover:border-[#B99A63]/50 px-2.5 py-1 rounded-full transition-all text-left flex items-center gap-1"
+                            className="text-[11px] bg-[#292719] hover:bg-[#C9A44C]/25 text-stone-300 hover:text-white border border-stone-800 hover:border-[#C9A44C]/50 px-2.5 py-1 rounded-full transition-all text-left flex items-center gap-1"
                           >
                             <span>{chip}</span>
-                            <ChevronRight className="w-2.5 h-2.5 text-[#B99A63]" />
+                            <ChevronRight className="w-2.5 h-2.5 text-[#C9A44C]" />
                           </button>
                         ))}
                       </div>
@@ -813,12 +813,12 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
 
               {/* Realistic 3-Dot Animated Typing Indicator */}
               {isTyping && (
-                <div className="flex items-center gap-2 bg-[#1A1A1E] text-stone-300 border border-[#2D2D32] px-3.5 py-2.5 rounded-2xl w-fit">
-                  <Bot className="w-3.5 h-3.5 text-[#B99A63]" />
+                <div className="flex items-center gap-2 bg-[#363322] text-stone-300 border border-[#413D28] px-3.5 py-2.5 rounded-2xl w-fit">
+                  <Bot className="w-3.5 h-3.5 text-[#C9A44C]" />
                   <div className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-bounce" />
                   </div>
                   <span className="text-[11px] text-stone-400 ml-1">Formulating verified reply...</span>
                 </div>
@@ -832,7 +832,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
               5. INPUT BAR & CONTROLS
              ===================================================================== */}
           {!showBookingForm && (
-            <div className="bg-[#18181B] p-3 border-t border-[#2D2D32] shrink-0">
+            <div className="bg-[#292719] p-3 border-t border-[#413D28] shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -845,14 +845,14 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about pricing, MVP speed, automations..."
-                  className="flex-1 bg-[#101012] border border-stone-800 text-stone-200 placeholder-stone-500 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#B99A63] transition-colors"
+                  className="flex-1 bg-[#292719] border border-stone-800 text-stone-200 placeholder-stone-500 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#C9A44C] transition-colors"
                 />
 
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
                   aria-label="Send message"
-                  className="bg-[#B99A63] hover:bg-amber-600 disabled:opacity-40 disabled:hover:bg-[#B99A63] text-[#171717] p-2.5 rounded-xl font-bold transition-all shrink-0 active:scale-95"
+                  className="bg-[#C9A44C] hover:bg-amber-600 disabled:opacity-40 disabled:hover:bg-[#C9A44C] text-[#302D22] p-2.5 rounded-xl font-bold transition-all shrink-0 active:scale-95"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -860,7 +860,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
 
               <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-stone-900 text-[10px] text-stone-500">
                 <span className="flex items-center gap-1">
-                  <ShieldCheck className="w-3 h-3 text-[#B99A63]" />
+                  <ShieldCheck className="w-3 h-3 text-[#C9A44C]" />
                   <span>100% Private & NDA Protected</span>
                 </span>
                 <button

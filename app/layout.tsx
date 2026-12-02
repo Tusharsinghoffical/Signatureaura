@@ -10,7 +10,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#171717',
+  themeColor: '#292719',
 };
 
 const playfair = Playfair_Display({
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   creator: 'Signature Aura Pvt. Ltd.',
   publisher: 'Signature Aura Pvt. Ltd.',
   icons: {
-    icon: '/assets/branding/signature-aura-logo-official.png',
-    apple: '/assets/branding/signature-aura-logo-official.png',
+    icon: '/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg',
+    apple: '/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg',
   },
   alternates: {
     canonical: BASE_URL,
@@ -125,8 +125,8 @@ export default function RootLayout({
         legalName: 'Signature Aura Pvt. Ltd.',
         alternateName: ['Signature Aura', 'Signature Aura Real Estate Advisory'],
         url: BASE_URL,
-        logo: `${BASE_URL}/assets/branding/signature-aura-logo-official.png`,
-        image: `${BASE_URL}/assets/branding/signature-aura-logo-official.png`,
+        logo: `${BASE_URL}/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg`,
+        image: `${BASE_URL}/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg`,
         description: 'MahaRERA-verified residential development and real estate advisory firm operating across Pune (Baner-Sus), Nashik (Gangapur Road), and Panvel, Mumbai.',
         telephone: BUSINESS_CONFIG.phoneNumber,
         email: BUSINESS_CONFIG.email,
@@ -301,7 +301,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(multiEntitySchema) }}
         />
       </head>
-      <body className="antialiased selection:bg-[#B99A63]/25 font-sans" suppressHydrationWarning>
+      <body className="antialiased selection:bg-[#C9A44C]/25 selection:text-[#302D22] font-sans" suppressHydrationWarning>
         {children}
         <Analytics />
         <SpeedInsights />

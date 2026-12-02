@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  --bg-main: #FAF9F4;
+  --bg-secondary: #F1EDE2;
+  --gold-primary: #C9A44C;
+  --gold-light: #E5D18A;
+  --olive-dark: #706028;
+  --bg-dark: #292719;
+  --text-heading: #302D22;
+  --text-paragraph: #777263;
+  --bg-card: #FFFFFF;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -13,8 +25,8 @@
   }
   body {
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    background-color: #FAF9F5;
-    color: #171717;
+    background-color: #FAF9F4;
+    color: #302D22;
     width: 100%;
     max-width: 100vw;
     min-width: 0;
@@ -103,14 +115,14 @@
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #B99A63 #FAF9F5;
+  scrollbar-color: #C9A44C #FAF9F4;
   -webkit-overflow-scrolling: touch;
 }
 .scrollbar-thin::-webkit-scrollbar {
   height: 4px;
 }
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #B99A63;
+  background: #C9A44C;
   border-radius: 4px;
 }
 

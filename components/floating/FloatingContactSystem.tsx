@@ -136,49 +136,49 @@ export default function FloatingContactSystem() {
           
           {/* 1. AI Property Assistant Launcher */}
           <div className="relative group">
-            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#171717] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#292719] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
               Ask AI Property Assistant
             </div>
             <button
               onClick={openChatModal}
               aria-label="Ask AI Property Assistant"
-              className="touch-manipulation w-13 h-13 min-w-[52px] min-h-[52px] rounded-full bg-[#171717] hover:bg-[#222222] text-[#B99A63] hover:text-[#D4AF37] flex items-center justify-center shadow-xl border border-[#B99A63]/80 hover:border-[#E8D39E] hover:scale-105 transition-all relative active:scale-95 group/btn"
+              className="touch-manipulation w-13 h-13 min-w-[52px] min-h-[52px] rounded-full bg-[#292719] hover:bg-[#363322] text-[#C9A44C] hover:text-[#C9A44C] flex items-center justify-center shadow-xl border border-[#C9A44C]/80 hover:border-[#E5D18A] hover:scale-105 transition-all relative active:scale-95 group/btn"
             >
-              <BotMessageSquare className="w-6 h-6 text-[#E8D39E] group-hover/btn:scale-110 transition-transform" />
+              <BotMessageSquare className="w-6 h-6 text-[#E5D18A] group-hover/btn:scale-110 transition-transform" />
             </button>
           </div>
 
           {/* 2. Instant Callback / Quick Enquiry */}
           <div className="relative group">
-            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#171717] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#292719] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
               Request VIP Callback
             </div>
             <button
               onClick={() => setIsCallbackModalOpen(true)}
               aria-label="Request VIP Callback"
-              className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white hover:bg-[#FAF9F5] text-[#171717] border border-[#E8E5DF] flex items-center justify-center shadow-lg hover:scale-105 transition-all active:scale-95"
+              className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white hover:bg-[#FAF9F4] text-[#302D22] border border-[#E2DCCB] flex items-center justify-center shadow-lg hover:scale-105 transition-all active:scale-95"
             >
-              <Mail className="w-5 h-5 text-[#B99A63]" />
+              <Mail className="w-5 h-5 text-[#C9A44C]" />
             </button>
           </div>
 
           {/* 3. Direct Phone Call */}
           <div className="relative group">
-            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#171717] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#292719] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
               Call Concierge ({BUSINESS_CONFIG.phoneNumber})
             </div>
             <a
               href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
               aria-label="Call concierge"
-              className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white hover:bg-[#FAF9F5] text-[#171717] border border-[#E8E5DF] flex items-center justify-center shadow-lg hover:scale-105 transition-all active:scale-95"
+              className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-white hover:bg-[#FAF9F4] text-[#302D22] border border-[#E2DCCB] flex items-center justify-center shadow-lg hover:scale-105 transition-all active:scale-95"
             >
-              <Phone className="w-5 h-5 text-[#171717]" />
+              <Phone className="w-5 h-5 text-[#302D22]" />
             </a>
           </div>
 
           {/* 4. WhatsApp Official Floating Button */}
           <div className="relative group">
-            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#171717] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
+            <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#292719] text-white text-xs px-2.5 py-1.5 rounded tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md border border-stone-800">
               Chat on WhatsApp
             </div>
             <a
@@ -211,18 +211,18 @@ export default function FloatingContactSystem() {
           <button
             onClick={openChatModal}
             aria-label="Open AI property assistant"
-            className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-[#171717] hover:bg-[#222222] border border-[#B99A63]/80 text-white flex items-center justify-center shadow-2xl active:scale-95 transition-transform relative"
+            className="touch-manipulation w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-[#292719] hover:bg-[#363322] border border-[#C9A44C]/80 text-white flex items-center justify-center shadow-2xl active:scale-95 transition-transform relative"
           >
-            <BotMessageSquare className="w-5 h-5 text-[#E8D39E]" />
+            <BotMessageSquare className="w-5 h-5 text-[#E5D18A]" />
           </button>
 
           {/* Quick Callback Trigger */}
           <button
             onClick={() => setIsCallbackModalOpen(true)}
             aria-label="Request callback consultation"
-            className="touch-manipulation w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white text-[#171717] border border-[#E8E5DF] flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+            className="touch-manipulation w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white text-[#302D22] border border-[#E2DCCB] flex items-center justify-center shadow-lg active:scale-95 transition-transform"
           >
-            <Mail className="w-5 h-5 text-[#B99A63]" />
+            <Mail className="w-5 h-5 text-[#C9A44C]" />
           </button>
 
           {/* WhatsApp Floating Button */}
@@ -245,7 +245,7 @@ export default function FloatingContactSystem() {
          ========================================================================= */}
       {isCallbackModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-lg bg-[#FAF9F5] border border-[#E8E5DF] rounded-2xl shadow-2xl p-5 sm:p-8 max-h-[92dvh] overflow-y-auto">
+          <div className="relative w-full max-w-lg bg-[#FAF9F4] border border-[#E2DCCB] rounded-2xl shadow-2xl p-5 sm:p-8 max-h-[92dvh] overflow-y-auto">
             
             <button
               onClick={() => setIsCallbackModalOpen(false)}
@@ -256,13 +256,13 @@ export default function FloatingContactSystem() {
             </button>
 
             <div className="mb-6">
-              <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase">
+              <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase">
                 Private Advisory
               </span>
-              <h3 className="font-serif text-2xl text-[#171717] mt-1">
+              <h3 className="font-serif text-2xl text-[#302D22] mt-1">
                 Request a Confidential Callback
               </h3>
-              <p className="text-xs text-stone-600 mt-1">
+              <p className="text-xs text-[#777263] mt-1">
                 {pagePropertyTitle 
                   ? `Regarding: ${pagePropertyTitle}` 
                   : 'Connect directly with a Signature Aura Senior Partner for bespoke property guidance.'}
@@ -272,8 +272,8 @@ export default function FloatingContactSystem() {
             {submitSuccess ? (
               <div className="py-8 text-center space-y-3 animate-in fade-in">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h4 className="font-serif text-xl text-[#171717]">Callback Request Dispatched</h4>
-                <p className="text-sm text-stone-600">
+                <h4 className="font-serif text-xl text-[#302D22]">Callback Request Dispatched</h4>
+                <p className="text-sm text-[#777263]">
                   Redirecting you to our Senior Advisory Partner on WhatsApp...
                 </p>
                 {redirectWhatsAppUrl && (
@@ -319,7 +319,7 @@ export default function FloatingContactSystem() {
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       suppressHydrationWarning
-                      className="w-full bg-white border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                     />
                   </div>
 
@@ -334,7 +334,7 @@ export default function FloatingContactSystem() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       suppressHydrationWarning
-                      className="w-full bg-white border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                     />
                   </div>
                 </div>
@@ -351,7 +351,7 @@ export default function FloatingContactSystem() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       suppressHydrationWarning
-                      className="w-full bg-white border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                     />
                   </div>
 
@@ -362,7 +362,7 @@ export default function FloatingContactSystem() {
                     <select
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full bg-white border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#171717]"
+                      className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                     >
                       <option value="">Select Range (₹ 40 Lakh – ₹ 90 Lakh)</option>
                       <option value="₹ 40 Lakh – ₹ 55 Lakh">₹ 40 Lakh – ₹ 55 Lakh</option>
@@ -383,7 +383,7 @@ export default function FloatingContactSystem() {
                     placeholder="Tell us about your configuration requirements, timeline, or questions..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-white border border-[#E8E5DF] focus:border-[#171717] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#171717]"
+                    className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                   />
                 </div>
 
@@ -395,14 +395,14 @@ export default function FloatingContactSystem() {
                   <button
                     type="button"
                     onClick={() => setIsCallbackModalOpen(false)}
-                    className="px-4 py-2 text-xs tracking-wider text-stone-600 hover:text-stone-900 uppercase"
+                    className="px-4 py-2 text-xs tracking-wider text-[#777263] hover:text-stone-900 uppercase"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-[#171717] hover:bg-[#B99A63] text-white disabled:opacity-50 text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded transition-all flex items-center gap-2 shadow"
+                    className="bg-[#292719] hover:bg-[#C9A44C] text-white disabled:opacity-50 text-xs font-semibold tracking-wider uppercase px-6 py-3 rounded transition-all flex items-center gap-2 shadow"
                   >
                     {isSubmitting ? 'Registering...' : 'Request Callback'}
                     <Send className="w-3.5 h-3.5" />

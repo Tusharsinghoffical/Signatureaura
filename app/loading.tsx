@@ -3,33 +3,23 @@ import Image from 'next/image';
 
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#FAF9F4] flex items-center justify-center p-4">
       <div className="text-center flex flex-col items-center space-y-4">
-        {/* Glowing circular logo container */}
-        <div className="relative w-24 h-24 sm:w-28 sm:h-28 animate-pulse drop-shadow-xl">
+        {/* Official Logo */}
+        <div className="relative w-52 h-40 sm:w-64 sm:h-48 animate-pulse overflow-hidden">
           <Image
-            src="/assets/branding/signature-aura-logo-official.png?v=20261105"
+            src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
             alt="Signature Aura Developers"
             fill
-            className="object-contain"
-            priority
-          />
-        </div>
-
-        {/* Text Logo */}
-        <div className="relative h-12 sm:h-14 w-52 sm:w-60">
-          <Image
-            src="/assets/branding/logo-text-dark.png"
-            alt="Signature Aura Developers"
-            fill
-            className="object-contain"
+            sizes="(max-width: 640px) 208px, 256px"
+            className="object-cover object-center mix-blend-multiply"
             priority
           />
         </div>
 
         <div className="flex items-center gap-2 pt-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#B99A63] animate-ping" />
-          <span className="text-[10px] tracking-widest text-stone-500 uppercase font-mono">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#C9A44C] animate-ping" />
+          <span className="text-[10px] tracking-widest text-[#777263] uppercase font-mono">
             Loading Luxury Experience...
           </span>
         </div>

@@ -471,14 +471,15 @@ export default function AdminPage() {
   // Login Screen if not authenticated
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#171717] flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-[#222222] border border-[#333333] rounded-2xl p-8 shadow-2xl text-center space-y-6">
-          <div className="relative w-28 h-28 mx-auto drop-shadow-2xl">
+      <div className="min-h-screen bg-[#292719] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[#363322] border border-[#413D28] rounded-2xl p-8 shadow-2xl text-center space-y-6">
+          <div className="relative w-36 h-28 mx-auto rounded-2xl bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-2xl">
             <Image
-              src="/assets/branding/signature-aura-logo-official.png?v=20261105"
+              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
               alt="Signature Aura Developers"
               fill
-              className="object-contain"
+              sizes="144px"
+              className="object-cover object-center"
               priority
             />
           </div>
@@ -506,13 +507,13 @@ export default function AdminPage() {
                 value={adminPin}
                 onChange={(e) => setAdminPin(e.target.value)}
                 suppressHydrationWarning
-                className="w-full bg-[#171717] border border-[#333333] focus:border-[#B99A63] text-white px-3.5 py-2.5 rounded text-sm text-center tracking-widest focus:outline-none"
+                className="w-full bg-[#292719] border border-[#413D28] focus:border-[#C9A44C] text-white px-3.5 py-2.5 rounded text-sm text-center tracking-widest focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-[#B99A63] hover:bg-[#a68853] text-[#171717] font-semibold text-xs tracking-wider uppercase py-3 rounded transition-all shadow"
+              className="w-full bg-[#C9A44C] hover:bg-[#706028] text-[#302D22] hover:text-[#FAF9F4] font-semibold text-xs tracking-wider uppercase py-3 rounded transition-all shadow"
             >
               Authenticate & Enter
             </button>
@@ -556,29 +557,30 @@ export default function AdminPage() {
     });
 
   return (
-    <div className="min-h-screen bg-[#F5F3EF] text-[#171717] font-sans flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#F1EDE2] text-[#302D22] font-sans flex flex-col overflow-x-hidden">
       
       {/* Admin Top Navigation */}
-      <header className="bg-[#171717] text-white border-b border-[#2D2D2D] sticky top-0 z-30">
+      <header className="bg-[#292719] text-white border-b border-[#413D28] sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2.5 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-              <div className="relative w-8 h-8 sm:w-10 sm:h-10 shrink-0 drop-shadow-sm">
+            <Link href="/" className="flex items-center gap-2.5 group min-w-0">
+              <div className="relative w-14 h-10 sm:w-16 sm:h-11 shrink-0 rounded-lg bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-sm">
                 <Image
-                  src="/assets/branding/signature-aura-logo-official.png?v=20261105"
+                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
                   alt="Signature Aura Developers"
                   fill
-                  className="object-contain"
+                  sizes="64px"
+                  className="object-cover object-center"
                 />
               </div>
-              <div className="relative h-5 w-24 sm:h-6 sm:w-32 shrink-0">
-                <Image
-                  src="/assets/branding/logo-text.png"
-                  alt="Signature Aura"
-                  fill
-                  className="object-contain object-left"
-                />
+              <div className="hidden sm:flex flex-col leading-tight min-w-0">
+                <span className="font-serif text-sm sm:text-base tracking-[0.06em] text-[#FAF9F4] group-hover:text-[#E5D18A] transition-colors truncate">
+                  SIGNATURE AURA
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.24em] text-[#C9A44C] font-medium">
+                  Developers
+                </span>
               </div>
             </Link>
             <span className="hidden lg:inline text-stone-600">|</span>
@@ -630,7 +632,7 @@ export default function AdminPage() {
           <button
             onClick={() => setActiveTab('overview')}
             className={`py-3 px-2.5 sm:px-2 border-b-2 whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[44px] cursor-pointer ${
-              activeTab === 'overview' ? 'border-[#B99A63] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
+              activeTab === 'overview' ? 'border-[#C9A44C] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
@@ -639,43 +641,43 @@ export default function AdminPage() {
           <button
             onClick={() => setActiveTab('properties')}
             className={`py-3 px-2.5 sm:px-2 border-b-2 whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[44px] cursor-pointer ${
-              activeTab === 'properties' ? 'border-[#B99A63] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
+              activeTab === 'properties' ? 'border-[#C9A44C] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
             }`}
           >
             <Building className="w-3.5 h-3.5 shrink-0" />
             <span>Properties</span>
-            <span className="bg-[#2D2D2D] text-stone-300 text-[10px] px-1.5 py-0.5 rounded font-mono">
+            <span className="bg-[#363322] text-stone-300 text-[10px] px-1.5 py-0.5 rounded font-mono">
               {properties.length}
             </span>
           </button>
           <button
             onClick={() => setActiveTab('leads')}
             className={`py-3 px-2.5 sm:px-2 border-b-2 whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[44px] cursor-pointer ${
-              activeTab === 'leads' ? 'border-[#B99A63] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
+              activeTab === 'leads' ? 'border-[#C9A44C] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
             }`}
           >
             <Users className="w-3.5 h-3.5 shrink-0" />
             <span>Leads & Enquiries</span>
-            <span className="bg-[#B99A63] text-[#171717] font-semibold text-[10px] px-1.5 py-0.5 rounded font-mono">
+            <span className="bg-[#C9A44C] text-[#302D22] font-semibold text-[10px] px-1.5 py-0.5 rounded font-mono">
               {leads.length}
             </span>
           </button>
           <button
             onClick={() => setActiveTab('visits')}
             className={`py-3 px-2.5 sm:px-2 border-b-2 whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[44px] cursor-pointer ${
-              activeTab === 'visits' ? 'border-[#B99A63] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
+              activeTab === 'visits' ? 'border-[#C9A44C] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
             }`}
           >
             <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span>Site Visits</span>
-            <span className="bg-[#2D2D2D] text-stone-300 text-[10px] px-1.5 py-0.5 rounded font-mono">
+            <span className="bg-[#363322] text-stone-300 text-[10px] px-1.5 py-0.5 rounded font-mono">
               {visits.length}
             </span>
           </button>
           <button
             onClick={() => setActiveTab('settings')}
             className={`py-3 px-2.5 sm:px-2 border-b-2 whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[44px] cursor-pointer ${
-              activeTab === 'settings' ? 'border-[#B99A63] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
+              activeTab === 'settings' ? 'border-[#C9A44C] text-white' : 'border-transparent text-stone-400 hover:text-stone-200'
             }`}
           >
             <Settings className="w-3.5 h-3.5 shrink-0" />
@@ -689,13 +691,13 @@ export default function AdminPage() {
 
         {/* Live Real-Time Arrival Banner */}
         {liveNotice && (
-          <div className="mb-5 bg-[#171717] text-white border border-[#B99A63]/60 rounded-xl px-4 py-3 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
+          <div className="mb-5 bg-[#292719] text-white border border-[#C9A44C]/60 rounded-xl px-4 py-3 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
             <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-[#B99A63]/20 border border-[#B99A63]/50 flex items-center justify-center shrink-0">
-                <Bell className="w-4 h-4 text-[#E8D39E]" />
+              <div className="w-8 h-8 rounded-full bg-[#C9A44C]/20 border border-[#C9A44C]/55 flex items-center justify-center shrink-0">
+                <Bell className="w-4 h-4 text-[#E5D18A]" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#E8D39E]">
+                <p className="text-xs font-semibold text-[#E5D18A]">
                   {liveNotice.kind === 'visit'
                     ? 'New Genuine Site Visit Booked'
                     : 'New Genuine Client Inquiry Received'}
@@ -712,7 +714,7 @@ export default function AdminPage() {
                   setActiveTab(liveNotice.kind === 'visit' ? 'visits' : 'leads');
                   setLiveNotice(null);
                 }}
-                className="bg-[#B99A63] hover:bg-[#a68853] text-[#171717] text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                className="bg-[#C9A44C] hover:bg-[#706028] text-[#302D22] hover:text-[#FAF9F4] text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
                 View Now
               </button>
@@ -735,23 +737,23 @@ export default function AdminPage() {
           <div className="space-y-6 sm:space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <h1 className="font-serif text-2xl sm:text-3xl text-[#171717]">Executive Dashboard</h1>
+                <h1 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Executive Dashboard</h1>
                 <p className="text-xs text-stone-500 mt-1">Real-time inventory and client inquiry metrics.</p>
               </div>
-              <span className="text-[11px] font-medium text-stone-500 bg-white border border-[#E8E5DF] px-3 py-1.5 rounded-lg self-start sm:self-auto">
+              <span className="text-[11px] font-medium text-stone-500 bg-white border border-[#E2DCCB] px-3 py-1.5 rounded-lg self-start sm:self-auto">
                 Catalog Price Range: ₹ 40 Lakh – ₹ 90 Lakh
               </span>
             </div>
 
             {/* Metric Cards Grid: 2 cols mobile -> 3 cols tablet/small laptop -> 6 cols desktop */}
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">Total Portfolio</span>
-                <span className="font-serif text-2xl sm:text-3xl text-[#171717] mt-1 block font-normal tabular-nums">{properties.length}</span>
+                <span className="font-serif text-2xl sm:text-3xl text-[#302D22] mt-1 block font-normal tabular-nums">{properties.length}</span>
                 <span className="text-[11px] text-stone-400 mt-1 block">Active Assets</span>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">Published</span>
                 <span className="font-serif text-2xl sm:text-3xl text-emerald-700 mt-1 block font-normal tabular-nums">
                   {properties.filter(p => p.isPublished).length}
@@ -759,21 +761,21 @@ export default function AdminPage() {
                 <span className="text-[11px] text-stone-400 mt-1 block">Public Catalog</span>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">Signature Listings</span>
-                <span className="font-serif text-2xl sm:text-3xl text-[#B99A63] mt-1 block font-normal tabular-nums">
+                <span className="font-serif text-2xl sm:text-3xl text-[#C9A44C] mt-1 block font-normal tabular-nums">
                   {properties.filter(p => p.isFeatured).length}
                 </span>
                 <span className="text-[11px] text-stone-400 mt-1 block">Featured</span>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">Total Leads</span>
-                <span className="font-serif text-2xl sm:text-3xl text-[#171717] mt-1 block font-normal tabular-nums">{leads.length}</span>
+                <span className="font-serif text-2xl sm:text-3xl text-[#302D22] mt-1 block font-normal tabular-nums">{leads.length}</span>
                 <span className="text-[11px] text-stone-400 mt-1 block">All Channels</span>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">New Enquiries</span>
                 <span className="font-serif text-2xl sm:text-3xl text-blue-700 mt-1 block font-normal tabular-nums">
                   {leads.filter(l => l.leadStatus === 'New').length}
@@ -781,9 +783,9 @@ export default function AdminPage() {
                 <span className="text-[11px] text-stone-400 mt-1 block">Requires Contact</span>
               </div>
 
-              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8E5DF] shadow-xs">
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-[#E2DCCB] shadow-xs">
                 <span className="text-[10px] font-semibold tracking-wider text-stone-500 uppercase block">Site Visits</span>
-                <span className="font-serif text-2xl sm:text-3xl text-[#171717] mt-1 block font-normal tabular-nums">{visits.length}</span>
+                <span className="font-serif text-2xl sm:text-3xl text-[#302D22] mt-1 block font-normal tabular-nums">{visits.length}</span>
                 <span className="text-[11px] text-stone-400 mt-1 block">Scheduled Viewings</span>
               </div>
             </div>
@@ -792,18 +794,18 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
               
               {/* Recent Leads */}
-              <div className="lg:col-span-7 bg-white border border-[#E8E5DF] rounded-xl p-4 sm:p-6 shadow-xs min-w-0">
+              <div className="lg:col-span-7 bg-white border border-[#E2DCCB] rounded-xl p-4 sm:p-6 shadow-xs min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3 className="font-serif text-base sm:text-lg text-[#171717]">Recent High-Intent Enquiries</h3>
+                  <h3 className="font-serif text-base sm:text-lg text-[#302D22]">Recent High-Intent Enquiries</h3>
                   <button
                     onClick={() => setActiveTab('leads')}
-                    className="text-xs text-[#B99A63] hover:text-[#171717] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-xs text-[#C9A44C] hover:text-[#302D22] font-medium whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     View All Leads →
                   </button>
                 </div>
 
-                <div className="divide-y divide-[#E8E5DF]">
+                <div className="divide-y divide-[#E2DCCB]">
                   {leads.length === 0 ? (
                     <div className="py-10 text-center space-y-1.5">
                       <Users className="w-7 h-7 text-stone-300 mx-auto" />
@@ -817,7 +819,7 @@ export default function AdminPage() {
                       <div key={lead.id} className="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-medium text-xs sm:text-sm text-[#171717]">{lead.fullName}</span>
+                            <span className="font-medium text-xs sm:text-sm text-[#302D22]">{lead.fullName}</span>
                             <span className="text-[10px] bg-stone-100 text-stone-600 px-1.5 py-0.5 rounded capitalize whitespace-nowrap">
                               {lead.leadSource.replace(/_/g, ' ')}
                             </span>
@@ -849,12 +851,12 @@ export default function AdminPage() {
               </div>
 
               {/* Upcoming Site Visits */}
-              <div className="lg:col-span-5 bg-white border border-[#E8E5DF] rounded-xl p-4 sm:p-6 shadow-xs min-w-0">
+              <div className="lg:col-span-5 bg-white border border-[#E2DCCB] rounded-xl p-4 sm:p-6 shadow-xs min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3 className="font-serif text-base sm:text-lg text-[#171717]">Upcoming Site Visits</h3>
+                  <h3 className="font-serif text-base sm:text-lg text-[#302D22]">Upcoming Site Visits</h3>
                   <button
                     onClick={() => setActiveTab('visits')}
-                    className="text-xs text-[#B99A63] hover:text-[#171717] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-xs text-[#C9A44C] hover:text-[#302D22] font-medium whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Manage Visits →
                   </button>
@@ -862,7 +864,7 @@ export default function AdminPage() {
 
                 <div className="space-y-3">
                   {visits.length === 0 ? (
-                    <div className="py-10 text-center space-y-1.5 bg-[#FAF9F5] border border-dashed border-[#E8E5DF] rounded-lg px-4">
+                    <div className="py-10 text-center space-y-1.5 bg-[#FAF9F4] border border-dashed border-[#E2DCCB] rounded-lg px-4">
                       <Calendar className="w-7 h-7 text-stone-300 mx-auto" />
                       <p className="text-xs font-medium text-stone-700">No scheduled site visits yet</p>
                       <p className="text-[11px] text-stone-500">
@@ -871,9 +873,9 @@ export default function AdminPage() {
                     </div>
                   ) : (
                     visits.slice(0, 3).map((v) => (
-                      <div key={v.id} className="p-3.5 bg-[#FAF9F5] border border-[#E8E5DF] rounded-lg">
+                      <div key={v.id} className="p-3.5 bg-[#FAF9F4] border border-[#E2DCCB] rounded-lg">
                         <div className="flex justify-between items-start gap-2">
-                          <span className="font-medium text-xs sm:text-sm text-[#171717] min-w-0 break-words">{v.fullName}</span>
+                          <span className="font-medium text-xs sm:text-sm text-[#302D22] min-w-0 break-words">{v.fullName}</span>
                           <span className={`text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 whitespace-nowrap ${
                             v.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                           }`}>
@@ -883,7 +885,7 @@ export default function AdminPage() {
                         <p className="text-xs text-stone-600 line-clamp-2 sm:truncate mt-1">{v.propertyTitle}</p>
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-stone-500">
                           <span className="break-words">{v.visitDate} ({v.timeSlot})</span>
-                          {v.pickupRequired && <span className="text-[#B99A63] font-medium whitespace-nowrap">VIP Chauffeur</span>}
+                          {v.pickupRequired && <span className="text-[#C9A44C] font-medium whitespace-nowrap">VIP Chauffeur</span>}
                         </div>
                       </div>
                     ))
@@ -902,7 +904,7 @@ export default function AdminPage() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#171717]">Property Portfolio Management</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Property Portfolio Management</h2>
                 <p className="text-xs text-stone-500 mt-1">
                   Manage inventory, pricing (₹ 40 Lakh – ₹ 90 Lakh), publication status, and signature badges.
                 </p>
@@ -950,7 +952,7 @@ export default function AdminPage() {
                   });
                   setIsPropertyModalOpen(true);
                 }}
-                className="bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 w-full sm:w-auto shadow cursor-pointer"
+                className="bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 w-full sm:w-auto shadow cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create New Listing</span>
@@ -958,11 +960,11 @@ export default function AdminPage() {
             </div>
 
             {/* Properties Table & Mobile/Tablet Cards */}
-            <div className="bg-white border border-[#E8E5DF] rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white border border-[#E2DCCB] rounded-xl overflow-hidden shadow-xs">
               {/* Mobile & Tablet Card Grid (< lg) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F5]/40">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F4]/40">
                 {properties.map((prop) => (
-                  <div key={prop.id} className="p-4 space-y-3 bg-white md:border md:border-[#E8E5DF] md:rounded-xl">
+                  <div key={prop.id} className="p-4 space-y-3 bg-white md:border md:border-[#E2DCCB] md:rounded-xl">
                     <div className="flex items-start gap-3">
                       <div className="relative w-16 h-16 rounded overflow-hidden bg-stone-200 flex-shrink-0">
                         <Image
@@ -977,7 +979,7 @@ export default function AdminPage() {
                         <Link
                           href={`/properties/${prop.slug}`}
                           target="_blank"
-                          className="font-medium text-stone-900 hover:text-[#B99A63] text-xs block truncate"
+                          className="font-medium text-stone-900 hover:text-[#706028] text-xs block truncate"
                         >
                           {prop.title}
                         </Link>
@@ -1008,7 +1010,7 @@ export default function AdminPage() {
                         <button
                           onClick={() => toggleFeatured(prop)}
                           className={`p-1.5 rounded transition-colors cursor-pointer ${
-                            prop.isFeatured ? 'text-[#B99A63]' : 'text-stone-300 hover:text-stone-500'
+                            prop.isFeatured ? 'text-[#C9A44C]' : 'text-stone-300 hover:text-stone-500'
                           }`}
                           title="Toggle featured"
                         >
@@ -1071,7 +1073,7 @@ export default function AdminPage() {
               {/* Laptop & Desktop Table (lg+) */}
               <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF9F5] border-b border-[#E8E5DF] text-stone-500 uppercase tracking-wider text-[10px]">
+                  <thead className="bg-[#FAF9F4] border-b border-[#E2DCCB] text-stone-500 uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="py-3 px-4">Property</th>
                       <th className="py-3 px-4">Market / Type</th>
@@ -1081,7 +1083,7 @@ export default function AdminPage() {
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8E5DF]">
+                  <tbody className="divide-y divide-[#E2DCCB]">
                     {properties.map((prop) => (
                       <tr key={prop.id} className="hover:bg-stone-50 transition-colors">
                         <td className="py-3.5 px-4">
@@ -1099,7 +1101,7 @@ export default function AdminPage() {
                               <Link
                                 href={`/properties/${prop.slug}`}
                                 target="_blank"
-                                className="font-medium text-stone-900 hover:text-[#B99A63] text-xs block truncate max-w-xs"
+                                className="font-medium text-stone-900 hover:text-[#706028] text-xs block truncate max-w-xs"
                               >
                                 {prop.title}
                               </Link>
@@ -1135,7 +1137,7 @@ export default function AdminPage() {
                           <button
                             onClick={() => toggleFeatured(prop)}
                             className={`p-1 rounded transition-colors ${
-                              prop.isFeatured ? 'text-[#B99A63]' : 'text-stone-300 hover:text-stone-500'
+                              prop.isFeatured ? 'text-[#C9A44C]' : 'text-stone-300 hover:text-stone-500'
                             }`}
                             title="Toggle featured"
                           >
@@ -1212,7 +1214,7 @@ export default function AdminPage() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#171717]">Leads & Client Inquiries</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Leads & Client Inquiries</h2>
                 <p className="text-xs text-stone-500 mt-1">
                   Manage prospective buyers, tenant leads, and AI assistant conversions.
                 </p>
@@ -1223,25 +1225,25 @@ export default function AdminPage() {
                   type="button"
                   onClick={handleManualSync}
                   disabled={isSyncing}
-                  className="flex-1 sm:flex-initial bg-white border border-[#E8E5DF] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-3.5 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+                  className="flex-1 sm:flex-initial bg-white border border-[#E2DCCB] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-3.5 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-[#B99A63] ${isSyncing ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-[#C9A44C] ${isSyncing ? 'animate-spin' : ''}`} />
                   <span>{isSyncing ? 'Syncing...' : 'Sync Live'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportLeadsCSV}
                   disabled={leads.length === 0}
-                  className="flex-1 sm:flex-initial bg-white border border-[#E8E5DF] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-40"
+                  className="flex-1 sm:flex-initial bg-white border border-[#E2DCCB] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-40"
                 >
-                  <Download className="w-4 h-4 text-[#B99A63]" />
+                  <Download className="w-4 h-4 text-[#C9A44C]" />
                   <span>Export CSV</span>
                 </button>
               </div>
             </div>
 
             {/* Filter and Search Bar */}
-            <div className="bg-white border border-[#E8E5DF] rounded-xl p-3.5 sm:p-4 space-y-3">
+            <div className="bg-white border border-[#E2DCCB] rounded-xl p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4">
                 <div className="relative w-full lg:w-80">
                   <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -1250,7 +1252,7 @@ export default function AdminPage() {
                     placeholder="Search lead by name, phone, email..."
                     value={leadSearch}
                     onChange={(e) => setLeadSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-[#FAF9F5] border border-[#E8E5DF] rounded-lg text-base sm:text-xs focus:outline-none"
+                    className="w-full pl-9 pr-3 py-2 bg-[#FAF9F4] border border-[#E2DCCB] rounded-lg text-base sm:text-xs focus:outline-none"
                   />
                 </div>
 
@@ -1261,17 +1263,17 @@ export default function AdminPage() {
                     aria-pressed={highIntentOnly}
                     className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all border cursor-pointer min-h-[38px] whitespace-nowrap ${
                       highIntentOnly
-                        ? 'bg-[#171717] text-[#E8D39E] border-[#B99A63] shadow-xs'
-                        : 'bg-[#FAF9F5] text-stone-700 border-[#E8E5DF] hover:border-[#B99A63] hover:text-[#171717]'
+                        ? 'bg-[#292719] text-[#E5D18A] border-[#C9A44C] shadow-xs'
+                        : 'bg-[#FAF9F4] text-stone-700 border-[#E2DCCB] hover:border-[#C9A44C] hover:text-[#302D22]'
                     }`}
                   >
-                    <Flame className={`w-3.5 h-3.5 ${highIntentOnly ? 'text-[#E8D39E]' : 'text-[#B99A63]'}`} />
+                    <Flame className={`w-3.5 h-3.5 ${highIntentOnly ? 'text-[#E5D18A]' : 'text-[#C9A44C]'}`} />
                     <span>High Intent</span>
                     <span
                       className={`text-[10px] font-mono px-1.5 py-0.5 rounded tabular-nums ${
                         highIntentOnly
-                          ? 'bg-[#B99A63] text-[#171717]'
-                          : 'bg-[#E8E5DF] text-stone-700'
+                          ? 'bg-[#C9A44C] text-[#302D22]'
+                          : 'bg-[#E2DCCB] text-stone-700'
                       }`}
                     >
                       {highIntentLeadCount}
@@ -1283,7 +1285,7 @@ export default function AdminPage() {
                     <select
                       value={leadStatusFilter}
                       onChange={(e) => setLeadStatusFilter(e.target.value)}
-                      className="w-full sm:w-auto bg-[#FAF9F5] border border-[#E8E5DF] px-3 py-2 rounded-lg text-base sm:text-xs text-[#171717] focus:outline-none"
+                      className="w-full sm:w-auto bg-[#FAF9F4] border border-[#E2DCCB] px-3 py-2 rounded-lg text-base sm:text-xs text-[#302D22] focus:outline-none"
                     >
                       <option value="all">All Statuses ({leads.length})</option>
                       <option value="New">New</option>
@@ -1298,18 +1300,18 @@ export default function AdminPage() {
               </div>
 
               {highIntentOnly && (
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#EFECE4] text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E2DCCB] text-xs">
                   <div className="flex items-center gap-2 text-stone-700">
-                    <Flame className="w-3.5 h-3.5 text-[#B99A63] shrink-0" />
+                    <Flame className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
                     <span>
-                      Prioritizing <strong className="text-[#171717]">Site Visit</strong> &amp;{' '}
-                      <strong className="text-[#171717]">Pricing Details</strong> leads for immediate follow-up.
+                      Prioritizing <strong className="text-[#302D22]">Site Visit</strong> &amp;{' '}
+                      <strong className="text-[#302D22]">Pricing Details</strong> leads for immediate follow-up.
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setHighIntentOnly(false)}
-                    className="text-[#845E1B] hover:text-[#171717] font-medium underline underline-offset-2 cursor-pointer"
+                    className="text-[#706028] hover:text-[#302D22] font-medium underline underline-offset-2 cursor-pointer"
                   >
                     Show all leads
                   </button>
@@ -1318,11 +1320,11 @@ export default function AdminPage() {
             </div>
 
             {/* Leads Table & Mobile/Tablet Cards */}
-            <div className="bg-white border border-[#E8E5DF] rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white border border-[#E2DCCB] rounded-xl overflow-hidden shadow-xs">
               {filteredLeads.length === 0 ? (
                 <div className="py-14 px-6 text-center space-y-2">
                   <Users className="w-9 h-9 text-stone-300 mx-auto" />
-                  <h3 className="font-serif text-lg text-[#171717]">
+                  <h3 className="font-serif text-lg text-[#302D22]">
                     {leads.length === 0
                       ? 'Waiting for Genuine Client Leads'
                       : highIntentOnly
@@ -1340,24 +1342,24 @@ export default function AdminPage() {
               ) : (
                 <>
                   {/* Mobile & Tablet Card Grid (< lg) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F5]/40">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F4]/40">
                     {filteredLeads.map((lead) => {
                       const intent = getLeadIntentInfo(lead);
                       return (
-                      <div key={lead.id} className="p-4 space-y-2.5 bg-white md:border md:border-[#E8E5DF] md:rounded-xl min-w-0">
+                      <div key={lead.id} className="p-4 space-y-2.5 bg-white md:border md:border-[#E2DCCB] md:rounded-xl min-w-0">
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-semibold text-stone-900 text-sm break-words">{lead.fullName}</span>
                               {intent.isHighIntent && (
-                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-[#B99A63]/40 text-[#845E1B] text-[10px] font-semibold">
-                                  <Flame className="w-2.5 h-2.5 text-[#B99A63]" />
+                                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-[#C9A44C]/45 text-[#706028] text-[10px] font-semibold">
+                                  <Flame className="w-2.5 h-2.5 text-[#C9A44C]" />
                                   {intent.label}
                                 </span>
                               )}
                             </div>
                             <div className="text-[11px] text-stone-500 mt-0.5 break-all sm:break-normal">
-                              <a href={`tel:${lead.phone}`} className="hover:text-[#B99A63] text-[#171717] font-medium">{lead.phone}</a>
+                              <a href={`tel:${lead.phone}`} className="hover:text-[#706028] text-[#302D22] font-medium">{lead.phone}</a>
                               <span className="mx-1">·</span>
                               <span>{lead.email}</span>
                             </div>
@@ -1386,14 +1388,14 @@ export default function AdminPage() {
                           )}
                           {lead.preferredVisitDate && (
                             <div className="flex justify-between items-baseline gap-2">
-                              <span className="text-[#B99A63] text-[11px] shrink-0">Visit Date:</span>
-                              <span className="text-[#B99A63] font-mono">{lead.preferredVisitDate}</span>
+                              <span className="text-[#C9A44C] text-[11px] shrink-0">Visit Date:</span>
+                              <span className="text-[#C9A44C] font-mono">{lead.preferredVisitDate}</span>
                             </div>
                           )}
                         </div>
 
                         {lead.message && (
-                          <p className="text-[11px] text-stone-600 italic bg-[#FAF9F5] p-2 rounded border border-[#E8E5DF] break-words">
+                          <p className="text-[11px] text-stone-600 italic bg-[#FAF9F4] p-2 rounded border border-[#E2DCCB] break-words">
                             &ldquo;{lead.message}&rdquo;
                           </p>
                         )}
@@ -1406,7 +1408,7 @@ export default function AdminPage() {
                             <select
                               value={lead.leadStatus}
                               onChange={(e) => handleUpdateLeadStatus(lead.id, e.target.value as LeadStatus)}
-                              className="bg-[#FAF9F5] border border-[#E8E5DF] text-base sm:text-xs px-2.5 py-1.5 rounded text-stone-800 focus:outline-none min-h-[36px]"
+                              className="bg-[#FAF9F4] border border-[#E2DCCB] text-base sm:text-xs px-2.5 py-1.5 rounded text-stone-800 focus:outline-none min-h-[36px]"
                             >
                               <option value="New">New</option>
                               <option value="Contacted">Contacted</option>
@@ -1434,7 +1436,7 @@ export default function AdminPage() {
                   {/* Laptop & Desktop Table (lg+) */}
                   <div className="hidden lg:block overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#FAF9F5] border-b border-[#E8E5DF] text-stone-500 uppercase tracking-wider text-[10px]">
+                      <thead className="bg-[#FAF9F4] border-b border-[#E2DCCB] text-stone-500 uppercase tracking-wider text-[10px]">
                         <tr>
                           <th className="py-3 px-4">Customer Details</th>
                           <th className="py-3 px-4">Interested Property</th>
@@ -1444,7 +1446,7 @@ export default function AdminPage() {
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E8E5DF]">
+                      <tbody className="divide-y divide-[#E2DCCB]">
                         {filteredLeads.map((lead) => {
                           const intent = getLeadIntentInfo(lead);
                           return (
@@ -1453,14 +1455,14 @@ export default function AdminPage() {
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="font-semibold text-stone-900">{lead.fullName}</span>
                                 {intent.isHighIntent && (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-[#B99A63]/40 text-[#845E1B] text-[10px] font-semibold">
-                                    <Flame className="w-2.5 h-2.5 text-[#B99A63]" />
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 border border-[#C9A44C]/45 text-[#706028] text-[10px] font-semibold">
+                                    <Flame className="w-2.5 h-2.5 text-[#C9A44C]" />
                                     {intent.label}
                                   </span>
                                 )}
                               </div>
                               <div className="text-[11px] text-stone-500 mt-0.5">
-                                <a href={`tel:${lead.phone}`} className="hover:text-[#B99A63]">{lead.phone}</a> · {lead.email}
+                                <a href={`tel:${lead.phone}`} className="hover:text-[#706028]">{lead.phone}</a> · {lead.email}
                               </div>
                               {lead.message && (
                                 <p className="text-[11px] text-stone-600 mt-1 max-w-xs italic line-clamp-2">
@@ -1472,7 +1474,7 @@ export default function AdminPage() {
                             <td className="py-3.5 px-4 text-stone-800">
                               <span className="font-medium">{lead.propertyTitle || 'General Advisory'}</span>
                               {lead.preferredVisitDate && (
-                                <span className="text-[11px] text-[#B99A63] block mt-0.5 font-mono">
+                                <span className="text-[11px] text-[#C9A44C] block mt-0.5 font-mono">
                                   Visit: {lead.preferredVisitDate}
                                 </span>
                               )}
@@ -1506,7 +1508,7 @@ export default function AdminPage() {
                                 <select
                                   value={lead.leadStatus}
                                   onChange={(e) => handleUpdateLeadStatus(lead.id, e.target.value as LeadStatus)}
-                                  className="bg-[#FAF9F5] border border-[#E8E5DF] text-[11px] px-2 py-1 rounded text-stone-800 focus:outline-none"
+                                  className="bg-[#FAF9F4] border border-[#E2DCCB] text-[11px] px-2 py-1 rounded text-stone-800 focus:outline-none"
                                 >
                                   <option value="New">New</option>
                                   <option value="Contacted">Contacted</option>
@@ -1545,7 +1547,7 @@ export default function AdminPage() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#171717]">Private Site Visit Requests</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Private Site Visit Requests</h2>
                 <p className="text-xs text-stone-500 mt-1">
                   Genuine client site visit bookings stream here live for advisor coordination.
                 </p>
@@ -1554,19 +1556,19 @@ export default function AdminPage() {
                 type="button"
                 onClick={handleManualSync}
                 disabled={isSyncing}
-                className="bg-white border border-[#E8E5DF] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 w-full sm:w-auto shadow-xs cursor-pointer disabled:opacity-50"
+                className="bg-white border border-[#E2DCCB] hover:border-stone-400 text-stone-800 text-xs font-semibold tracking-wider uppercase px-4 py-2.5 rounded-lg transition-all flex items-center justify-center gap-1.5 w-full sm:w-auto shadow-xs cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-[#B99A63] ${isSyncing ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-[#C9A44C] ${isSyncing ? 'animate-spin' : ''}`} />
                 <span>{isSyncing ? 'Syncing...' : 'Sync Live Visits'}</span>
               </button>
             </div>
 
             {/* Site Visits Table & Mobile/Tablet Cards */}
-            <div className="bg-white border border-[#E8E5DF] rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white border border-[#E2DCCB] rounded-xl overflow-hidden shadow-xs">
               {visits.length === 0 ? (
                 <div className="py-14 px-6 text-center space-y-2">
                   <Calendar className="w-9 h-9 text-stone-300 mx-auto" />
-                  <h3 className="font-serif text-lg text-[#171717]">No Genuine Site Visits Scheduled Yet</h3>
+                  <h3 className="font-serif text-lg text-[#302D22]">No Genuine Site Visits Scheduled Yet</h3>
                   <p className="text-xs text-stone-500 max-w-md mx-auto">
                     Sample visits have been cleared. When a prospective client books a viewing via a property page or the AI Concierge, it appears here immediately.
                   </p>
@@ -1574,7 +1576,7 @@ export default function AdminPage() {
               ) : (
                 <>
                   {/* Mobile & Tablet Card Grid (< lg) */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F5]/40">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden divide-y md:divide-y-0 md:gap-4 md:p-4 bg-white md:bg-[#FAF9F4]/40">
                     {visits.map((v) => {
                       const isHighlighted = highlightedVisitId === v.id;
                       return (
@@ -1583,12 +1585,12 @@ export default function AdminPage() {
                         data-visit-id={v.id}
                         className={`p-4 space-y-2.5 md:rounded-xl min-w-0 transition-all duration-500 ${
                           isHighlighted
-                            ? 'bg-amber-50/80 ring-2 ring-[#B99A63] border border-[#B99A63] shadow-md'
-                            : 'bg-white md:border md:border-[#E8E5DF]'
+                            ? 'bg-amber-50/80 ring-2 ring-[#C9A44C] border border-[#C9A44C] shadow-md'
+                            : 'bg-white md:border md:border-[#E2DCCB]'
                         }`}
                       >
                         {isHighlighted && (
-                          <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#845E1B] bg-[#B99A63]/20 px-2 py-0.5 rounded">
+                          <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#706028] bg-[#C9A44C]/20 px-2 py-0.5 rounded">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             <span>Just Booked · Live</span>
                           </div>
@@ -1597,7 +1599,7 @@ export default function AdminPage() {
                           <div className="min-w-0 flex-1">
                             <div className="font-semibold text-stone-900 text-sm break-words">{v.fullName}</div>
                             <div className="text-[11px] text-stone-500 mt-0.5 break-all sm:break-normal">
-                              <a href={`tel:${v.phone}`} className="hover:text-[#B99A63] text-[#171717] font-medium">{v.phone}</a>
+                              <a href={`tel:${v.phone}`} className="hover:text-[#706028] text-[#302D22] font-medium">{v.phone}</a>
                               <span className="mx-1">·</span>
                               <span>{v.email}</span>
                             </div>
@@ -1623,7 +1625,7 @@ export default function AdminPage() {
                           <div className="flex justify-between items-center pt-1">
                             <span className="text-stone-500 text-[11px]">Transport:</span>
                             {v.pickupRequired ? (
-                              <span className="bg-[#B99A63]/20 text-[#B99A63] text-[10px] font-semibold px-2 py-0.5 rounded">
+                              <span className="bg-[#C9A44C]/20 text-[#C9A44C] text-[10px] font-semibold px-2 py-0.5 rounded">
                                 Chauffeur Pick-up
                               </span>
                             ) : (
@@ -1633,7 +1635,7 @@ export default function AdminPage() {
                         </div>
 
                         {v.notes && (
-                          <p className="text-[11px] text-stone-600 italic bg-[#FAF9F5] p-2 rounded border border-[#E8E5DF] break-words">
+                          <p className="text-[11px] text-stone-600 italic bg-[#FAF9F4] p-2 rounded border border-[#E2DCCB] break-words">
                             &ldquo;{v.notes}&rdquo;
                           </p>
                         )}
@@ -1644,7 +1646,7 @@ export default function AdminPage() {
                             <select
                               value={v.status}
                               onChange={(e) => handleUpdateVisitStatus(v.id, e.target.value as any)}
-                              className="bg-[#FAF9F5] border border-[#E8E5DF] text-base sm:text-xs px-2.5 py-1.5 rounded text-stone-800 focus:outline-none min-h-[36px]"
+                              className="bg-[#FAF9F4] border border-[#E2DCCB] text-base sm:text-xs px-2.5 py-1.5 rounded text-stone-800 focus:outline-none min-h-[36px]"
                             >
                               <option value="Pending">Pending</option>
                               <option value="Confirmed">Confirmed</option>
@@ -1670,7 +1672,7 @@ export default function AdminPage() {
                   {/* Laptop & Desktop Table (lg+) */}
                   <div className="hidden lg:block overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#FAF9F5] border-b border-[#E8E5DF] text-stone-500 uppercase tracking-wider text-[10px]">
+                      <thead className="bg-[#FAF9F4] border-b border-[#E2DCCB] text-stone-500 uppercase tracking-wider text-[10px]">
                         <tr>
                           <th className="py-3 px-4">Visitor</th>
                           <th className="py-3 px-4">Property</th>
@@ -1680,7 +1682,7 @@ export default function AdminPage() {
                           <th className="py-3 px-4 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E8E5DF]">
+                      <tbody className="divide-y divide-[#E2DCCB]">
                         {visits.map((v) => {
                           const isHighlighted = highlightedVisitId === v.id;
                           return (
@@ -1689,7 +1691,7 @@ export default function AdminPage() {
                             data-visit-id={v.id}
                             className={`transition-all duration-500 ${
                               isHighlighted
-                                ? 'bg-amber-50/90 ring-2 ring-inset ring-[#B99A63]'
+                                ? 'bg-amber-50/90 ring-2 ring-inset ring-[#C9A44C]'
                                 : 'hover:bg-stone-50'
                             }`}
                           >
@@ -1697,7 +1699,7 @@ export default function AdminPage() {
                               <div className="flex items-center gap-2">
                                 <span className="font-semibold text-stone-900">{v.fullName}</span>
                                 {isHighlighted && (
-                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#845E1B] bg-[#B99A63]/20 px-1.5 py-0.5 rounded">
+                                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#706028] bg-[#C9A44C]/20 px-1.5 py-0.5 rounded">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     New
                                   </span>
@@ -1718,7 +1720,7 @@ export default function AdminPage() {
 
                             <td className="py-3.5 px-4">
                               {v.pickupRequired ? (
-                                <span className="bg-[#B99A63]/20 text-[#B99A63] text-[10px] font-semibold px-2 py-0.5 rounded">
+                                <span className="bg-[#C9A44C]/20 text-[#C9A44C] text-[10px] font-semibold px-2 py-0.5 rounded">
                                   Chauffeur Pick-up
                                 </span>
                               ) : (
@@ -1741,7 +1743,7 @@ export default function AdminPage() {
                                 <select
                                   value={v.status}
                                   onChange={(e) => handleUpdateVisitStatus(v.id, e.target.value as any)}
-                                  className="bg-[#FAF9F5] border border-[#E8E5DF] text-[11px] px-2 py-1 rounded text-stone-800 focus:outline-none"
+                                  className="bg-[#FAF9F4] border border-[#E2DCCB] text-[11px] px-2 py-1 rounded text-stone-800 focus:outline-none"
                                 >
                                   <option value="Pending">Pending</option>
                                   <option value="Confirmed">Confirmed</option>
@@ -1776,9 +1778,9 @@ export default function AdminPage() {
            ===================================================================== */}
         {activeTab === 'settings' && (
           <div className="space-y-6 sm:space-y-8">
-            <div className="max-w-3xl bg-white border border-[#E8E5DF] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
+            <div className="max-w-3xl bg-white border border-[#E2DCCB] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#171717]">Business & Contact Settings</h2>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Business & Contact Settings</h2>
               <p className="text-xs text-stone-500 mt-1">
                 Centralized brand parameters automatically reflected across headers, WhatsApp links, and footers.
               </p>
@@ -1792,7 +1794,7 @@ export default function AdminPage() {
                     type="text"
                     value={settings.companyName}
                     onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
 
@@ -1802,7 +1804,7 @@ export default function AdminPage() {
                     type="text"
                     value={settings.tagline}
                     onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
               </div>
@@ -1814,7 +1816,7 @@ export default function AdminPage() {
                     type="text"
                     value={settings.phoneNumber}
                     onChange={(e) => setSettings({ ...settings, phoneNumber: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
 
@@ -1824,7 +1826,7 @@ export default function AdminPage() {
                     type="text"
                     value={settings.whatsappNumber}
                     onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
               </div>
@@ -1836,7 +1838,7 @@ export default function AdminPage() {
                     type="email"
                     value={settings.email}
                     onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
 
@@ -1846,7 +1848,7 @@ export default function AdminPage() {
                     type="text"
                     value={settings.reraRegistration}
                     onChange={(e) => setSettings({ ...settings, reraRegistration: e.target.value })}
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
               </div>
@@ -1857,7 +1859,7 @@ export default function AdminPage() {
                   type="text"
                   value={settings.officeAddress}
                   onChange={(e) => setSettings({ ...settings, officeAddress: e.target.value })}
-                  className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                  className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                 />
               </div>
 
@@ -1867,14 +1869,14 @@ export default function AdminPage() {
                   type="text"
                   value={settings.announcementBarText}
                   onChange={(e) => setSettings({ ...settings, announcementBarText: e.target.value })}
-                  className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                  className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                 />
               </div>
 
               <div className="pt-4 flex justify-end">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto justify-center bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-6 py-2.5 rounded-lg transition-all flex items-center gap-1.5 shadow cursor-pointer"
+                  className="w-full sm:w-auto justify-center bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-6 py-2.5 rounded-lg transition-all flex items-center gap-1.5 shadow cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Configuration</span>
@@ -1884,9 +1886,9 @@ export default function AdminPage() {
           </div>
 
           {/* Security & Password Management Card */}
-          <div className="max-w-3xl bg-white border border-[#E8E5DF] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
+          <div className="max-w-3xl bg-white border border-[#E2DCCB] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#171717]">Portal Security & Access PIN</h2>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22]">Portal Security & Access PIN</h2>
               <p className="text-xs text-stone-500 mt-1">
                 Manage your browser-local advisor access PIN for this management console.
               </p>
@@ -1913,7 +1915,7 @@ export default function AdminPage() {
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Enter current password"
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
 
@@ -1925,7 +1927,7 @@ export default function AdminPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter new password"
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
 
@@ -1937,7 +1939,7 @@ export default function AdminPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat new password"
-                    className="w-full bg-[#FAF9F5] border border-[#E8E5DF] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#171717]"
+                    className="w-full bg-[#FAF9F4] border border-[#E2DCCB] px-3.5 py-2.5 rounded-lg text-base sm:text-xs text-[#302D22]"
                   />
                 </div>
               </div>
@@ -1946,7 +1948,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={isChangingPassword}
-                  className="w-full sm:w-auto justify-center bg-[#B99A63] hover:bg-[#a68853] text-[#171717] text-xs font-semibold tracking-wider uppercase px-6 py-2.5 rounded-lg transition-all flex items-center gap-1.5 shadow disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:w-auto justify-center bg-[#C9A44C] hover:bg-[#706028] text-[#302D22] hover:text-[#FAF9F4] text-xs font-semibold tracking-wider uppercase px-6 py-2.5 rounded-lg transition-all flex items-center gap-1.5 shadow disabled:opacity-50 cursor-pointer"
                 >
                   <Key className="w-4 h-4" />
                   <span>{isChangingPassword ? 'Saving...' : 'Update Access Password'}</span>
@@ -1956,11 +1958,11 @@ export default function AdminPage() {
           </div>
 
           {/* Client-Side Storage & Realtime Sync Card */}
-          <div className="max-w-3xl bg-white border border-[#E8E5DF] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
+          <div className="max-w-3xl bg-white border border-[#E2DCCB] rounded-2xl p-5 sm:p-8 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#171717] flex items-center gap-2">
-                  <Database className="w-5 h-5 sm:w-6 sm:h-6 text-[#B99A63] shrink-0" />
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#302D22] flex items-center gap-2">
+                  <Database className="w-5 h-5 sm:w-6 sm:h-6 text-[#C9A44C] shrink-0" />
                   <span>Realtime Inquiries & Storage Sync</span>
                 </h2>
                 <p className="text-xs text-stone-500 mt-1">
@@ -1974,24 +1976,24 @@ export default function AdminPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
-              <div className="bg-[#FAF9F5] border border-[#E8E5DF] rounded-xl p-4">
+              <div className="bg-[#FAF9F4] border border-[#E2DCCB] rounded-xl p-4">
                 <div className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Realtime Engine</div>
-                <div className="text-sm font-semibold text-[#171717]">SSE + BroadcastChannel</div>
+                <div className="text-sm font-semibold text-[#302D22]">SSE + BroadcastChannel</div>
                 <div className="text-[11px] text-stone-500 mt-0.5">Live push across devices & tabs</div>
               </div>
-              <div className="bg-[#FAF9F5] border border-[#E8E5DF] rounded-xl p-4">
+              <div className="bg-[#FAF9F4] border border-[#E2DCCB] rounded-xl p-4">
                 <div className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Lead Integrity</div>
-                <div className="text-sm font-semibold text-[#171717]">100% Genuine Only</div>
+                <div className="text-sm font-semibold text-[#302D22]">100% Genuine Only</div>
                 <div className="text-[11px] text-stone-500 mt-0.5">Validated submissions, zero mocks</div>
               </div>
-              <div className="bg-[#FAF9F5] border border-[#E8E5DF] rounded-xl p-4">
+              <div className="bg-[#FAF9F4] border border-[#E2DCCB] rounded-xl p-4">
                 <div className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Catalog Range</div>
-                <div className="text-sm font-semibold text-[#171717]">₹ 40L – ₹ 90L</div>
+                <div className="text-sm font-semibold text-[#302D22]">₹ 40L – ₹ 90L</div>
                 <div className="text-[11px] text-stone-500 mt-0.5">Auto-synced from seed</div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E8E5DF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="pt-4 border-t border-[#E2DCCB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-semibold text-stone-800">Reset Catalog & Clear All Leads/Visits</div>
                 <div className="text-xs text-stone-500">Restores default property listings (₹ 40L – ₹ 90L) and clears lead & site visit records to empty.</div>
@@ -2017,9 +2019,9 @@ export default function AdminPage() {
          ===================================================================== */}
       {isPropertyModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-          <div className="relative w-full max-w-2xl bg-[#FAF9F5] border border-[#E8E5DF] rounded-2xl shadow-2xl p-4 sm:p-8 my-auto max-h-[92dvh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl bg-[#FAF9F4] border border-[#E2DCCB] rounded-2xl shadow-2xl p-4 sm:p-8 my-auto max-h-[92dvh] overflow-y-auto">
             <div className="flex items-center justify-between gap-2 mb-4">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#171717]">
+              <h3 className="font-serif text-xl sm:text-2xl text-[#302D22]">
                 {editingPropertyId ? 'Edit Property Listing' : 'Create New Property Listing'}
               </h3>
               <button
@@ -2040,7 +2042,7 @@ export default function AdminPage() {
                   required
                   value={propertyFormData.title}
                   onChange={(e) => setPropertyFormData({ ...propertyFormData, title: e.target.value })}
-                  className="w-full bg-white border border-[#E8E5DF] px-3 py-2.5 rounded-lg text-base sm:text-xs"
+                  className="w-full bg-white border border-[#E2DCCB] px-3 py-2.5 rounded-lg text-base sm:text-xs"
                 />
               </div>
 
@@ -2051,7 +2053,7 @@ export default function AdminPage() {
                     type="text"
                     value={propertyFormData.tagline}
                     onChange={(e) => setPropertyFormData({ ...propertyFormData, tagline: e.target.value })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2.5 rounded-lg text-base sm:text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2.5 rounded-lg text-base sm:text-xs"
                   />
                 </div>
 
@@ -2073,7 +2075,7 @@ export default function AdminPage() {
                         priceDisplay: formatINR(num)
                       });
                     }}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2.5 rounded-lg text-base sm:text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2.5 rounded-lg text-base sm:text-xs"
                   />
                 </div>
               </div>
@@ -2084,7 +2086,7 @@ export default function AdminPage() {
                   <select
                     value={propertyFormData.listingType}
                     onChange={(e) => setPropertyFormData({ ...propertyFormData, listingType: e.target.value })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                   >
                     <option value="buy">For Buy / Sale</option>
                     <option value="rent">For Rent / Lease</option>
@@ -2096,7 +2098,7 @@ export default function AdminPage() {
                   <select
                     value={propertyFormData.propertyType}
                     onChange={(e) => setPropertyFormData({ ...propertyFormData, propertyType: e.target.value })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                   >
                     <option value="Apartment">Apartment</option>
                     <option value="Penthouse">Penthouse</option>
@@ -2113,7 +2115,7 @@ export default function AdminPage() {
                     type="number"
                     value={propertyFormData.bedrooms}
                     onChange={(e) => setPropertyFormData({ ...propertyFormData, bedrooms: Number(e.target.value) })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                   />
                 </div>
               </div>
@@ -2128,7 +2130,7 @@ export default function AdminPage() {
                       ...propertyFormData,
                       location: { ...propertyFormData.location, city: e.target.value }
                     })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                   >
                     <option value="Pune">Pune</option>
                     <option value="Nashik">Nashik</option>
@@ -2146,7 +2148,7 @@ export default function AdminPage() {
                       ...propertyFormData,
                       location: { ...propertyFormData.location, locality: e.target.value }
                     })}
-                    className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                    className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                   />
                 </div>
               </div>
@@ -2157,7 +2159,7 @@ export default function AdminPage() {
                   type="text"
                   value={propertyFormData.imageUrl}
                   onChange={(e) => setPropertyFormData({ ...propertyFormData, imageUrl: e.target.value })}
-                  className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                  className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                 />
               </div>
 
@@ -2167,7 +2169,7 @@ export default function AdminPage() {
                   type="text"
                   value={propertyFormData.amenitiesText}
                   onChange={(e) => setPropertyFormData({ ...propertyFormData, amenitiesText: e.target.value })}
-                  className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                  className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                 />
               </div>
 
@@ -2177,11 +2179,11 @@ export default function AdminPage() {
                   rows={3}
                   value={propertyFormData.description}
                   onChange={(e) => setPropertyFormData({ ...propertyFormData, description: e.target.value })}
-                  className="w-full bg-white border border-[#E8E5DF] px-3 py-2 rounded text-xs"
+                  className="w-full bg-white border border-[#E2DCCB] px-3 py-2 rounded text-xs"
                 />
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E8E5DF]">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E2DCCB]">
                 <button
                   type="button"
                   onClick={() => setIsPropertyModalOpen(false)}
@@ -2191,7 +2193,7 @@ export default function AdminPage() {
                 </button>
                 <button
                   type="submit"
-                  className="bg-[#171717] hover:bg-[#B99A63] text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded transition-all"
+                  className="bg-[#292719] hover:bg-[#C9A44C] text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded transition-all"
                 >
                   {editingPropertyId ? 'Update Listing' : 'Publish Listing'}
                 </button>
@@ -2222,17 +2224,17 @@ export default function AdminPage() {
                   handleJumpToSiteVisit(toast.id);
                 }
               }}
-              className="pointer-events-auto group w-full text-left bg-[#171717] hover:bg-[#1F1F22] text-white border border-[#B99A63] rounded-xl p-3.5 shadow-2xl transition-all cursor-pointer animate-in slide-in-from-bottom-2 fade-in duration-200"
+              className="pointer-events-auto group w-full text-left bg-[#292719] hover:bg-[#363322] text-white border border-[#C9A44C] rounded-xl p-3.5 shadow-2xl transition-all cursor-pointer animate-in slide-in-from-bottom-2 fade-in duration-200"
             >
               <div className="flex items-start justify-between gap-2.5">
                 <div className="flex items-start gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-[#B99A63]/20 border border-[#B99A63]/50 flex items-center justify-center shrink-0 mt-0.5">
-                    <Calendar className="w-4 h-4 text-[#E8D39E]" />
+                  <div className="w-9 h-9 rounded-lg bg-[#C9A44C]/20 border border-[#C9A44C]/55 flex items-center justify-center shrink-0 mt-0.5">
+                    <Calendar className="w-4 h-4 text-[#E5D18A]" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E8D39E]">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E5D18A]">
                         New Site Visit Booked · Live
                       </span>
                     </div>
@@ -2268,7 +2270,7 @@ export default function AdminPage() {
                 <span className="text-[11px] text-stone-400">
                   Click to open in Site Visits
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#E8D39E] group-hover:translate-x-0.5 transition-transform">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#E5D18A] group-hover:translate-x-0.5 transition-transform">
                   <span>View Visit</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

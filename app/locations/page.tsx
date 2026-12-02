@@ -11,7 +11,7 @@ import { getOptimizedImageUrl, SHIMMER_BLUR_DATA_URL } from '@/lib/utils';
 
 export default function LocationsPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#171717] font-sans flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex flex-col">
       <AnnouncementBar />
       <Navbar />
 
@@ -19,13 +19,13 @@ export default function LocationsPage() {
         
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <span className="text-xs font-semibold tracking-widest text-[#B99A63] uppercase block mb-2">
+          <span className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase block mb-2">
             3 Core Markets
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl text-[#171717] leading-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl text-[#302D22] leading-tight">
             Pune, Nashik & Panvel (Mumbai)
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#777263] font-light leading-relaxed">
             Explore our verified MahaRERA residential corridors across West Pune (Baner-Sus & Balewadi), serene Gangapur Road in Nashik, and the high-growth New Panvel Airport & Atal Setu corridor in Mumbai.
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function LocationsPage() {
           {SAMPLE_LOCATIONS.map((loc) => (
             <div 
               key={loc.id}
-              className="bg-white border border-[#E8E5DF] hover:border-[#B99A63] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group"
+              className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-stone-900">
                 <Image
@@ -54,10 +54,10 @@ export default function LocationsPage() {
                   {loc.avgPricePerSqFt}
                 </div>
                 <div className="absolute bottom-3 left-4 text-white">
-                  <span className="text-[10px] tracking-widest uppercase text-[#C5A869] block">
+                  <span className="text-[10px] tracking-widest uppercase text-[#C9A44C] block">
                     {loc.state}
                   </span>
-                  <h3 className="font-serif text-2xl group-hover:text-[#B99A63] transition-colors">
+                  <h3 className="font-serif text-2xl group-hover:text-[#C9A44C] transition-colors">
                     {loc.name}
                   </h3>
                 </div>
@@ -65,11 +65,11 @@ export default function LocationsPage() {
 
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs text-stone-600 leading-relaxed font-light mb-4">
+                  <p className="text-xs text-[#777263] leading-relaxed font-light mb-4">
                     {loc.description}
                   </p>
 
-                  <div className="space-y-1 pt-3 border-t border-[#E8E5DF]">
+                  <div className="space-y-1 pt-3 border-t border-[#E2DCCB]">
                     <span className="text-[10px] font-semibold tracking-wider uppercase text-stone-400 block">
                       Coveted Localities:
                     </span>
@@ -79,11 +79,11 @@ export default function LocationsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E8E5DF] flex items-center justify-between">
-                  <span className="text-xs text-[#777777]">{loc.activeListingsCount} Curated Listings</span>
+                <div className="mt-6 pt-4 border-t border-[#E2DCCB] flex items-center justify-between">
+                  <span className="text-xs text-[#777263]">{loc.activeListingsCount} Curated Listings</span>
                   <Link
                     href={`/locations/${loc.slug}`}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#171717] group-hover:text-[#B99A63] flex items-center gap-1 transition-colors"
+                    className="text-xs font-semibold uppercase tracking-wider text-[#302D22] group-hover:text-[#C9A44C] flex items-center gap-1 transition-colors"
                   >
                     <span>View Market</span>
                     <ArrowRight className="w-3.5 h-3.5" />
