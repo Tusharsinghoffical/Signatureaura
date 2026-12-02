@@ -24,13 +24,14 @@ export default function Footer() {
           {/* Brand & Corporate Overview (5 Cols) */}
           <div className="lg:col-span-5 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3.5 sm:gap-4 group focus:outline-hidden">
-              <div className="relative w-20 h-[60px] sm:w-24 sm:h-[72px] shrink-0 rounded-xl bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-[0_4px_20px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-36 h-[80px] sm:w-44 sm:h-[94px] shrink-0 rounded-xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-[0_4px_20px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
                   alt="Signature Aura Developers"
                   fill
-                  sizes="(max-width: 640px) 80px, 96px"
-                  className="object-cover object-center"
+                  unoptimized
+                  sizes="(max-width: 640px) 144px, 176px"
+                  className="object-contain object-center p-1.5"
                   loading="lazy"
                 />
               </div>

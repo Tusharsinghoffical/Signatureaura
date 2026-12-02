@@ -473,13 +473,14 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen bg-[#292719] flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-[#363322] border border-[#413D28] rounded-2xl p-8 shadow-2xl text-center space-y-6">
-          <div className="relative w-36 h-28 mx-auto rounded-2xl bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-2xl">
+          <div className="relative w-48 h-32 mx-auto rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-2xl">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
               alt="Signature Aura Developers"
               fill
-              sizes="144px"
-              className="object-cover object-center"
+              unoptimized
+              sizes="192px"
+              className="object-contain object-center p-2"
               priority
             />
           </div>
@@ -565,13 +566,14 @@ export default function AdminPage() {
           
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link href="/" className="flex items-center gap-2.5 group min-w-0">
-              <div className="relative w-14 h-10 sm:w-16 sm:h-11 shrink-0 rounded-lg bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-sm">
+              <div className="relative w-24 h-16 sm:w-28 sm:h-[72px] shrink-0 rounded-xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-sm">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
                   alt="Signature Aura Developers"
                   fill
-                  sizes="64px"
-                  className="object-cover object-center"
+                  unoptimized
+                  sizes="112px"
+                  className="object-contain object-center p-1"
                 />
               </div>
               <div className="hidden sm:flex flex-col leading-tight min-w-0">
@@ -658,7 +660,7 @@ export default function AdminPage() {
           >
             <Users className="w-3.5 h-3.5 shrink-0" />
             <span>Leads & Enquiries</span>
-            <span className="bg-[#C9A44C] text-[#302D22] font-semibold text-[10px] px-1.5 py-0.5 rounded font-mono">
+            <span className="bg-[#C9A44C] text-white font-semibold text-[10px] px-1.5 py-0.5 rounded font-mono">
               {leads.length}
             </span>
           </button>
@@ -1263,7 +1265,7 @@ export default function AdminPage() {
                     aria-pressed={highIntentOnly}
                     className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all border cursor-pointer min-h-[38px] whitespace-nowrap ${
                       highIntentOnly
-                        ? 'bg-[#292719] text-[#E5D18A] border-[#C9A44C] shadow-xs'
+                        ? 'bg-[#292719] text-[#C9A44C] border-[#C9A44C] shadow-xs'
                         : 'bg-[#FAF9F4] text-stone-700 border-[#E2DCCB] hover:border-[#C9A44C] hover:text-[#302D22]'
                     }`}
                   >
@@ -1272,7 +1274,7 @@ export default function AdminPage() {
                     <span
                       className={`text-[10px] font-mono px-1.5 py-0.5 rounded tabular-nums ${
                         highIntentOnly
-                          ? 'bg-[#C9A44C] text-[#302D22]'
+                          ? 'bg-[#C9A44C] text-white'
                           : 'bg-[#E2DCCB] text-stone-700'
                       }`}
                     >

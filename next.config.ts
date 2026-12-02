@@ -4,6 +4,7 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 export default function createNextConfig(phase: string): NextConfig {
   return {
     distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+    allowedDevOrigins: ['*.run.app', 'localhost', '127.0.0.1'],
     reactStrictMode: true,
     typescript: {
       ignoreBuildErrors: false,

@@ -619,7 +619,7 @@ function PropertiesContent() {
           role="dialog"
           aria-modal="true"
           aria-label="Construction site image viewer"
-          className="fixed inset-0 z-50 bg-[#1B1A10]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#1F1D13]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightboxIndex(null)}
         >
           <div
@@ -651,7 +651,7 @@ function PropertiesContent() {
               </div>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-[#1B1A10]">
+            <div className="relative aspect-[16/10] w-full bg-[#1F1D13]">
               <Image
                 src={filteredConstructionPhotos[lightboxIndex].url}
                 alt={filteredConstructionPhotos[lightboxIndex].title}

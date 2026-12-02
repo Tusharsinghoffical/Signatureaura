@@ -192,18 +192,23 @@ export default function HomePage() {
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-28 text-center flex flex-col items-center min-w-0">
             
-            {/* Editorial kicker with SA Emblem */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/10 rounded-full border border-white/20 text-stone-200 text-xs tracking-widest uppercase mb-4 sm:mb-6 shadow-md">
-              <div className="relative w-9 h-7 sm:w-10 sm:h-7 shrink-0 rounded-full bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-xs">
+            {/* Prominent Hero Brand Logo Badge + Kicker */}
+            <div className="flex flex-col items-center gap-3 mb-5 sm:mb-7">
+              <div className="relative w-40 h-[84px] sm:w-48 sm:h-[100px] md:w-56 md:h-[114px] rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
                   alt="Signature Aura Developers"
                   fill
-                  sizes="40px"
-                  className="object-cover object-center"
+                  unoptimized
+                  sizes="(max-width: 640px) 160px, (max-width: 768px) 192px, 224px"
+                  className="object-contain object-center p-1.5"
+                  priority
                 />
               </div>
-              <span className="font-medium tracking-wider">Curated Indian Luxury Real Estate</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-white/10 rounded-full border border-white/20 text-stone-200 text-[11px] sm:text-xs tracking-widest uppercase shadow-md">
+                <Sparkles className="w-3.5 h-3.5 text-[#E5D18A]" />
+                <span className="font-medium tracking-wider">Curated Indian Luxury Real Estate</span>
+              </div>
             </div>
 
             {/* Headline with fluid clamp typography */}
@@ -945,7 +950,7 @@ export default function HomePage() {
                       </div>
                     )}
 
-                    <div className="absolute top-3 left-3 z-10 bg-[#292719]/85 backdrop-blur-xs text-[#E5D18A] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#C9A44C]/45 tracking-wider uppercase">
+                    <div className="absolute top-3 left-3 z-10 bg-[#292719]/85 backdrop-blur-xs text-[#C9A44C] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#C9A44C]/45 tracking-wider uppercase">
                       Partner & Director
                     </div>
                   </div>

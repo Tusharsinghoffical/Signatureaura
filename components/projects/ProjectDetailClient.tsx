@@ -383,8 +383,19 @@ export default function ProjectDetailClient({
                             src={vid.videoUrl}
                             poster={vid.posterUrl}
                             controls
+                            muted
                             playsInline
                             preload="none"
+                            onLoadedMetadata={(e) => {
+                              e.currentTarget.muted = true;
+                              e.currentTarget.volume = 0;
+                            }}
+                            onVolumeChange={(e) => {
+                              if (!e.currentTarget.muted || e.currentTarget.volume > 0) {
+                                e.currentTarget.muted = true;
+                                e.currentTarget.volume = 0;
+                              }
+                            }}
                             className="w-full h-full object-cover"
                           />
                           <div className="pointer-events-none absolute top-2.5 left-2.5 bg-[#292719]/85 text-[#C9A44C] text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded">
@@ -772,7 +783,18 @@ export default function ProjectDetailClient({
                 poster={activeVideo.posterUrl}
                 controls
                 autoPlay
+                muted
                 playsInline
+                onLoadedMetadata={(e) => {
+                  e.currentTarget.muted = true;
+                  e.currentTarget.volume = 0;
+                }}
+                onVolumeChange={(e) => {
+                  if (!e.currentTarget.muted || e.currentTarget.volume > 0) {
+                    e.currentTarget.muted = true;
+                    e.currentTarget.volume = 0;
+                  }
+                }}
                 className="w-full h-full object-contain"
               />
             </div>

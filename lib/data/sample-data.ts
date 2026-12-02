@@ -688,28 +688,6 @@ export const SAMPLE_PROJECTS: ProjectDevelopment[] = [
         videoUrl: '/assets/aistudio/VID-20261116-WA0016_b0519664.mp4',
         posterUrl: '/assets/aistudio/IMG-20261116-WA0073_77065eb5.jpg',
         badge: 'Site Walkthrough'
-      },
-      {
-        id: 'baner-vid-2',
-        title: '25-Year Warranty Marine Plywood Modular Joinery Inspection',
-        stage: 'Interior Carpentry QA',
-        date: 'November 2026',
-        duration: '0:20',
-        description: 'Workshop inspection of 25-year guaranteed waterproof Gurjan/Mezla marine plywood cabinetry framework crafted for apartment modular kitchens and wardrobes.',
-        videoUrl: '/assets/aistudio/VID-20261116-WA0038_4fd55713.mp4',
-        posterUrl: '/assets/aistudio/IMG-20261116-WA0046_c41e43c0.jpg',
-        badge: 'Carpentry QA'
-      },
-      {
-        id: 'baner-vid-3',
-        title: 'CenturyPVC Bathroom Doors & Laminated Entrance Door Dispatch',
-        stage: 'Door & Hardware Supply',
-        date: 'November 2026',
-        duration: '0:18',
-        description: 'Evening site dispatch of finished marble-vein CenturyPVC waterproof doors, textured veneer main doors, and laminated wooden shutter frames.',
-        videoUrl: '/assets/aistudio/VID-20261116-WA0048_c06a48ce.mp4',
-        posterUrl: '/assets/aistudio/IMG-20261116-WA0034_7d337360.jpg',
-        badge: 'Material Dispatch'
       }
     ],
     constructionGallery: [
@@ -1144,28 +1122,6 @@ export const SAMPLE_PROJECTS: ProjectDevelopment[] = [
         videoUrl: '/assets/aistudio/VID-20261116-WA0016_b0519664.mp4',
         posterUrl: '/assets/aistudio/IMG-20261116-WA0072_1f9bd26e.jpg',
         badge: 'Site Walkthrough'
-      },
-      {
-        id: 'sky-vid-2',
-        title: '25-Year Warranty Marine Plywood Interior Joinery Fabrication',
-        stage: 'Interior Fit-Out QA',
-        date: 'November 2026',
-        duration: '0:20',
-        description: 'Inspection of 25-year guaranteed waterproof marine plywood cabinet carcasses and precision joinery prepared for Mumbai high-rise apartments.',
-        videoUrl: '/assets/aistudio/VID-20261116-WA0038_4fd55713.mp4',
-        posterUrl: '/assets/aistudio/IMG-20261116-WA0046_c41e43c0.jpg',
-        badge: 'Carpentry QA'
-      },
-      {
-        id: 'sky-vid-3',
-        title: 'Waterproof CenturyPVC & Laminated Flush Door Consignment',
-        stage: 'Material Logistics',
-        date: 'November 2026',
-        duration: '0:18',
-        description: 'Dispatch of moisture-proof CenturyPVC bathroom doors, veneer-finish bedroom doors, and sealed hardware assemblies.',
-        videoUrl: '/assets/aistudio/VID-20261116-WA0048_c06a48ce.mp4',
-        posterUrl: '/assets/aistudio/IMG-20261116-WA0034_7d337360.jpg',
-        badge: 'Material Dispatch'
       }
     ],
     constructionGallery: [

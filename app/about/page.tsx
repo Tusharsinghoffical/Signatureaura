@@ -96,13 +96,14 @@ export default function AboutPage() {
           </div>
 
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            <div className="relative w-36 h-28 sm:w-44 sm:h-32 mb-6 rounded-2xl bg-white overflow-hidden ring-1 ring-[#C9A44C]/55 shadow-2xl">
+            <div className="relative w-48 h-32 sm:w-60 sm:h-40 mb-6 rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-2xl">
               <Image
-                src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+                src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
                 alt="Signature Aura Developers"
                 fill
-                sizes="(max-width: 640px) 144px, 176px"
-                className="object-cover object-center"
+                unoptimized
+                sizes="(max-width: 640px) 192px, 240px"
+                className="object-contain object-center p-2"
                 priority
               />
             </div>
@@ -227,7 +228,7 @@ export default function AboutPage() {
                     )}
 
                     {/* Partner Status Badge */}
-                    <div className="absolute top-3 left-3 z-10 bg-[#292719]/85 backdrop-blur-xs text-[#E5D18A] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#C9A44C]/45 tracking-wider uppercase">
+                    <div className="absolute top-3 left-3 z-10 bg-[#292719]/85 backdrop-blur-xs text-[#C9A44C] text-[10px] font-semibold px-2.5 py-1 rounded border border-[#C9A44C]/45 tracking-wider uppercase">
                       Partner & Director
                     </div>
                   </div>

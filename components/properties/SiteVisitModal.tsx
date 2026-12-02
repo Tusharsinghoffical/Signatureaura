@@ -108,7 +108,7 @@ export default function SiteVisitModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1B1A10]/65 backdrop-blur-xs animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F1D13]/65 backdrop-blur-xs animate-in fade-in">
       <div className="relative w-full max-w-lg bg-[#FAF9F4] border border-[#E2DCCB] rounded-xl shadow-2xl p-5 sm:p-8 max-h-[92dvh] overflow-y-auto">
         
         <button
@@ -120,13 +120,14 @@ export default function SiteVisitModal({
         </button>
 
         <div className="mb-6 flex items-start gap-3.5">
-          <div className="relative w-16 h-12 sm:w-20 sm:h-14 shrink-0 rounded-xl bg-white overflow-hidden border border-[#E2DCCB] shadow-xs">
+          <div className="relative w-28 h-[60px] sm:w-32 sm:h-[68px] shrink-0 rounded-lg bg-white overflow-hidden border border-stone-200">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
               alt="Signature Aura Developers"
               fill
-              sizes="80px"
-              className="object-cover object-center"
+              unoptimized
+              sizes="128px"
+              className="object-contain object-center p-1 mix-blend-multiply"
             />
           </div>
           <div>

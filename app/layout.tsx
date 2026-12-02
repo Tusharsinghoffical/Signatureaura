@@ -303,8 +303,8 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-[#C9A44C]/25 selection:text-[#302D22] font-sans" suppressHydrationWarning>
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <Analytics debug={false} />
+        <SpeedInsights debug={false} />
 
         {/* First-Party Attribution & Conversion Tracking Pixel */}
         <Script src="/pixel.js" strategy="lazyOnload" />

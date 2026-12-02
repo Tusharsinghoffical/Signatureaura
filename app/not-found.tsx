@@ -12,13 +12,14 @@ export default function NotFound() {
 
       <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full text-center">
         <div className="bg-white border border-[#E2DCCB] rounded-3xl p-8 sm:p-14 shadow-sm space-y-6 w-full max-w-2xl">
-          <div className="relative w-36 h-28 sm:w-40 sm:h-32 mx-auto overflow-hidden">
+          <div className="relative w-48 h-32 sm:w-56 sm:h-36 mx-auto bg-white overflow-hidden">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
               alt="Signature Aura Developers"
               fill
-              sizes="(max-width: 640px) 144px, 160px"
-              className="object-cover object-center"
+              unoptimized
+              sizes="(max-width: 640px) 192px, 224px"
+              className="object-contain object-center mix-blend-multiply"
               priority
             />
           </div>

@@ -852,7 +852,7 @@ Our engineering and advisory desk led by **${CHAT_CONFIG.FOUNDER_NAME}** can pro
                   type="submit"
                   disabled={!input.trim() || isTyping}
                   aria-label="Send message"
-                  className="bg-[#C9A44C] hover:bg-amber-600 disabled:opacity-40 disabled:hover:bg-[#C9A44C] text-[#302D22] p-2.5 rounded-xl font-bold transition-all shrink-0 active:scale-95"
+                  className="bg-[#C9A44C] hover:bg-amber-600 disabled:opacity-40 disabled:hover:bg-[#C9A44C] text-white p-2.5 rounded-xl font-bold transition-all shrink-0 active:scale-95"
                 >
                   <Send className="w-4 h-4" />
                 </button>

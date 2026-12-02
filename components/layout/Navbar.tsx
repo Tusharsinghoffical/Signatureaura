@@ -24,16 +24,17 @@ function BrandLogo({
     <Link 
       href="/" 
       onClick={onClick}
-      className="flex items-center shrink-0 mr-3 sm:mr-5 group focus:outline-hidden py-1"
+      className="flex items-center shrink-0 mr-2 sm:mr-4 group focus:outline-hidden"
       aria-label="Signature Aura Developers"
     >
-      <div className="relative w-20 h-12 sm:w-24 sm:h-14 md:w-28 md:h-[60px] shrink-0 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+      <div className="relative w-[128px] h-[66px] sm:w-[148px] sm:h-[76px] lg:w-[164px] lg:h-[84px] shrink-0 bg-white overflow-hidden">
         <Image
-          src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+          src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
           alt="Signature Aura Developers"
           fill
-          sizes="(max-width: 640px) 80px, (max-width: 1024px) 96px, 112px"
-          className="object-cover object-center"
+          unoptimized
+          sizes="(max-width: 640px) 128px, (max-width: 1024px) 148px, 164px"
+          className="object-contain object-center mix-blend-multiply"
           priority={priority}
         />
       </div>
@@ -89,35 +90,33 @@ export default function Navbar() {
   return (
     <header 
       style={{ position: 'sticky', top: 0, zIndex: 30 }}
-      className={`sticky top-0 left-0 right-0 w-full z-30 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/98 backdrop-blur-xl shadow-md border-b border-[#E2DCCB]' 
-          : 'bg-white border-b border-[#E2DCCB]'
+      className={`sticky top-0 left-0 right-0 w-full z-30 bg-white border-b border-stone-200 transition-shadow duration-200 ${
+        isScrolled ? 'shadow-sm' : ''
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[70px] lg:h-[76px]">
+        <div className="flex items-center justify-between h-[76px] sm:h-[86px] lg:h-[94px]">
           
           {/* Brand Logo */}
           <BrandLogo />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-[11px] xl:text-xs uppercase tracking-[0.18em] transition-all relative py-2 font-medium whitespace-nowrap shrink-0 ${
+                  className={`text-xs uppercase tracking-[0.16em] transition-colors relative py-2 whitespace-nowrap shrink-0 ${
                     isActive 
-                      ? 'text-[#706028] font-semibold' 
-                      : 'text-[#302D22] hover:text-[#706028]'
+                      ? 'text-[#706028] font-bold' 
+                      : 'text-[#292719] font-medium hover:text-[#706028]'
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-[2px] bg-linear-to-r from-[#706028] via-[#C9A44C] to-[#E5D18A] rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#706028] rounded-full" />
                   )}
                 </Link>
               );
@@ -125,17 +124,17 @@ export default function Navbar() {
           </nav>
 
           {/* Right Header Actions */}
-          <div className="hidden lg:flex items-center gap-3.5 xl:gap-4 shrink-0">
+          <div className="hidden lg:flex items-center gap-3.5 shrink-0">
             {/* Saved properties button */}
             <Link 
               href="/properties?filter=saved"
-              className="relative w-10 h-10 xl:w-11 xl:h-11 flex items-center justify-center rounded-full bg-[#FAF9F4] border border-[#E2DCCB] hover:border-[#C9A44C] text-[#302D22] hover:text-[#706028] transition-all shadow-2xs"
+              className="relative w-10 h-10 flex items-center justify-center rounded-full bg-stone-50 border border-stone-200 hover:border-[#706028] text-[#292719] hover:text-[#706028] transition-colors"
               title="Saved Properties"
               aria-label={`View saved properties (${savedCount})`}
             >
-              <Heart className="w-4 h-4 xl:w-4.5 xl:h-4.5 text-[#706028]" />
+              <Heart className="w-4 h-4 text-[#706028]" />
               {savedCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#C9A44C] text-[#292719] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-xs">
+                <span className="absolute -top-1 -right-1 bg-[#C9A44C] text-[#292719] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
                   {savedCount}
                 </span>
               )}
@@ -144,7 +143,7 @@ export default function Navbar() {
             {/* Direct Call Concierge CTA */}
             <a
               href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-              className="inline-flex items-center gap-2 bg-[#292719] hover:bg-[#706028] text-[#FAF9F4] text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] min-h-[42px] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 bg-[#292719] hover:bg-[#706028] text-white text-xs font-semibold tracking-wider uppercase px-5 py-2.5 rounded-lg transition-colors min-h-[42px] whitespace-nowrap shrink-0"
             >
               <Phone className="w-3.5 h-3.5 text-[#E5D18A]" />
               <span>Schedule Call</span>
@@ -155,7 +154,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 lg:hidden shrink-0">
             <Link
               href="/properties?filter=saved"
-              className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] border border-[#E2DCCB] bg-[#FAF9F4] rounded-xl hover:border-[#C9A44C] transition-colors"
+              className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] border border-stone-200 bg-stone-50 rounded-lg hover:border-[#706028] transition-colors"
               aria-label={`Saved properties (${savedCount})`}
             >
               <Heart className="w-4 h-4 text-[#706028]" />
@@ -169,7 +168,7 @@ export default function Navbar() {
             <a
               href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
               aria-label="Call concierge desk"
-              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] border border-[#E2DCCB] bg-[#FAF9F4] rounded-xl hover:border-[#C9A44C] transition-colors"
+              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] border border-stone-200 bg-stone-50 rounded-lg hover:border-[#706028] transition-colors"
             >
               <Phone className="w-4 h-4 text-[#706028]" />
             </a>
@@ -178,7 +177,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] hover:text-[#706028] transition-colors border border-[#E2DCCB] bg-[#FAF9F4] rounded-xl focus:outline-hidden"
+              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] hover:text-[#706028] transition-colors border border-stone-200 bg-stone-50 rounded-lg focus:outline-hidden"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -196,15 +195,15 @@ export default function Navbar() {
         >
           {/* Backdrop below dropdown */}
           <div 
-            className="absolute inset-0 bg-[#292719]/60 backdrop-blur-xs transition-opacity duration-200"
+            className="absolute inset-0 bg-black/50 transition-opacity duration-200"
             onClick={() => setMobileMenuOpen(false)} 
             aria-hidden="true"
           />
 
           {/* Absolute positioning for the mobile menu content */}
-          <div className="absolute top-0 left-0 right-0 w-full bg-white text-[#302D22] border-b border-[#E2DCCB] shadow-2xl max-h-[92dvh] overflow-y-auto overscroll-contain animate-in slide-in-from-top-1 duration-200 z-50">
+          <div className="absolute top-0 left-0 right-0 w-full bg-white text-[#292719] border-b border-stone-200 shadow-xl max-h-[92dvh] overflow-y-auto overscroll-contain z-50">
             {/* Header row inside menu overlay aligned with top bar */}
-            <div className="flex items-center justify-between h-16 sm:h-[70px] px-4 sm:px-6 border-b border-[#E2DCCB] bg-white">
+            <div className="flex items-center justify-between h-[76px] sm:h-[86px] px-4 sm:px-6 border-b border-stone-200 bg-white">
               <BrandLogo 
                 onClick={() => setMobileMenuOpen(false)} 
                 priority={false}
@@ -214,7 +213,7 @@ export default function Navbar() {
                 <Link
                   href="/properties?filter=saved"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="relative w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] border border-[#E2DCCB] bg-[#FAF9F4] rounded-lg"
+                  className="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] border border-stone-200 bg-stone-50 rounded-lg"
                   aria-label={`Saved properties (${savedCount})`}
                 >
                   <Heart className="w-4 h-4 text-[#706028]" />
@@ -228,7 +227,7 @@ export default function Navbar() {
                 <a
                   href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
                   aria-label="Call concierge desk"
-                  className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] border border-[#E2DCCB] bg-[#FAF9F4] rounded-lg"
+                  className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] border border-stone-200 bg-stone-50 rounded-lg"
                 >
                   <Phone className="w-4 h-4 text-[#706028]" />
                 </a>
@@ -237,7 +236,7 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-[#302D22] hover:text-[#706028] transition-colors border border-[#E2DCCB] rounded-lg bg-[#FAF9F4]"
+                  className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-[#292719] hover:text-[#706028] transition-colors border border-stone-200 rounded-lg bg-stone-50"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -245,37 +244,37 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Menu Links */}
-            <div className="px-6 py-6 flex flex-col space-y-1">
+            <div className="px-6 py-5 flex flex-col space-y-1 bg-white">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between min-h-[48px] py-2 px-2 text-base border-b border-[#E2DCCB]/70 transition-colors ${
-                    pathname === link.href ? 'text-[#706028] font-semibold' : 'text-[#302D22] hover:text-[#706028]'
+                  className={`flex items-center justify-between min-h-[48px] py-2 px-2 text-base border-b border-stone-100 transition-colors ${
+                    pathname === link.href ? 'text-[#706028] font-bold' : 'text-[#292719] font-medium hover:text-[#706028]'
                   }`}
                 >
                   <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
+                  <ChevronRight className="w-4 h-4 text-[#706028]" />
                 </Link>
               ))}
 
               <Link
                 href="/properties?filter=saved"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between min-h-[48px] py-2 px-2 text-base text-[#302D22] hover:text-[#706028] border-b border-[#E2DCCB]/70"
+                className="flex items-center justify-between min-h-[48px] py-2 px-2 text-base text-[#292719] font-medium hover:text-[#706028] border-b border-stone-100"
               >
                 <span className="flex items-center gap-2.5">
-                  <Heart className="w-4 h-4 text-[#C9A44C]" />
+                  <Heart className="w-4 h-4 text-[#706028]" />
                   Saved Residences ({savedCount})
                 </span>
-                <ChevronRight className="w-4 h-4 text-[#C9A44C]" />
+                <ChevronRight className="w-4 h-4 text-[#706028]" />
               </Link>
 
               <div className="pt-4 flex flex-col gap-3">
                 <a
                   href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-                  className="w-full min-h-[48px] text-center bg-[#292719] hover:bg-[#706028] text-[#FAF9F4] py-3 rounded-lg text-sm tracking-wide font-medium flex items-center justify-center gap-2 shadow transition-colors"
+                  className="w-full min-h-[48px] text-center bg-[#292719] hover:bg-[#706028] text-white py-3 rounded-lg text-sm tracking-wide font-medium flex items-center justify-center gap-2 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#E5D18A]" />
                   Call Concierge: {BUSINESS_CONFIG.phoneNumber}
