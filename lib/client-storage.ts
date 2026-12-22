@@ -788,10 +788,13 @@ export function getStoredProperties(): Property[] {
           }
           return validStored;
         })(),
-        agent:
-          p.agent && p.agent.email?.toLowerCase() === 'aura@gmail.com'
-            ? { ...p.agent, email: BUSINESS_CONFIG.email }
-            : p.agent,
+        agent: p.agent
+          ? {
+              ...p.agent,
+              email: p.agent.email?.toLowerCase() === 'aura@gmail.com' ? BUSINESS_CONFIG.email : p.agent.email,
+              photo: p.agent.photo && p.agent.photo.trim().length > 0 ? p.agent.photo : (seedMatch?.agent?.photo || ''),
+            }
+          : seedMatch?.agent || p.agent,
       };
     });
   } catch {

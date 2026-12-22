@@ -406,7 +406,7 @@ export default function AdminPage() {
         title: 'Partner & Director - Strategic Acquisitions',
         phone: BUSINESS_CONFIG.phoneNumber,
         email: BUSINESS_CONFIG.email,
-        photo: '',
+        photo: '/assets/aistudio/Rakesh_Desale_Patil_544a95af.png',
         experienceYears: 16,
         rating: 4.95
       }

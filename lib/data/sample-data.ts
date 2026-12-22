@@ -92,7 +92,7 @@ export const SAMPLE_PROPERTIES: Property[] = [
       title: 'Partner & Director - Pune Corridors',
       phone: '+91 88056 21111',
       email: 'auradevelopersindia@gmail.com',
-      photo: '',
+      photo: '/assets/aistudio/Rakesh_Desale_Patil_544a95af.png',
       experienceYears: 18,
       rating: 4.96
     },
@@ -192,7 +192,7 @@ export const SAMPLE_PROPERTIES: Property[] = [
       title: 'Partner & Director - Panvel & Mumbai Corridor Desk',
       phone: '+91 88056 21111',
       email: 'auradevelopersindia@gmail.com',
-      photo: '',
+      photo: '/assets/aistudio/Uma_Bhandwalkar_abfb2459.png',
       experienceYears: 16,
       rating: 4.94
     },
@@ -293,7 +293,7 @@ export const SAMPLE_PROPERTIES: Property[] = [
       title: 'Partner & Director - Legal & Panvel Advisory',
       phone: '+91 88056 21111',
       email: 'auradevelopersindia@gmail.com',
-      photo: '',
+      photo: '/assets/aistudio/Akshay_Bhote_6f7abe9a.png',
       experienceYears: 14,
       rating: 4.95
     },
@@ -392,7 +392,7 @@ export const SAMPLE_PROPERTIES: Property[] = [
       title: 'Partner & Director - Nashik & Family Advisory Desk',
       phone: '+91 88056 21111',
       email: 'auradevelopersindia@gmail.com',
-      photo: '',
+      photo: '/assets/aistudio/Rama_Bhote_553cdb9d.png',
       experienceYears: 15,
       rating: 4.97
     },

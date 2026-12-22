@@ -69,7 +69,18 @@ const getInitials = (name?: string) => {
     .join('');
 };
 
-const resolvePartnerPhoto = (_name?: string, fallbackPhoto?: string) => fallbackPhoto || '';
+const PARTNER_PHOTOS: Record<string, string> = {
+  'rakesh desale patil': '/assets/aistudio/Rakesh_Desale_Patil_544a95af.png',
+  'uma bhandwalkar': '/assets/aistudio/Uma_Bhandwalkar_abfb2459.png',
+  'akshay bhote': '/assets/aistudio/Akshay_Bhote_6f7abe9a.png',
+  'rama bhote': '/assets/aistudio/Rama_Bhote_553cdb9d.png',
+};
+
+const resolvePartnerPhoto = (name?: string, fallbackPhoto?: string) => {
+  if (fallbackPhoto && fallbackPhoto.trim().length > 0) return fallbackPhoto;
+  if (!name) return '';
+  return PARTNER_PHOTOS[name.trim().toLowerCase()] || '';
+};
 
 export default function PropertyDetailClient({ 
   slug, 
@@ -599,7 +610,8 @@ export default function PropertyDetailClient({
                       src={resolvePartnerPhoto(property.agent.name, property.agent.photo)}
                       alt={property.agent.name}
                       fill
-                      className="object-cover"
+                      sizes="64px"
+                      className="object-cover object-top"
                       referrerPolicy="no-referrer"
                     />
                   ) : (

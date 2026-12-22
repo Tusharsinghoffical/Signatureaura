@@ -32,7 +32,7 @@ export default function AboutPage() {
       initials: 'RDP',
       market: 'Pune Prime Corridors',
       bio: 'Founding Partner at Signature Aura Pvt. Ltd., steering land parcel aggregations, institutional builder joint ventures, and marquee luxury residential developments across Baner, Sus, Balewadi, and Pune.',
-      photo: '',
+      photo: '/assets/aistudio/Rakesh_Desale_Patil_544a95af.png',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -44,7 +44,7 @@ export default function AboutPage() {
       initials: 'UB',
       market: 'High-End Residential & Penthouses',
       bio: 'Partner at Signature Aura Pvt. Ltd., leading bespoke residential acquisitions, trophy penthouses, gated community villas, and high-net-worth investor advisory with impeccable fiduciary diligence.',
-      photo: '',
+      photo: '/assets/aistudio/Uma_Bhandwalkar_abfb2459.png',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -56,7 +56,7 @@ export default function AboutPage() {
       initials: 'AB',
       market: 'Commercial & Institutional Assets',
       bio: 'Partner at Signature Aura Pvt. Ltd., overseeing corporate floor-plate leasing, Grade-A IT park investments, 30-year forensic title verifications, and statutory MahaRERA governance.',
-      photo: '',
+      photo: '/assets/aistudio/Akshay_Bhote_6f7abe9a.png',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -68,7 +68,7 @@ export default function AboutPage() {
       initials: 'RB',
       market: 'NRI Wealth & Lifestyle Estates',
       bio: 'Partner at Signature Aura Pvt. Ltd., directing asset management, cross-border NRI investment advisory, client concierge protocols, and long-term portfolio appreciation strategies.',
-      photo: '',
+      photo: '/assets/aistudio/Rama_Bhote_553cdb9d.png',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     }
@@ -211,7 +211,8 @@ export default function AboutPage() {
                         src={leader.photo}
                         alt={leader.name}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
