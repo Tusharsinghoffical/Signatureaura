@@ -11,7 +11,8 @@ import {
   Heart, 
   ChevronRight
 } from 'lucide-react';
-import { BUSINESS_CONFIG } from '@/lib/config';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG } from '@/lib/config';
+import { FAVORITES_UPDATED_EVENT, getSavedPropertyIds } from '@/lib/client-storage';
 
 function BrandLogo({ 
   onClick, 
@@ -29,7 +30,7 @@ function BrandLogo({
     >
       <div className="relative w-[128px] h-[66px] sm:w-[148px] sm:h-[76px] lg:w-[164px] lg:h-[84px] shrink-0 bg-white overflow-hidden">
         <Image
-          src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
+          src={BRAND_LOGO_URL}
           alt="Signature Aura Developers"
           fill
           unoptimized
@@ -60,20 +61,15 @@ export default function Navbar() {
   useEffect(() => {
     const updateSaved = () => {
       if (typeof window !== 'undefined') {
-        try {
-          const saved = JSON.parse(localStorage.getItem('aura_saved_properties') || '[]');
-          setSavedCount(saved.length);
-        } catch {
-          setSavedCount(0);
-        }
+        setSavedCount(getSavedPropertyIds().length);
       }
     };
     updateSaved();
     window.addEventListener('storage', updateSaved);
-    window.addEventListener('aura_favorites_updated', updateSaved);
+    window.addEventListener(FAVORITES_UPDATED_EVENT, updateSaved);
     return () => {
       window.removeEventListener('storage', updateSaved);
-      window.removeEventListener('aura_favorites_updated', updateSaved);
+      window.removeEventListener(FAVORITES_UPDATED_EVENT, updateSaved);
     };
   }, []);
 

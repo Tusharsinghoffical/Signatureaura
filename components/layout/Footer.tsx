@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
   MessageSquare
 } from 'lucide-react';
-import { BUSINESS_CONFIG, getWhatsAppLink } from '@/lib/config';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG, getWhatsAppLink } from '@/lib/config';
 
 export default function Footer() {
   return (
@@ -26,7 +26,7 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center gap-3.5 sm:gap-4 group focus:outline-hidden">
               <div className="relative w-36 h-[80px] sm:w-44 sm:h-[94px] shrink-0 rounded-xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-[0_4px_20px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform duration-300">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
+                  src={BRAND_LOGO_URL}
                   alt="Signature Aura Developers"
                   fill
                   unoptimized
@@ -46,7 +46,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-[#F1EDE2]/80 text-xs sm:text-sm leading-relaxed max-w-md font-light">
-              Signature Aura Developers is India’s premier luxury property consultancy. We advise private family offices, institutional investors, and discerning clients on the acquisition, bespoke leasing, and asset disposition of trophy sky residences, heritage estates, and Grade-A commercial landmarks.
+              Signature Aura Developers builds and advises on MahaRERA-verified 2 & 3 BHK homes priced between ₹ 45 Lakh and ₹ 85 Lakh across Pune (Baner-Sus), Nashik (Gangapur Road), and Panvel, Mumbai — backed by transparent documentation and 30-year title diligence.
             </p>
 
             {/* Direct Connect Badges */}
@@ -70,45 +70,45 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Curated Portfolios (2.5 Cols) */}
+          {/* Residences & Buyer Tools (2 Cols) */}
           <div className="lg:col-span-2 space-y-3.5">
             <h4 className="text-xs font-semibold tracking-widest text-[#C9A44C] uppercase font-mono">
-              Curated Portfolios
+              Residences & Tools
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#F1EDE2]/80">
               <li>
-                <Link href="/properties?category=luxury_penthouse" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Sky Penthouses</span>
+                <Link href="/properties?city=Pune" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
+                  <span>2 & 3 BHK in Pune</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>
               <li>
-                <Link href="/properties?listingType=buy" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Sea-Facing Duplexes</span>
+                <Link href="/properties?city=Nashik" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
+                  <span>3 BHK in Nashik</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>
               <li>
-                <Link href="/properties?category=villa" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Heritage Villas & Estates</span>
+                <Link href="/properties?city=Panvel%2C%20Mumbai" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
+                  <span>2 BHK in Panvel</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>
               <li>
-                <Link href="/properties?category=commercial" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Grade-A Commercials</span>
+                <Link href="/properties#emi-calculator" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
+                  <span>EMI & Stamp Duty</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>
               <li>
-                <Link href="/properties?listingType=rent" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Luxury Leasing</span>
+                <Link href="/properties?filter=saved" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
+                  <span>Saved Shortlist</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>
               <li>
                 <Link href="/projects" className="hover:text-[#E5D18A] transition-colors flex items-center justify-between group">
-                  <span>Master-Planned Projects</span>
+                  <span>Site Progress & Videos</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#C9A44C]" />
                 </Link>
               </li>

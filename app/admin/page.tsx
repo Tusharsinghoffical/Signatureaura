@@ -30,7 +30,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { Property, Lead, SiteVisit, BusinessConfig, LeadStatus } from '@/types/real-estate';
-import { BUSINESS_CONFIG, formatINR } from '@/lib/config';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG, formatINR } from '@/lib/config';
 import {
   getStoredProperties,
   saveStoredProperty,
@@ -177,7 +177,7 @@ export default function AdminPage() {
       lng: 73.7868
     },
     amenitiesText: 'Swimming Pool, Gym, Concierge, Italian Marble, Sea View',
-    imageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: '',
     description: 'An exceptional high-floor luxury residence with bespoke interior finishes.'
   });
 
@@ -397,7 +397,7 @@ export default function AdminPage() {
       reraNumber: propertyFormData.reraNumber,
       location: propertyFormData.location,
       amenities: amenitiesArr,
-      images: [{ url: propertyFormData.imageUrl, caption: propertyFormData.title }],
+      images: propertyFormData.imageUrl.trim() ? [{ url: propertyFormData.imageUrl.trim(), caption: propertyFormData.title }] : [],
       description: propertyFormData.description,
       highlightFeatures: ['Prime location', 'RERA compliant', 'Luxury specifications'],
       nearbyFacilities: [],
@@ -406,7 +406,7 @@ export default function AdminPage() {
         title: 'Partner & Director - Strategic Acquisitions',
         phone: BUSINESS_CONFIG.phoneNumber,
         email: BUSINESS_CONFIG.email,
-        photo: '/assets/team/rakesh-desale-patil.jpg',
+        photo: '',
         experienceYears: 16,
         rating: 4.95
       }
@@ -475,7 +475,7 @@ export default function AdminPage() {
         <div className="w-full max-w-md bg-[#363322] border border-[#413D28] rounded-2xl p-8 shadow-2xl text-center space-y-6">
           <div className="relative w-48 h-32 mx-auto rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-2xl">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
+              src={BRAND_LOGO_URL}
               alt="Signature Aura Developers"
               fill
               unoptimized
@@ -568,7 +568,7 @@ export default function AdminPage() {
             <Link href="/" className="flex items-center gap-2.5 group min-w-0">
               <div className="relative w-24 h-16 sm:w-28 sm:h-[72px] shrink-0 rounded-xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-sm">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
+                  src={BRAND_LOGO_URL}
                   alt="Signature Aura Developers"
                   fill
                   unoptimized
@@ -949,7 +949,7 @@ export default function AdminPage() {
                       lng: 73.7868
                     },
                     amenitiesText: 'Sea View, Heated Pool, Concierge, Marble Flooring',
-                    imageUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+                    imageUrl: '',
                     description: 'A bespoke high-rise luxury residence.'
                   });
                   setIsPropertyModalOpen(true);
@@ -968,14 +968,19 @@ export default function AdminPage() {
                 {properties.map((prop) => (
                   <div key={prop.id} className="p-4 space-y-3 bg-white md:border md:border-[#E2DCCB] md:rounded-xl">
                     <div className="flex items-start gap-3">
-                      <div className="relative w-16 h-16 rounded overflow-hidden bg-stone-200 flex-shrink-0">
-                        <Image
-                          src={prop.images[0]?.url || 'https://picsum.photos/200'}
-                          alt={prop.title}
-                          fill
-                          className="object-cover"
-                          referrerPolicy="no-referrer"
-                        />
+                      <div className="relative w-20 h-16 rounded-lg overflow-hidden bg-[#292719] border border-[#E2DCCB] flex items-center justify-center flex-shrink-0">
+                        {prop.images[0]?.url ? (
+                          <Image
+                            src={prop.images[0].url}
+                            alt={prop.title}
+                            fill
+                            sizes="80px"
+                            className="object-contain object-center"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : (
+                          <Building className="w-5 h-5 text-[#E5D18A]" />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <Link
@@ -1090,14 +1095,19 @@ export default function AdminPage() {
                       <tr key={prop.id} className="hover:bg-stone-50 transition-colors">
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="relative w-12 h-12 rounded overflow-hidden bg-stone-200 flex-shrink-0">
-                              <Image
-                                src={prop.images[0]?.url || 'https://picsum.photos/200'}
-                                alt={prop.title}
-                                fill
-                                className="object-cover"
-                                referrerPolicy="no-referrer"
-                              />
+                            <div className="relative w-16 h-12 rounded-lg overflow-hidden bg-[#292719] border border-[#E2DCCB] flex items-center justify-center flex-shrink-0">
+                              {prop.images[0]?.url ? (
+                                <Image
+                                  src={prop.images[0].url}
+                                  alt={prop.title}
+                                  fill
+                                  sizes="64px"
+                                  className="object-contain object-center"
+                                  referrerPolicy="no-referrer"
+                                />
+                              ) : (
+                                <Building className="w-4 h-4 text-[#E5D18A]" />
+                              )}
                             </div>
                             <div>
                               <Link

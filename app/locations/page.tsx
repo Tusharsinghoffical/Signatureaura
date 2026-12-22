@@ -1,13 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { MapPin, ArrowRight, Building, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_LOCATIONS } from '@/lib/data/sample-data';
-import { getOptimizedImageUrl, SHIMMER_BLUR_DATA_URL } from '@/lib/utils';
+import { getOptimizedImageUrl } from '@/lib/utils';
 
 export default function LocationsPage() {
   return (
@@ -37,18 +37,17 @@ export default function LocationsPage() {
               key={loc.id}
               className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-stone-900">
-                <Image
-                  src={getOptimizedImageUrl(loc.heroImage, 640, 75)}
-                  alt={loc.name}
-                  fill
-                  loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={SHIMMER_BLUR_DATA_URL}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#292719]">
+                {loc.heroImage && (
+                  <SmartPropertyImage
+                    src={getOptimizedImageUrl(loc.heroImage, 640, 75)}
+                    alt={loc.name}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    containerRatio={16 / 10}
+                    loading="lazy"
+                    hoverZoom
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute top-3 right-3 bg-white/20 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1 rounded">
                   {loc.avgPricePerSqFt}

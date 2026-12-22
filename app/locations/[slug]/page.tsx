@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
 import PropertyCard from '@/components/properties/PropertyCard';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_LOCATIONS, SAMPLE_PROPERTIES } from '@/lib/data/sample-data';
 
 export function generateStaticParams() {
@@ -72,15 +72,17 @@ export default async function LocationDetailPage({
         </div>
 
         {/* Hero Banner */}
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-stone-900 shadow-xl border border-[#E2DCCB] mb-12">
-          <Image
-            src={location.heroImage}
-            alt={location.name}
-            fill
-            priority
-            className="object-cover"
-            referrerPolicy="no-referrer"
-          />
+        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-[#292719] shadow-xl border border-[#E2DCCB] mb-12">
+          {location.heroImage && (
+            <SmartPropertyImage
+              src={location.heroImage}
+              alt={location.name}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              containerRatio={16 / 9}
+              priority
+              quality={85}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
           
           <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 text-white max-w-3xl">

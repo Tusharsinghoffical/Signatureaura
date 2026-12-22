@@ -1,8 +1,10 @@
 import { BusinessConfig } from '@/types/real-estate';
 
+export const BRAND_LOGO_URL = '/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4';
+
 export const BUSINESS_CONFIG: BusinessConfig = {
   companyName: "Signature Aura Pvt. Ltd.",
-  tagline: "Premier Luxury Real Estate Advisory & Living",
+  tagline: "MahaRERA-Verified 2 & 3 BHK Residences & Advisory",
   logoText: "SIGNATURE AURA DEVELOPERS",
   phoneNumber: "+91 88056 21111",
   phoneRaw: "+918805621111",
@@ -13,7 +15,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   state: "Maharashtra",
   pincode: "411021",
   reraRegistration: "",
-  announcementBarText: "Signature Aura™ MahaRERA Verified Residences in Pune (Baner-Sus), Nashik (Gangapur Road) & Panvel, Mumbai — ₹ 45L to ₹ 85L.",
+  announcementBarText: "MahaRERA-Verified 2 & 3 BHK Homes in Pune (Baner-Sus), Nashik (Gangapur Road) & Panvel, Mumbai — ₹ 45L to ₹ 85L.",
   businessHours: "Monday – Saturday: 9:30 AM – 7:30 PM IST (Sunday by VIP appointment)",
   googleMapsUrl: "https://maps.google.com/?q=Millennium+Towers+Baner+Sus+Road+Pune+411021",
   socials: {
@@ -25,7 +27,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
 };
 
 export function getWhatsAppLink(customMessage?: string, propertyTitle?: string, propertyUrl?: string): string {
-  let message = `Hello Signature Aura, I am interested in exploring properties with your advisory team.`;
+  let message = `Hello Signature Aura, I am interested in exploring your 2 & 3 BHK residences in Pune, Nashik, or Panvel (Mumbai).`;
   
   if (propertyTitle) {
     message = `Hello Signature Aura, I am interested in "${propertyTitle}". Could you share the detailed brochure, floor plans, and arrange a private site visit?`;
@@ -126,5 +128,5 @@ export function getSiteUrl(): string {
     return `https://${vercelUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}`;
   }
 
-  return 'https://signatureaura.com';
+  return 'https://www.signatureauradeveloper.com';
 }

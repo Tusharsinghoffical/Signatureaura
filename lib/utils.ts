@@ -10,7 +10,7 @@ export function cn(...inputs: ClassValue[]) {
  * Prevents massive 2400px / 5MB image downloads by requesting calibrated sizes & WebP/AVIF.
  */
 export function getOptimizedImageUrl(url: string | undefined | null, width = 800, quality = 75): string {
-  if (!url) return 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=75';
+  if (!url) return '';
   if (url.includes('images.unsplash.com')) {
     try {
       const u = new URL(url);

@@ -27,17 +27,15 @@ export interface AmenityOption {
 }
 
 export const LUXURY_AMENITIES: AmenityOption[] = [
-  { id: 'sea_view', label: 'Arabian Sea View', keywords: ['sea', 'view', 'ocean', 'bay'] },
-  { id: 'pool', label: 'Private Plunge Pool', keywords: ['pool', 'plunge', 'jacuzzi', 'swimming'] },
-  { id: 'elevator', label: 'Private Elevator', keywords: ['elevator', 'lift'] },
-  { id: 'concierge', label: '24/7 White-Glove Concierge', keywords: ['concierge', 'security', 'butler', 'white-glove'] },
-  { id: 'marble', label: 'Italian Marble Flooring', keywords: ['marble', 'statuario', 'italian'] },
-  { id: 'ev_charging', label: 'EV Charging Bays', keywords: ['ev', 'charging', 'electric'] },
-  { id: 'wine_cellar', label: 'Wine Cellar & Bar', keywords: ['wine', 'bar', 'cellar'] },
-  { id: 'helipad', label: 'Helipad Access', keywords: ['helipad'] },
-  { id: 'automation', label: 'Smart Home Automation', keywords: ['automation', 'smart', 'audio', 'bang'] },
-  { id: 'gym_spa', label: 'Private Gym & Spa', keywords: ['gym', 'gymnasium', 'fitness', 'spa'] },
-  { id: 'garden', label: 'Private Zen Garden / Deck', keywords: ['garden', 'terrace', 'zen', 'deck'] },
+  { id: 'clubhouse', label: 'Clubhouse & Indoor Games', keywords: ['clubhouse', 'indoor', 'lounge'] },
+  { id: 'pool', label: 'Swimming Pool', keywords: ['pool', 'splash', 'swimming'] },
+  { id: 'elevator', label: 'High-Speed Elevators', keywords: ['elevator', 'lift', 'otis'] },
+  { id: 'security', label: '24/7 CCTV Security', keywords: ['security', 'cctv', 'biometric'] },
+  { id: 'vastu', label: 'Vastu-Compliant Layouts', keywords: ['vastu', 'east-west'] },
+  { id: 'parking', label: 'Covered Parking', keywords: ['parking', 'podium', 'stilt'] },
+  { id: 'garden', label: 'Garden / Jogging Track', keywords: ['garden', 'jogging', 'podium', 'terrace'] },
+  { id: 'gym', label: 'Gymnasium & Fitness', keywords: ['gym', 'gymnasium', 'fitness', 'spa'] },
+  { id: 'backup', label: 'DG Power Backup', keywords: ['backup', 'dg'] },
 ];
 
 export interface FilterState {
@@ -73,22 +71,19 @@ export default function PropertyFilters({
   const [isExpandedFiltersOpen, setIsExpandedFiltersOpen] = useState(false);
 
   const cities = ['All Cities', 'Pune', 'Nashik', 'Panvel, Mumbai'];
-  const propertyTypes = ['All Types', 'Apartment', 'Penthouse', 'Villa', 'Independent Floor'];
-  
+  const propertyTypes = ['All Types', 'Apartment'];
+
   const bedroomOptions: { label: string; value: number | 'all' }[] = [
     { label: 'Any BHK', value: 'all' },
     { label: '2 BHK', value: 2 },
     { label: '3 BHK', value: 3 },
-    { label: '4 BHK', value: 4 },
-    { label: '5+ BHK', value: 5 }
   ];
 
   const pricePresets: { label: string; value: FilterState['pricePreset'] }[] = [
-    { label: 'All Budgets (₹40L–₹90L)', value: 'all' },
-    { label: '₹40L – ₹55L', value: '40_55l' },
+    { label: 'All (₹45L–₹85L)', value: 'all' },
+    { label: '₹45L – ₹55L', value: '40_55l' },
     { label: '₹55L – ₹75L', value: '55_75l' },
-    { label: '₹75L – ₹90L', value: '75_90l' },
-    { label: 'Lease (< ₹1L/mo)', value: 'lease' },
+    { label: '₹75L – ₹85L', value: '75_90l' },
   ];
 
   const toggleAmenity = (amenityId: string) => {
@@ -128,8 +123,8 @@ export default function PropertyFilters({
             value={filters.searchQuery}
             onChange={(e) => onChange({ searchQuery: e.target.value })}
             suppressHydrationWarning
-            placeholder="Search by locality (Baner-Sus, Gangapur Road, New Panvel), property name, or keywords..."
-            className="w-full pl-10 pr-9 py-2.5 bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-none rounded-xl text-sm text-[#302D22] placeholder:text-stone-400 min-h-[44px]"
+            placeholder="Search Baner-Sus, Gangapur Road, New Panvel, or 2 / 3 BHK..."
+            className="w-full pl-10 pr-9 py-2.5 bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#706028] focus:outline-none rounded-xl text-base sm:text-sm text-[#302D22] placeholder:text-stone-400 min-h-[44px]"
           />
           {filters.searchQuery && (
             <button
@@ -146,36 +141,47 @@ export default function PropertyFilters({
         <div className="flex items-center gap-1 p-1 bg-[#FAF9F4] border border-[#E2DCCB] rounded-xl overflow-x-auto scrollbar-none flex-nowrap shrink-0">
           <button
             type="button"
-            onClick={() => onChange({ listingType: 'all' })}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[38px] ${
-              filters.listingType === 'all'
+            onClick={() => onChange({ listingType: 'all', city: 'All Cities' })}
+            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[40px] ${
+              filters.city === 'All Cities' && filters.listingType === 'all'
                 ? 'bg-[#292719] text-white shadow-xs font-semibold'
                 : 'text-[#777263] hover:text-[#302D22]'
             }`}
           >
-            All Portfolio
+            All Homes
           </button>
           <button
             type="button"
-            onClick={() => onChange({ listingType: 'buy' })}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[38px] ${
-              filters.listingType === 'buy'
+            onClick={() => onChange({ city: 'Pune', listingType: 'buy' })}
+            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[40px] ${
+              filters.city === 'Pune'
                 ? 'bg-[#292719] text-white shadow-xs font-semibold'
                 : 'text-[#777263] hover:text-[#302D22]'
             }`}
           >
-            Buy Residence
+            Pune
           </button>
           <button
             type="button"
-            onClick={() => onChange({ listingType: 'rent' })}
-            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[38px] ${
-              filters.listingType === 'rent'
+            onClick={() => onChange({ city: 'Nashik', listingType: 'buy' })}
+            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[40px] ${
+              filters.city === 'Nashik'
                 ? 'bg-[#292719] text-white shadow-xs font-semibold'
                 : 'text-[#777263] hover:text-[#302D22]'
             }`}
           >
-            Lease / Rent
+            Nashik
+          </button>
+          <button
+            type="button"
+            onClick={() => onChange({ city: 'Panvel, Mumbai', listingType: 'buy' })}
+            className={`px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap transition-all touch-manipulation min-h-[40px] ${
+              filters.city === 'Panvel, Mumbai'
+                ? 'bg-[#292719] text-white shadow-xs font-semibold'
+                : 'text-[#777263] hover:text-[#302D22]'
+            }`}
+          >
+            Panvel
           </button>
         </div>
 
@@ -249,10 +255,10 @@ export default function PropertyFilters({
         </div>
 
         {/* Price Presets */}
-        <div className="hidden sm:flex items-center gap-1 overflow-x-auto scrollbar-none py-1 flex-nowrap">
-          <span className="text-[10px] uppercase font-bold text-stone-500 tracking-wider shrink-0 pr-1 pl-2 border-l border-[#E2DCCB] flex items-center gap-1">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none py-1 flex-nowrap max-w-full">
+          <span className="text-[10px] uppercase font-bold text-stone-500 tracking-wider shrink-0 pr-1 sm:pl-2 sm:border-l border-[#E2DCCB] flex items-center gap-1">
             <IndianRupee className="w-3 h-3 text-[#C9A44C]" />
-            Price:
+            Budget:
           </span>
           {pricePresets.map((p) => (
             <button
@@ -261,9 +267,9 @@ export default function PropertyFilters({
               onClick={() => {
                 onChange({ pricePreset: p.value, minPriceCr: '', maxPriceCr: '' });
               }}
-              className={`touch-manipulation text-xs px-3 py-1.5 rounded-full transition-all shrink-0 min-h-[36px] ${
+              className={`touch-manipulation text-xs px-3 py-1.5 rounded-full transition-all shrink-0 min-h-[38px] ${
                 filters.pricePreset === p.value && !filters.minPriceCr && !filters.maxPriceCr
-                  ? 'bg-[#C9A44C] text-white font-medium shadow-xs'
+                  ? 'bg-[#C9A44C] text-[#292719] font-semibold shadow-xs'
                   : 'bg-[#FAF9F4] text-stone-700 hover:text-stone-900 border border-[#E2DCCB]'
               }`}
             >
@@ -368,7 +374,7 @@ export default function PropertyFilters({
           <div className="pt-2">
             <div className="flex items-center justify-between mb-2">
               <label className="block text-[11px] font-semibold text-[#777263] uppercase tracking-wider">
-                Filter by Luxury Amenities ({filters.selectedAmenities.length} selected)
+                Filter by Amenities ({filters.selectedAmenities.length} selected)
               </label>
               {filters.selectedAmenities.length > 0 && (
                 <button

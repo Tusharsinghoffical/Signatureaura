@@ -6,6 +6,7 @@ import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_PROJECTS } from '@/lib/data/sample-data';
 import { getWhatsAppLink } from '@/lib/config';
 
@@ -43,15 +44,22 @@ export default function ProjectsPage() {
                 className="bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition-all grid grid-cols-1 lg:grid-cols-12 group"
               >
                 {/* Image col */}
-                <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[280px] overflow-hidden bg-stone-900">
-                  <Image
-                    src={proj.heroImage}
-                    alt={proj.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                    referrerPolicy="no-referrer"
-                  />
+                <div className="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-[#292719] flex items-center justify-center">
+                  {proj.heroImage ? (
+                    <SmartPropertyImage
+                      src={proj.heroImage}
+                      alt={proj.title}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      containerRatio={4 / 3}
+                      quality={80}
+                      hoverZoom
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-2 text-[#E5D18A]/80 p-8 text-center">
+                      <Camera className="w-8 h-8 text-[#C9A44C]" />
+                      <span className="text-xs uppercase tracking-widest">Photo Coming Soon</span>
+                    </div>
+                  )}
                   <div className="absolute top-4 left-4 bg-[#292719]/80 text-[#C9A44C] text-xs font-medium uppercase tracking-wider px-3 py-1 rounded backdrop-blur-xs">
                     {proj.status}
                   </div>
@@ -100,7 +108,7 @@ export default function ProjectsPage() {
                             href={`/projects/${proj.slug}#project-work`}
                             className="text-[11px] font-semibold text-[#C9A44C] hover:text-[#302D22] transition-colors"
                           >
-                            View All {photoCount} Photos & {videoCount} Videos
+                            View All {photoCount} Photos{videoCount > 0 ? ` & ${videoCount} Videos` : ''}
                           </Link>
                         </div>
                         <div className="grid grid-cols-4 gap-2">
@@ -108,7 +116,7 @@ export default function ProjectsPage() {
                             <Link
                               key={item.id}
                               href={`/projects/${proj.slug}#project-work`}
-                              className="relative aspect-[4/3] rounded-lg overflow-hidden bg-stone-100 border border-[#E2DCCB] hover:border-[#C9A44C] transition-colors"
+                              className="relative aspect-[4/3] rounded-lg overflow-hidden bg-[#292719] border border-[#E2DCCB] hover:border-[#C9A44C] transition-colors"
                               title={item.title}
                             >
                               <Image
@@ -116,7 +124,7 @@ export default function ProjectsPage() {
                                 alt={item.title}
                                 fill
                                 sizes="140px"
-                                className="object-cover hover:scale-105 transition-transform duration-300"
+                                className="object-contain object-center hover:scale-105 transition-transform duration-300"
                                 referrerPolicy="no-referrer"
                               />
                             </Link>

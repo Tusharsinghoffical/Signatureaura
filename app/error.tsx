@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { RotateCcw, Home, AlertCircle, Phone } from 'lucide-react';
-import { BUSINESS_CONFIG } from '@/lib/config';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG } from '@/lib/config';
 
 export default function ErrorBoundary({
   error,
@@ -20,13 +20,14 @@ export default function ErrorBoundary({
   return (
     <div className="min-h-screen bg-[#FAF9F4] text-[#302D22] font-sans flex items-center justify-center p-4">
       <div className="bg-white border border-[#E2DCCB] rounded-3xl p-8 sm:p-12 shadow-sm max-w-xl w-full text-center space-y-6">
-        <div className="relative w-32 h-24 sm:w-36 sm:h-28 mx-auto overflow-hidden">
+        <div className="relative w-44 h-24 sm:w-52 sm:h-28 mx-auto bg-white overflow-hidden">
           <Image
-            src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg"
+            src={BRAND_LOGO_URL}
             alt="Signature Aura Developers"
             fill
-            sizes="(max-width: 640px) 128px, 144px"
-            className="object-cover object-center"
+            unoptimized
+            sizes="(max-width: 640px) 176px, 208px"
+            className="object-contain object-center mix-blend-multiply"
           />
         </div>
 

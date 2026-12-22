@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { Property } from '@/types/real-estate';
 import { createStoredSiteVisit, validateGenuineContact } from '@/lib/client-storage';
-import { createWhatsAppRedirectUrl, redirectToWhatsApp } from '@/lib/config';
+import { BRAND_LOGO_URL, createWhatsAppRedirectUrl, redirectToWhatsApp } from '@/lib/config';
 
 interface SiteVisitModalProps {
   isOpen: boolean;
@@ -122,7 +122,7 @@ export default function SiteVisitModal({
         <div className="mb-6 flex items-start gap-3.5">
           <div className="relative w-28 h-[60px] sm:w-32 sm:h-[68px] shrink-0 rounded-lg bg-white overflow-hidden border border-stone-200">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
+              src={BRAND_LOGO_URL}
               alt="Signature Aura Developers"
               fill
               unoptimized

@@ -26,7 +26,7 @@ const STATIC_KNOWLEDGE: KnowledgeChunk[] = [
     title: 'Signature Aura Pvt. Ltd. Overview & Head Office',
     category: 'Company',
     url: '/about',
-    content: `Signature Aura Pvt. Ltd. (Signature Aura™) is a Maharashtra-focused real estate development and advisory firm. Headquartered at Office No. 812, Millennium Towers, Near Nanaware Bridge, Baner-Sus, Pune 411021, Maharashtra. Phone: ${BUSINESS_CONFIG.phoneNumber}, Email: ${BUSINESS_CONFIG.email}. Operates exclusively across 3 core locations: Pune (Baner-Sus & Sus-Balewadi), Nashik (Gangapur Road), and Panvel, Mumbai (New Panvel & Panvel Expressway Corridor). Office hours: Monday to Saturday, 9:30 AM to 7:30 PM.`,
+    content: `Signature Aura Pvt. Ltd. (Signature Aura™) is a Maharashtra-focused real estate development and advisory firm. Headquartered at Office No. 812, Millennium Towers, Near Nanaware Bridge, Baner-Sus, Pune 411021, Maharashtra. Phone: ${BUSINESS_CONFIG.phoneNumber}, Email: ${BUSINESS_CONFIG.email}. Operates exclusively across 3 core locations: Pune (Baner-Sus), Nashik (Gangapur Road), and Panvel, Mumbai (New Panvel & Panvel Expressway Corridor). Office hours: Monday to Saturday, 9:30 AM to 7:30 PM.`,
     tags: ['company', 'headquarters', 'pune', 'nashik', 'panvel', 'mumbai', 'office', 'millennium towers', 'baner', 'sus', 'contact', 'hours']
   },
   {
@@ -73,7 +73,7 @@ const STATIC_KNOWLEDGE: KnowledgeChunk[] = [
     content: `Property transaction costs guide for Maharashtra (Pune, Nashik & Panvel, Mumbai):
 - Stamp Duty: Typically 5% to 7% of agreement value depending on municipal limits (PMC Pune, NMC Nashik, Panvel Municipal Corporation) plus 1% Metro Cess where applicable, and ₹30,000 or 1% registration charges.
 - Women Buyer Concession: Women homebuyers receive a 1% stamp duty concession on residential purchases in Maharashtra.
-- GST: Ready-to-move properties with Occupancy/Completion Certificate (OC/CC) — such as Aura Greens Nashik and Aura Courtyard Panvel — attract 0% GST. Under-construction properties attract 5% GST.`,
+- GST: Ready-to-move properties with Occupancy/Completion Certificate (OC/CC) — such as Aura Greens Nashik and Millennium Courtyard Panvel — attract 0% GST. Under-construction properties attract 5% GST.`,
     tags: ['stamp duty', 'registration', 'gst', 'tax', 'fees', 'costs', 'charges', 'metro cess', 'maharashtra', 'pune', 'nashik', 'panvel']
   },
   {
@@ -107,8 +107,8 @@ const STATIC_KNOWLEDGE: KnowledgeChunk[] = [
     category: 'Project',
     url: '/projects',
     content: `Signature Aura represents curated MahaRERA-verified residences across Pune, Nashik, and Panvel (Mumbai), priced between ₹ 45 Lakh and ₹ 85 Lakh:
-1. Signature Aura Baner (Baner-Sus, Pune): Modern 2 BHK residences starting ₹ 45 Lakh (MahaRERA: P52100049218) and Signature Aura Crest 3 BHK in Sus-Balewadi at ₹ 68 Lakh.
-2. Aura Sky Panvel & Aura Courtyard (Panvel, Mumbai): High-rise 2 BHK residences in New Panvel starting ₹ 58 Lakh – ₹ 85 Lakh near Navi Mumbai International Airport & Atal Setu (MahaRERA: P52000052341).
+1. Signature Aura Baner (Baner-Sus, Pune): Modern 2 BHK residences starting ₹ 45 Lakh (MahaRERA: P52100049218).
+2. Aura Sky Panvel & Millennium Courtyard (Panvel, Mumbai): High-rise 2 BHK residences in New Panvel starting ₹ 58 Lakh – ₹ 85 Lakh near Navi Mumbai International Airport & Atal Setu (MahaRERA: P52000052341).
 3. Aura Greens (Gangapur Road, Nashik): Ready-to-move 3 BHK homes at ₹ 52 Lakh with zero GST (MahaRERA: P51600046890).`,
     tags: ['projects', 'developments', 'signature aura baner', 'aura sky', 'panvel', 'nashik', 'gangapur road', 'baner', 'pune', 'mumbai', '2 bhk', '3 bhk']
   }

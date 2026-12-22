@@ -14,12 +14,16 @@ const KEYS = {
   SITE_VISITS: 'sa_site_visits_v1',
   DELETED_LEADS: 'sa_deleted_leads_v1',
   DELETED_VISITS: 'sa_deleted_visits_v1',
-  PROPERTIES: 'sa_properties_v2',
+  PROPERTIES: 'sa_properties_v10',
   SETTINGS: 'sa_settings_v1',
-  SAVED_PROPERTIES: 'sa_saved_ids_v1',
+  SAVED_PROPERTIES: 'aura_saved_properties',
+  LEGACY_SAVED_PROPERTIES: 'sa_saved_ids_v1',
   ADMIN_AUTH: 'sa_admin_auth_v1',
   LAST_SYNC_AT: 'sa_last_sync_at_v1',
 };
+
+export const SAVED_PROPERTIES_KEY = KEYS.SAVED_PROPERTIES;
+export const FAVORITES_UPDATED_EVENT = 'aura_favorites_updated';
 
 const STORAGE_EVENT = 'sa_storage_update';
 const BROADCAST_CHANNEL_NAME = 'sa_realtime_channel_v1';
@@ -775,7 +779,15 @@ export function getStoredProperties(): Property[] {
               highlightFeatures: seedMatch.highlightFeatures,
             }
           : {}),
-        images: seedMatch && seedMatch.images.length > (p.images?.length || 0) ? seedMatch.images : p.images,
+        images: (() => {
+          const validStored = Array.isArray(p.images)
+            ? p.images.filter((img) => img && typeof img.url === 'string' && img.url.trim().length > 0)
+            : [];
+          if (seedMatch && (validStored.length === 0 || seedMatch.images.length > validStored.length)) {
+            return seedMatch.images;
+          }
+          return validStored;
+        })(),
         agent:
           p.agent && p.agent.email?.toLowerCase() === 'aura@gmail.com'
             ? { ...p.agent, email: BUSINESS_CONFIG.email }
@@ -868,9 +880,33 @@ export function getSavedPropertyIds(): string[] {
   if (!isClient()) return [];
   try {
     const raw = localStorage.getItem(KEYS.SAVED_PROPERTIES);
-    return raw ? JSON.parse(raw) : [];
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    const legacy = localStorage.getItem(KEYS.LEGACY_SAVED_PROPERTIES);
+    if (legacy) {
+      const parsed = JSON.parse(legacy);
+      if (Array.isArray(parsed)) {
+        localStorage.setItem(KEYS.SAVED_PROPERTIES, JSON.stringify(parsed));
+        return parsed;
+      }
+    }
+    return [];
   } catch {
     return [];
+  }
+}
+
+export function setSavedPropertyIds(ids: string[]): void {
+  if (!isClient()) return;
+  try {
+    const unique = Array.from(new Set(ids));
+    localStorage.setItem(KEYS.SAVED_PROPERTIES, JSON.stringify(unique));
+    window.dispatchEvent(new Event(FAVORITES_UPDATED_EVENT));
+    notifyStorageChange({ key: KEYS.SAVED_PROPERTIES, action: 'set' });
+  } catch {
+    // Ignore localStorage quota/privacy errors
   }
 }
 
@@ -880,8 +916,7 @@ export function toggleSavedPropertyId(id: string): boolean {
     const current = getSavedPropertyIds();
     const isSaved = current.includes(id);
     const updated = isSaved ? current.filter((itemId) => itemId !== id) : [...current, id];
-    localStorage.setItem(KEYS.SAVED_PROPERTIES, JSON.stringify(updated));
-    notifyStorageChange({ key: KEYS.SAVED_PROPERTIES, action: 'toggle' });
+    setSavedPropertyIds(updated);
     return !isSaved;
   } catch {
     return false;

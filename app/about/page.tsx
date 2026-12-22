@@ -18,8 +18,9 @@ import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
-import { BUSINESS_CONFIG, getWhatsAppLink } from '@/lib/config';
-import { SAMPLE_TESTIMONIALS } from '@/lib/data/sample-data';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG } from '@/lib/config';
+import { SAMPLE_PROPERTIES, SAMPLE_TESTIMONIALS } from '@/lib/data/sample-data';
 
 export default function AboutPage() {
   const leadershipTeam = [
@@ -31,7 +32,7 @@ export default function AboutPage() {
       initials: 'RDP',
       market: 'Pune Prime Corridors',
       bio: 'Founding Partner at Signature Aura Pvt. Ltd., steering land parcel aggregations, institutional builder joint ventures, and marquee luxury residential developments across Baner, Sus, Balewadi, and Pune.',
-      photo: '/assets/team/rakesh-desale-patil.jpg',
+      photo: '',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -43,7 +44,7 @@ export default function AboutPage() {
       initials: 'UB',
       market: 'High-End Residential & Penthouses',
       bio: 'Partner at Signature Aura Pvt. Ltd., leading bespoke residential acquisitions, trophy penthouses, gated community villas, and high-net-worth investor advisory with impeccable fiduciary diligence.',
-      photo: '/assets/team/uma-bhandwalkar.jpg',
+      photo: '',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -55,7 +56,7 @@ export default function AboutPage() {
       initials: 'AB',
       market: 'Commercial & Institutional Assets',
       bio: 'Partner at Signature Aura Pvt. Ltd., overseeing corporate floor-plate leasing, Grade-A IT park investments, 30-year forensic title verifications, and statutory MahaRERA governance.',
-      photo: '/assets/team/akshay-bhote.jpg',
+      photo: '',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     },
@@ -67,7 +68,7 @@ export default function AboutPage() {
       initials: 'RB',
       market: 'NRI Wealth & Lifestyle Estates',
       bio: 'Partner at Signature Aura Pvt. Ltd., directing asset management, cross-border NRI investment advisory, client concierge protocols, and long-term portfolio appreciation strategies.',
-      photo: '/assets/team/rama-bhote.jpg',
+      photo: '',
       phone: BUSINESS_CONFIG.phoneRaw,
       email: BUSINESS_CONFIG.email,
     }
@@ -82,23 +83,11 @@ export default function AboutPage() {
         
         {/* Hero Section */}
         <section className="relative py-20 sm:py-24 bg-[#292719] text-[#FAF9F4] overflow-hidden">
-          <div className="absolute inset-0 opacity-25">
-            <Image
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75"
-              alt="Architectural facade"
-              fill
-              priority
-              quality={75}
-              sizes="100vw"
-              className="object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
 
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
             <div className="relative w-48 h-32 sm:w-60 sm:h-40 mb-6 rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-2xl">
               <Image
-                src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
+                src={BRAND_LOGO_URL}
                 alt="Signature Aura Developers"
                 fill
                 unoptimized
@@ -162,14 +151,36 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-[#F1EDE2] border border-[#E2DCCB]">
-              <Image
-                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
-                alt="Luxury property interior"
-                fill
-                className="object-cover"
-                referrerPolicy="no-referrer"
-              />
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl bg-[#292719] border border-[#E2DCCB] p-2.5">
+              <div className="grid grid-cols-2 grid-rows-2 gap-2.5 w-full h-full">
+                {SAMPLE_PROPERTIES.slice(0, 4).map((prop) => (
+                  <Link
+                    key={prop.id}
+                    href={`/properties/${prop.slug}`}
+                    className="group relative rounded-xl overflow-hidden bg-[#1F1D13] border border-[#413D28] hover:border-[#C9A44C] transition-colors"
+                  >
+                    {prop.images[0]?.url && (
+                      <SmartPropertyImage
+                        src={prop.images[0].url}
+                        alt={prop.title}
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        containerRatio={4 / 3}
+                        loading="lazy"
+                        hoverZoom
+                      />
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-2 left-2.5 right-2.5 text-white pointer-events-none">
+                      <span className="text-[10px] font-medium text-[#E5D18A] block truncate">
+                        {prop.location.city}
+                      </span>
+                      <span className="font-serif text-xs leading-tight line-clamp-1 block">
+                        {prop.title.split(' - ')[0]}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
 
           </div>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Home, Search, Building2, PhoneCall, ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { BRAND_LOGO_URL } from '@/lib/config';
 
 export default function NotFound() {
   return (
@@ -14,7 +15,7 @@ export default function NotFound() {
         <div className="bg-white border border-[#E2DCCB] rounded-3xl p-8 sm:p-14 shadow-sm space-y-6 w-full max-w-2xl">
           <div className="relative w-48 h-32 sm:w-56 sm:h-36 mx-auto bg-white overflow-hidden">
             <Image
-              src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=4"
+              src={BRAND_LOGO_URL}
               alt="Signature Aura Developers"
               fill
               unoptimized

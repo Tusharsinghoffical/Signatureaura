@@ -102,7 +102,7 @@ const INITIAL_MESSAGES: Message[] = [
 
 const QUICK_TOPICS = [
   { label: 'Pune (Baner)', query: 'Tell me about Signature Aura 2 BHK and 3 BHK properties in Pune' },
-  { label: 'Panvel, Mumbai', query: 'Show properties in Panvel Mumbai including Aura Sky and Aura Courtyard' },
+  { label: 'Panvel, Mumbai', query: 'Show properties in Panvel Mumbai including Aura Sky and Millennium Courtyard' },
   { label: 'Nashik Homes', query: 'Show 3 BHK property on Gangapur Road Nashik' },
   { label: 'Ready to Move', query: 'Which ready to move zero GST properties are available?' },
   { label: 'Title Audit', query: 'How does Signature Aura perform forensic 30-year title due diligence?' },
@@ -680,14 +680,14 @@ export default function PropertyAssistantModal({
                                 >
                                   <div className="flex items-start gap-2.5 min-w-0">
                                     {/* Property Thumbnail */}
-                                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-stone-200 shrink-0">
+                                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-[#292719] shrink-0">
                                       {thumbUrl ? (
                                         <Image
                                           src={thumbUrl}
                                           alt={prop.title}
                                           fill
                                           sizes="64px"
-                                          className="object-cover"
+                                          className="object-contain object-center"
                                           referrerPolicy="no-referrer"
                                         />
                                       ) : (
@@ -1041,14 +1041,14 @@ export default function PropertyAssistantModal({
                         key={prop.id}
                         className="bg-white border border-[#E2DCCB] rounded-xl overflow-hidden shadow-2xs hover:border-[#C9A44C]/60 transition-colors flex flex-col justify-between group"
                       >
-                        <div className="relative aspect-[16/9] w-full bg-stone-200 overflow-hidden">
+                        <div className="relative aspect-[16/9] w-full bg-[#292719] overflow-hidden">
                           {thumbUrl ? (
                             <Image
                               src={thumbUrl}
                               alt={prop.title}
                               fill
                               sizes="(max-width: 640px) 100vw, 440px"
-                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
                               referrerPolicy="no-referrer"
                             />
                           ) : (

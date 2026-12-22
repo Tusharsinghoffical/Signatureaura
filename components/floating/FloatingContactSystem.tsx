@@ -20,7 +20,11 @@ const PropertyAssistantModal = dynamic(
   { ssr: false }
 );
 
-export default function FloatingContactSystem() {
+export default function FloatingContactSystem({
+  hideMobileStack = false,
+}: {
+  hideMobileStack?: boolean;
+}) {
   const pathname = usePathname();
   const [isCallbackModalOpen, setIsCallbackModalOpen] = useState(false);
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
@@ -202,7 +206,7 @@ export default function FloatingContactSystem() {
       {/* =========================================================================
           MOBILE & TABLET FLOATING ACTION BUTTONS (Vertical Stack, Safe-area Aware)
          ========================================================================= */}
-      {!isChatModalOpen && !isCallbackModalOpen && (
+      {!isChatModalOpen && !isCallbackModalOpen && !hideMobileStack && (
         <aside 
           aria-label="Mobile quick actions" 
           className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-40 flex flex-col items-end gap-2.5 pointer-events-auto animate-in fade-in"
@@ -364,12 +368,10 @@ export default function FloatingContactSystem() {
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-white border border-[#E2DCCB] focus:border-[#706028] focus:outline-none px-3.5 py-2.5 rounded text-base sm:text-sm text-[#302D22]"
                     >
-                      <option value="">Select Range (₹ 40 Lakh – ₹ 90 Lakh)</option>
-                      <option value="₹ 40 Lakh – ₹ 55 Lakh">₹ 40 Lakh – ₹ 55 Lakh</option>
-                      <option value="₹ 55 Lakh – ₹ 70 Lakh">₹ 55 Lakh – ₹ 70 Lakh</option>
-                      <option value="₹ 70 Lakh – ₹ 85 Lakh">₹ 70 Lakh – ₹ 85 Lakh</option>
-                      <option value="₹ 85 Lakh – ₹ 90 Lakh">₹ 85 Lakh – ₹ 90 Lakh</option>
-                      <option value="Monthly Lease (₹ 45k – ₹ 85k / mo)">Monthly Lease (₹ 45k – ₹ 85k / mo)</option>
+                      <option value="">Select Range (₹ 45 Lakh – ₹ 85 Lakh)</option>
+                      <option value="₹ 45 Lakh – ₹ 55 Lakh">₹ 45 Lakh – ₹ 55 Lakh (2 BHK Pune / 3 BHK Nashik)</option>
+                      <option value="₹ 55 Lakh – ₹ 70 Lakh">₹ 55 Lakh – ₹ 70 Lakh (2 BHK Panvel / 3 BHK Pune)</option>
+                      <option value="₹ 70 Lakh – ₹ 85 Lakh">₹ 70 Lakh – ₹ 85 Lakh (High-Rise 2 BHK New Panvel)</option>
                     </select>
                   </div>
                 </div>

@@ -25,14 +25,17 @@ import {
   Send,
   Camera
 } from 'lucide-react';
-import { BUSINESS_CONFIG, getWhatsAppLink, createWhatsAppRedirectUrl, redirectToWhatsApp } from '@/lib/config';
+import { BRAND_LOGO_URL, BUSINESS_CONFIG, getWhatsAppLink, createWhatsAppRedirectUrl, redirectToWhatsApp } from '@/lib/config';
 import { createStoredLead, validateGenuineContact } from '@/lib/client-storage';
 import { SAMPLE_PROPERTIES, SAMPLE_PROJECTS, SAMPLE_LOCATIONS, SAMPLE_TESTIMONIALS } from '@/lib/data/sample-data';
 import PropertyCard from '@/components/properties/PropertyCard';
+import CostCalculator from '@/components/properties/CostCalculator';
+import CompareDrawer from '@/components/properties/CompareDrawer';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { getOptimizedImageUrl, SHIMMER_BLUR_DATA_URL } from '@/lib/utils';
 
 const FOUNDING_PARTNERS = [
@@ -44,7 +47,7 @@ const FOUNDING_PARTNERS = [
     initials: 'RDP',
     market: 'Pune Prime Corridors',
     bio: 'Founding Partner at Signature Aura Pvt. Ltd., steering land parcel aggregations, institutional builder joint ventures, and marquee luxury residential developments.',
-    photo: '/assets/team/rakesh-desale-patil.jpg',
+    photo: '',
   },
   {
     name: 'Uma Bhandwalkar',
@@ -54,7 +57,7 @@ const FOUNDING_PARTNERS = [
     initials: 'UB',
     market: 'High-End Residential & Penthouses',
     bio: 'Partner at Signature Aura Pvt. Ltd., leading bespoke residential acquisitions, trophy penthouses, gated community villas, and high-net-worth investor advisory.',
-    photo: '/assets/team/uma-bhandwalkar.jpg',
+    photo: '',
   },
   {
     name: 'Akshay Bhote',
@@ -64,7 +67,7 @@ const FOUNDING_PARTNERS = [
     initials: 'AB',
     market: 'Commercial & Institutional Assets',
     bio: 'Partner at Signature Aura Pvt. Ltd., overseeing corporate floor-plate leasing, Grade-A IT park investments, 30-year forensic title verifications, and statutory MahaRERA governance.',
-    photo: '/assets/team/akshay-bhote.jpg',
+    photo: '',
   },
   {
     name: 'Rama Bhote',
@@ -74,7 +77,7 @@ const FOUNDING_PARTNERS = [
     initials: 'RB',
     market: 'NRI Wealth & Lifestyle Estates',
     bio: 'Partner at Signature Aura Pvt. Ltd., directing asset management, cross-border NRI investment advisory, client concierge protocols, and long-term portfolio appreciation strategies.',
-    photo: '/assets/team/rama-bhote.jpg',
+    photo: '',
   }
 ];
 
@@ -92,7 +95,7 @@ export default function HomePage() {
     name: '',
     phone: '',
     email: '',
-    service: 'Buying Luxury Residential',
+    service: '2 BHK Residence (₹45L – ₹85L)',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -171,23 +174,21 @@ export default function HomePage() {
             3. HERO SECTION WITH EDITORIAL REAL ESTATE PHOTOGRAPHY & SEARCH
            ========================================================================= */}
         <section className="relative min-h-[85vh] min-h-[85dvh] lg:min-h-[88vh] lg:min-h-[88dvh] flex items-center justify-center overflow-hidden bg-[#292719]">
-          {/* Background Image with subtle cinematic dark overlay */}
+          {/* Background Photography */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75"
-              alt="Luxury residence oceanfront"
+              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
+              alt="Signature Aura Developers Luxury Residences"
               fill
               priority
-              fetchPriority="high"
-              quality={75}
+              quality={80}
+              sizes="100vw"
               placeholder="blur"
               blurDataURL={SHIMMER_BLUR_DATA_URL}
-              sizes="100vw"
-              className="object-cover object-center opacity-65"
+              className="object-cover object-center scale-105"
               referrerPolicy="no-referrer"
             />
-            {/* Elegant gradient overlay for text legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#292719] via-[#292719]/45 to-[#292719]/65" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#292719]/80 via-[#292719]/65 to-[#1F1D13]/90" />
           </div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-28 text-center flex flex-col items-center min-w-0">
@@ -196,7 +197,7 @@ export default function HomePage() {
             <div className="flex flex-col items-center gap-3 mb-5 sm:mb-7">
               <div className="relative w-40 h-[84px] sm:w-48 sm:h-[100px] md:w-56 md:h-[114px] rounded-2xl bg-white overflow-hidden ring-2 ring-[#C9A44C] shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
                 <Image
-                  src="/assets/aistudio/IMG-20261201-WA0019_2b6d8722.jpg?v=3"
+                  src={BRAND_LOGO_URL}
                   alt="Signature Aura Developers"
                   fill
                   unoptimized
@@ -207,7 +208,7 @@ export default function HomePage() {
               </div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-white/10 rounded-full border border-white/20 text-stone-200 text-[11px] sm:text-xs tracking-widest uppercase shadow-md">
                 <Sparkles className="w-3.5 h-3.5 text-[#E5D18A]" />
-                <span className="font-medium tracking-wider">Curated Indian Luxury Real Estate</span>
+                <span className="font-medium tracking-wider">MahaRERA Verified · ₹ 45L to ₹ 85L</span>
               </div>
             </div>
 
@@ -230,36 +231,26 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('buy')}
-                  className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
+                  className={`text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg whitespace-nowrap transition-all ${
                     activeTab === 'buy'
                       ? 'bg-[#292719] text-white shadow-xs'
                       : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
-                  Buy Residence
+                  2 & 3 BHK Homes
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('rent')}
-                  className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
-                    activeTab === 'rent'
-                      ? 'bg-[#292719] text-white shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                <a
+                  href="#emi-calculator"
+                  className="text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg whitespace-nowrap transition-all text-[#706028] hover:bg-[#F1EDE2] inline-flex items-center"
                 >
-                  Luxury Lease / Rent
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('commercial')}
-                  className={`text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-lg whitespace-nowrap transition-all ${
-                    activeTab === 'commercial'
-                      ? 'bg-[#292719] text-white shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
-                  }`}
+                  EMI & Stamp Duty
+                </a>
+                <Link
+                  href="/projects"
+                  className="text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg whitespace-nowrap transition-all text-stone-600 hover:text-stone-900 inline-flex items-center"
                 >
-                  Commercial & Offices
-                </button>
+                  Site Progress
+                </Link>
               </div>
 
               {/* Search Form Inputs */}
@@ -268,7 +259,7 @@ export default function HomePage() {
                 {/* Location Select */}
                 <div className="sm:col-span-4">
                   <label className="block text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
-                    City / Market
+                    City / Location
                   </label>
                   <div className="relative">
                     <MapPin className="w-4 h-4 text-[#C9A44C] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -285,10 +276,10 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Property Type Select */}
+                {/* Configuration Select */}
                 <div className="sm:col-span-4">
                   <label className="block text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
-                    Property Type
+                    Home Configuration
                   </label>
                   <div className="relative">
                     <Building className="w-4 h-4 text-[#C9A44C] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -297,13 +288,8 @@ export default function HomePage() {
                       onChange={(e) => setSelectedType(e.target.value)}
                       className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none pl-9 pr-3 py-2.5 min-h-[44px] rounded-lg text-base sm:text-sm text-[#302D22]"
                     >
-                      <option value="All Asset Types">All Asset Types</option>
-                      <option value="Penthouse">Sky Penthouse</option>
-                      <option value="Apartment">Luxury Apartment</option>
-                      <option value="Villa">Independent Villa</option>
-                      <option value="Independent Floor">Builder Floor</option>
-                      <option value="Grade-A Office">Grade-A Office</option>
-                      <option value="Retail Showroom">Retail Showroom</option>
+                      <option value="All Asset Types">All 2 & 3 BHK Homes</option>
+                      <option value="Apartment">MahaRERA Apartments</option>
                     </select>
                   </div>
                 </div>
@@ -359,10 +345,10 @@ export default function HomePage() {
                 Curated Portfolio
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1">
-                Featured Properties & Penthouses
+                Featured 2 & 3 BHK Residences
               </h2>
               <p className="text-sm text-stone-600 mt-2 max-w-xl">
-                Handpicked MahaRERA-verified residences across Pune, Nashik, and Panvel (Mumbai) offering prime connectivity, clear titles, and modern finishes.
+                MahaRERA-verified 2 & 3 BHK homes priced ₹ 45 Lakh to ₹ 85 Lakh across Pune, Nashik, and Panvel (Mumbai). Tap Compare on any card to review up to 3 homes side by side.
               </p>
             </div>
 
@@ -379,6 +365,10 @@ export default function HomePage() {
             {featuredProperties.map((prop) => (
               <PropertyCard key={prop.id} property={prop} viewMode="grid" />
             ))}
+          </div>
+
+          <div className="mt-14">
+            <CostCalculator id="emi-calculator" />
           </div>
         </section>
 
@@ -413,7 +403,7 @@ export default function HomePage() {
                     Pune IT Corridor Homes
                   </h3>
                   <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
-                    Smart 2 & 3 BHK MahaRERA residences near Baner High Street, Sus-Balewadi, and Hinjawadi IT Park.
+                    Smart 2 BHK MahaRERA residences near Baner High Street and Hinjawadi IT Park.
                   </p>
                 </div>
                 <div className="mt-5 pt-3 border-t border-[#E2DCCB] flex items-center justify-between text-xs text-[#777263]">
@@ -520,19 +510,18 @@ export default function HomePage() {
               <Link
                 key={loc.id}
                 href={`/locations/${loc.slug}`}
-                className="group relative h-80 rounded-xl overflow-hidden shadow-xs hover:shadow-xl transition-all"
+                className="group relative h-80 rounded-xl overflow-hidden bg-[#292719] shadow-xs hover:shadow-xl transition-all"
               >
-                <Image
-                  src={getOptimizedImageUrl(loc.heroImage, 640, 75)}
-                  alt={loc.name}
-                  fill
-                  loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={SHIMMER_BLUR_DATA_URL}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  referrerPolicy="no-referrer"
-                />
+                {loc.heroImage && (
+                  <SmartPropertyImage
+                    src={getOptimizedImageUrl(loc.heroImage, 640, 75)}
+                    alt={loc.name}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    containerRatio={1.2}
+                    loading="lazy"
+                    hoverZoom
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 
                 <div className="absolute top-4 right-4 bg-white/20 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1 rounded">
@@ -543,7 +532,7 @@ export default function HomePage() {
                   <span className="text-[10px] tracking-widest uppercase text-[#C9A44C] block mb-1">
                     {loc.state}
                   </span>
-                  <h3 className="font-serif text-2xl group-hover:text-[#706028] transition-colors">
+                  <h3 className="font-serif text-2xl group-hover:text-[#E5D18A] transition-colors">
                     {loc.name}
                   </h3>
                   <p className="text-xs text-stone-300 mt-1 line-clamp-1">
@@ -576,7 +565,7 @@ export default function HomePage() {
                   Landmark Developments
                 </h2>
                 <p className="text-sm text-stone-400 mt-2 max-w-xl">
-                  Exclusive access to pre-launch allocations, private penthouses, and architectural landmarks with global masterplanners.
+                  Direct developer allocations with live construction photos, walkthrough videos, and bank-approved home loan support.
                 </p>
               </div>
 
@@ -600,18 +589,22 @@ export default function HomePage() {
                     key={proj.id}
                     className="bg-[#363322] border border-[#413D28] hover:border-[#C9A44C]/60 rounded-xl overflow-hidden shadow-lg transition-all group flex flex-col justify-between"
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-stone-900">
-                      <Image
-                        src={getOptimizedImageUrl(proj.heroImage, 640, 75)}
-                        alt={proj.title}
-                        fill
-                        loading="lazy"
-                        placeholder="blur"
-                        blurDataURL={SHIMMER_BLUR_DATA_URL}
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                        referrerPolicy="no-referrer"
-                      />
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#292719] flex items-center justify-center">
+                      {proj.heroImage ? (
+                        <SmartPropertyImage
+                          src={getOptimizedImageUrl(proj.heroImage, 640, 75)}
+                          alt={proj.title}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          containerRatio={4 / 3}
+                          loading="lazy"
+                          hoverZoom
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center gap-2 text-[#E5D18A]/80 p-6 text-center">
+                          <Camera className="w-7 h-7 text-[#C9A44C]" />
+                          <span className="text-[11px] uppercase tracking-widest">Photo Coming Soon</span>
+                        </div>
+                      )}
                       <div className="absolute top-3 left-3 bg-[#292719]/80 text-[#C9A44C] text-[10px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs font-medium">
                         {proj.status}
                       </div>
@@ -627,7 +620,7 @@ export default function HomePage() {
                         <span className="text-xs text-[#C9A44C] block mb-1">
                           {proj.locality}, {proj.city}
                         </span>
-                        <h3 className="font-serif text-2xl text-white group-hover:text-[#706028] transition-colors">
+                        <h3 className="font-serif text-2xl text-white group-hover:text-[#E5D18A] transition-colors">
                           {proj.title}
                         </h3>
                         <p className="text-xs text-stone-400 mt-2 leading-relaxed">
@@ -652,7 +645,7 @@ export default function HomePage() {
                                 <Link
                                   key={item.id}
                                   href={`/projects/${proj.slug}#project-work`}
-                                  className="relative aspect-[4/3] rounded overflow-hidden bg-stone-900 border border-[#413D28] hover:border-[#C9A44C] transition-colors"
+                                  className="relative aspect-[4/3] rounded overflow-hidden bg-[#292719] border border-[#413D28] hover:border-[#C9A44C] transition-colors"
                                   title={item.title}
                                 >
                                   <Image
@@ -661,7 +654,7 @@ export default function HomePage() {
                                     fill
                                     loading="lazy"
                                     sizes="120px"
-                                    className="object-cover"
+                                    className="object-contain object-center"
                                     referrerPolicy="no-referrer"
                                   />
                                 </Link>
@@ -690,14 +683,14 @@ export default function HomePage() {
                         <div className="flex items-center gap-4">
                           <Link
                             href={`/projects/${proj.slug}`}
-                            className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#706028] flex items-center gap-1 transition-colors"
+                            className="text-xs font-semibold uppercase tracking-wider text-white group-hover:text-[#E5D18A] flex items-center gap-1 transition-colors"
                           >
                             <span>Project Dossier</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                           <Link
                             href={`/projects/${proj.slug}#project-work`}
-                            className="text-xs font-medium text-stone-300 hover:text-[#706028] transition-colors"
+                            className="text-xs font-medium text-stone-300 hover:text-[#E5D18A] transition-colors"
                           >
                             Project Work
                           </Link>
@@ -779,18 +772,36 @@ export default function HomePage() {
             
             {/* Left Image Collage */}
             <div className="lg:col-span-5 relative">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-stone-200">
-                <Image
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=75"
-                  alt="Signature Aura™ Corporate Real Estate Office"
-                  fill
-                  loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={SHIMMER_BLUR_DATA_URL}
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                  referrerPolicy="no-referrer"
-                />
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-[#292719] border border-[#E2DCCB] p-2.5">
+                <div className="grid grid-cols-2 grid-rows-2 gap-2.5 w-full h-full">
+                  {SAMPLE_PROPERTIES.slice(0, 4).map((prop) => (
+                    <Link
+                      key={prop.id}
+                      href={`/properties/${prop.slug}`}
+                      className="group relative rounded-xl overflow-hidden bg-[#1F1D13] border border-[#413D28] hover:border-[#C9A44C] transition-colors"
+                    >
+                      {prop.images[0]?.url && (
+                        <SmartPropertyImage
+                          src={getOptimizedImageUrl(prop.images[0].url, 480, 75)}
+                          alt={prop.title}
+                          sizes="(max-width: 1024px) 50vw, 22vw"
+                          containerRatio={4 / 5}
+                          loading="lazy"
+                          hoverZoom
+                        />
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+                      <div className="absolute bottom-2 left-2.5 right-2.5 text-white pointer-events-none">
+                        <span className="text-[10px] font-medium text-[#E5D18A] block truncate">
+                          {prop.location.city}
+                        </span>
+                        <span className="font-serif text-xs leading-tight line-clamp-1 block">
+                          {prop.title.split(' - ')[0]}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               {/* Floating quote card */}
@@ -816,12 +827,12 @@ export default function HomePage() {
                   Institutional Heritage & Corporate Trust
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl text-[#302D22] mt-1 leading-snug">
-                  The Gold Standard in Indian Luxury Real Estate Advisory
+                  Clear Titles, Direct Pricing & MahaRERA Transparency
                 </h2>
               </div>
 
               <p className="text-sm text-stone-600 leading-relaxed font-light">
-                Headquartered at Millennium Towers in Baner-Sus, Pune, Signature Aura Pvt. Ltd. operates on a foundational mandate: acquiring trophy residential and commercial real estate in India requires absolute transparency, forensic title scrutiny, and white-glove confidentiality.
+                Headquartered at Millennium Towers in Baner-Sus, Pune, Signature Aura Pvt. Ltd. helps homebuyers and families purchase verified 2 & 3 BHK residences (₹ 45 Lakh – ₹ 85 Lakh) with complete legal verification, direct developer pricing, and real construction updates.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
@@ -832,17 +843,17 @@ export default function HomePage() {
                     <h4 className="font-medium text-sm text-[#302D22]">Forensic Title Diligence</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Every residential and commercial asset undergoes stringent RERA verification and 30-year search report auditing before presentation.
+                    Every home undergoes MahaRERA verification and 30-year title search auditing before presentation.
                   </p>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <Key className="w-5 h-5 text-[#C9A44C]" />
-                    <h4 className="font-medium text-sm text-[#302D22]">Private Off-Market Dossiers</h4>
+                    <h4 className="font-medium text-sm text-[#302D22]">Zero Brokerage & Loan Help</h4>
                   </div>
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Access to high-profile penthouses and historical estates sold privately without public listings or media exposure.
+                    Direct advisory pricing with assistance on home loan approvals, stamp duty, and registration.
                   </p>
                 </div>
 
@@ -1153,11 +1164,11 @@ export default function HomePage() {
                           onChange={(e) => setHomeContact({ ...homeContact, service: e.target.value })}
                           className="w-full bg-[#FAF9F4] border border-[#E2DCCB] focus:border-[#C9A44C] focus:outline-none px-3 py-2 rounded text-base sm:text-xs text-[#302D22]"
                         >
-                          <option value="Buying Luxury Residential">Buying Luxury Residential</option>
-                          <option value="Executive Rental / Lease">Executive Rental / Lease</option>
-                          <option value="Commercial & Office Leasing">Commercial & Office Leasing</option>
-                          <option value="Selling or Listing My Property">Selling / Listing My Property</option>
-                          <option value="NRI Investment Advisory">NRI Investment Advisory</option>
+                          <option value="2 BHK Residence (₹45L – ₹85L)">2 BHK Residence (₹45L – ₹85L)</option>
+                          <option value="3 BHK Residence (₹52L – ₹68L)">3 BHK Residence (₹52L – ₹68L)</option>
+                          <option value="Ready-to-Move Home (Nashik / Panvel)">Ready-to-Move Home (Nashik / Panvel)</option>
+                          <option value="Under-Construction Home (Pune / New Panvel)">Under-Construction Home (Pune / New Panvel)</option>
+                          <option value="Home Loan & Cost Sheet Assistance">Home Loan & Cost Sheet Assistance</option>
                         </select>
                       </div>
 
@@ -1196,6 +1207,9 @@ export default function HomePage() {
 
       {/* 18. Professional Footer */}
       <Footer />
+
+      {/* Side-by-side comparison bar & modal */}
+      <CompareDrawer properties={SAMPLE_PROPERTIES} />
 
       {/* Critical: 4. Floating Contact System (WhatsApp, Phone, Callback Modal, AI Chatbot) */}
       <FloatingContactSystem />

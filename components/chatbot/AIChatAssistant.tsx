@@ -300,7 +300,7 @@ We build high-performance, SEO-optimized web applications with modern architectu
 
 Headquartered at **Office No. 812, Millennium Towers, Baner-Sus, Pune**:
 
-• **Pune (Baner-Sus & Sus-Balewadi):** MahaRERA-verified 2 BHK & 3 BHK homes starting ₹ 45 Lakh – ₹ 68 Lakh.
+• **Pune (Baner-Sus):** MahaRERA-verified 2 BHK homes starting ₹ 45 Lakh.
 • **Panvel, Mumbai (New Panvel & Expressway Corridor):** High-rise & OC-ready 2 BHK residences from ₹ 58 Lakh – ₹ 85 Lakh near Navi Mumbai International Airport & Atal Setu.
 • **Nashik (Gangapur Road):** Spacious ready-to-move 3 BHK homes at ₹ 52 Lakh with zero GST.
 • **30-Year Forensic Title Due Diligence:** High-court advocate audited title search certificates prior to client earnest deposits.`,

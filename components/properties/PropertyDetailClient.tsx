@@ -23,15 +23,33 @@ import {
   Send,
   ChevronLeft,
   ChevronRight,
-  X
+  X,
+  Scale,
+  Calculator,
+  ImageIcon
 } from 'lucide-react';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
 import PropertyCard from '@/components/properties/PropertyCard';
+import CostCalculator from '@/components/properties/CostCalculator';
+import CompareDrawer from '@/components/properties/CompareDrawer';
 import SharePageButton from '@/components/common/SharePageButton';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_PROPERTIES } from '@/lib/data/sample-data';
+import {
+  calculateHomePurchaseCost,
+  formatIndianCurrency,
+  inferCityKey,
+  inferIsReadyToMove,
+} from '@/lib/calculators';
+import {
+  MAX_COMPARE_ITEMS,
+  getCompareSnapshot,
+  subscribeCompare,
+  toggleComparePropertyId,
+} from '@/lib/compare-storage';
 
 const SiteVisitModal = dynamic(
   () => import('@/components/properties/SiteVisitModal'),
@@ -41,15 +59,17 @@ import { getWhatsAppLink, createWhatsAppRedirectUrl, redirectToWhatsApp } from '
 import { Property } from '@/types/real-estate';
 import { createStoredLead, validateGenuineContact } from '@/lib/client-storage';
 
-const resolvePartnerPhoto = (name?: string, fallbackPhoto?: string) => {
-  if (!name) return fallbackPhoto || '/assets/team/rakesh-desale-patil.jpg';
-  const lower = name.toLowerCase();
-  if (lower.includes('rakesh')) return '/assets/team/rakesh-desale-patil.jpg';
-  if (lower.includes('uma')) return '/assets/team/uma-bhandwalkar.jpg';
-  if (lower.includes('akshay')) return '/assets/team/akshay-bhote.jpg';
-  if (lower.includes('rama')) return '/assets/team/rama-bhote.jpg';
-  return fallbackPhoto || '/assets/team/rakesh-desale-patil.jpg';
+const getInitials = (name?: string) => {
+  if (!name) return 'SA';
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
 };
+
+const resolvePartnerPhoto = (_name?: string, fallbackPhoto?: string) => fallbackPhoto || '';
 
 export default function PropertyDetailClient({ 
   slug, 
@@ -67,6 +87,34 @@ export default function PropertyDetailClient({
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isSiteVisitOpen, setIsSiteVisitOpen] = useState(false);
+  const [compareLimitMsg, setCompareLimitMsg] = useState(false);
+
+  const compareRaw = React.useSyncExternalStore(subscribeCompare, getCompareSnapshot, () => '[]');
+  const isCompared = React.useMemo(() => {
+    try {
+      return JSON.parse(compareRaw).includes(property.id);
+    } catch {
+      return false;
+    }
+  }, [compareRaw, property.id]);
+
+  const handleToggleCompare = () => {
+    const res = toggleComparePropertyId(property.id);
+    if (res.limitReached) {
+      setCompareLimitMsg(true);
+      setTimeout(() => setCompareLimitMsg(false), 2200);
+    }
+  };
+
+  const quickEmi = calculateHomePurchaseCost({
+    propertyPrice: property.price,
+    downPaymentPct: 20,
+    annualInterestRate: 8.65,
+    tenureYears: 20,
+    cityKey: inferCityKey(property.location.city),
+    isFemaleBuyer: false,
+    isReadyToMove: inferIsReadyToMove(property.availability),
+  });
 
   const handlePrevImage = useCallback(() => {
     setActiveImageIndex(prev => (prev === 0 ? property.images.length - 1 : prev - 1));
@@ -174,7 +222,21 @@ export default function PropertyDetailClient({
             <span className="text-[#302D22] font-medium truncate">{property.title}</span>
           </div>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleCompare}
+              aria-pressed={isCompared}
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors min-h-[36px] whitespace-nowrap ${
+                isCompared
+                  ? 'bg-[#F1EDE2] border-[#C9A44C] text-[#292719]'
+                  : 'bg-white border-[#E2DCCB] text-[#302D22] hover:border-[#C9A44C]'
+              }`}
+            >
+              {isCompared ? <Check className="w-3.5 h-3.5 text-[#706028]" /> : <Scale className="w-3.5 h-3.5 text-[#C9A44C]" />}
+              <span>{compareLimitMsg ? `Max ${MAX_COMPARE_ITEMS}` : isCompared ? 'Compared' : 'Compare'}</span>
+            </button>
+
             <SharePageButton
               title={property.title}
               text={`Explore ${property.title} at ${property.location.locality}, ${property.location.city} with Signature Aura Developers`}
@@ -187,53 +249,104 @@ export default function PropertyDetailClient({
 
         {/* 1. Large Image Gallery */}
         <section className="mb-10">
-          <div 
-            onClick={() => setIsLightboxOpen(true)}
-            className="group relative aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-[#292719] shadow-2xl border border-stone-800 cursor-zoom-in"
-          >
-            <Image
-              src={property.images[activeImageIndex]?.url || property.images[0]?.url}
-              alt={property.title}
-              fill
-              priority
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-102"
-              referrerPolicy="no-referrer"
-            />
-            
-            {/* Ambient vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 pointer-events-none" />
-
-            {/* Caption Overlay */}
-            <div className="absolute bottom-5 left-5 bg-[#292719]/85 backdrop-blur-md text-white text-xs px-4 py-2 rounded border border-white/10 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C]" />
-              <span>{property.images[activeImageIndex]?.caption || property.title}</span>
-            </div>
-
-            {/* Badges on Gallery */}
-            <div className="absolute top-5 left-5 flex gap-2">
-              <span className="bg-[#292719]/90 text-white text-xs px-3.5 py-1.5 rounded font-medium backdrop-blur-md border border-white/10">
-                For {property.listingType === 'buy' ? 'Sale' : 'Lease'}
-              </span>
-              {property.isFeatured && (
-                <span className="bg-gradient-to-r from-[#C9A44C] to-[#C9A44C] text-stone-950 font-bold text-xs px-3.5 py-1.5 rounded shadow-lg">
-                  Signature Trophy Listing
-                </span>
-              )}
-            </div>
-
-            {/* Expand / View All Photos Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsLightboxOpen(true);
-              }}
-              className="absolute bottom-5 right-5 bg-[#292719]/90 hover:bg-[#C9A44C] hover:text-stone-950 text-white text-xs font-semibold px-4 py-2 rounded-lg backdrop-blur-md border border-white/15 flex items-center gap-2 transition-all shadow-xl group-hover:border-[#C9A44C]"
+          {property.images.length > 0 ? (
+            <div 
+              onClick={() => setIsLightboxOpen(true)}
+              className="group relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[580px] w-full rounded-2xl overflow-hidden bg-[#292719] shadow-2xl border border-stone-800 cursor-zoom-in"
             >
-              <Maximize className="w-3.5 h-3.5" />
-              <span>Full Screen Gallery ({property.images.length})</span>
-            </button>
-          </div>
+              <SmartPropertyImage
+                src={property.images[activeImageIndex]?.url || property.images[0]?.url}
+                alt={property.title}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                containerRatio={16 / 9}
+                priority
+                quality={85}
+                hoverZoom
+              />
+              
+              {/* Ambient vignette (bottom edge only so full image remains bright & clear) */}
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
+
+              {/* Caption Overlay */}
+              <div className="absolute bottom-5 left-5 bg-[#292719]/85 backdrop-blur-md text-white text-xs px-4 py-2 rounded border border-white/10 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A44C]" />
+                <span>{property.images[activeImageIndex]?.caption || property.title}</span>
+              </div>
+
+              {/* Badges on Gallery */}
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span className="bg-[#292719]/90 text-white text-xs px-3 py-1.5 rounded font-medium backdrop-blur-md border border-white/10">
+                  {property.availability}
+                </span>
+                {property.isReraApproved && (
+                  <span className="bg-[#C9A44C] text-[#292719] font-semibold text-xs px-3 py-1.5 rounded shadow-md">
+                    MahaRERA Verified
+                  </span>
+                )}
+              </div>
+
+              {/* Previous / Next Navigation Arrows (when multiple images) */}
+              {property.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handlePrevImage();
+                    }}
+                    aria-label="Previous property photo"
+                    className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#292719]/80 hover:bg-[#C9A44C] text-white hover:text-[#292719] border border-white/20 flex items-center justify-center shadow-lg transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleNextImage();
+                    }}
+                    aria-label="Next property photo"
+                    className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#292719]/80 hover:bg-[#C9A44C] text-white hover:text-[#292719] border border-white/20 flex items-center justify-center shadow-lg transition-colors"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+
+              {/* Expand / View All Photos Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsLightboxOpen(true);
+                }}
+                className="absolute bottom-5 right-5 bg-[#292719]/90 hover:bg-[#C9A44C] hover:text-stone-950 text-white text-xs font-semibold px-4 py-2 rounded-lg backdrop-blur-md border border-white/15 flex items-center gap-2 transition-all shadow-xl group-hover:border-[#C9A44C]"
+              >
+                <Maximize className="w-3.5 h-3.5" />
+                <span>Full Screen Gallery ({property.images.length})</span>
+              </button>
+            </div>
+          ) : (
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[580px] w-full rounded-2xl overflow-hidden bg-[#F1EDE2] border border-[#E2DCCB] flex flex-col items-center justify-center p-6 text-center">
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span className="bg-[#292719]/90 text-white text-xs px-3 py-1.5 rounded font-medium">
+                  {property.availability}
+                </span>
+                {property.isReraApproved && (
+                  <span className="bg-[#C9A44C] text-[#292719] font-semibold text-xs px-3 py-1.5 rounded shadow-sm">
+                    MahaRERA Verified
+                  </span>
+                )}
+              </div>
+              <div className="w-16 h-16 rounded-full bg-white border border-[#E2DCCB] flex items-center justify-center mb-3">
+                <ImageIcon className="w-7 h-7 text-[#C9A44C]" />
+              </div>
+              <p className="font-serif text-xl text-[#302D22]">{property.title}</p>
+              <p className="text-xs text-[#777263] mt-1 uppercase tracking-widest">
+                Property photos coming soon
+              </p>
+            </div>
+          )}
 
           {/* Thumbnail Strip */}
           {property.images.length > 1 && (
@@ -242,18 +355,19 @@ export default function PropertyDetailClient({
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-28 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all ${
-                    activeImageIndex === idx ? 'border-[#C9A44C] ring-2 ring-[#C9A44C]/40 scale-102 shadow-md' : 'border-stone-200 opacity-70 hover:opacity-100 hover:border-stone-400'
+                  className={`relative w-28 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 bg-[#292719] transition-all ${
+                    activeImageIndex === idx ? 'border-[#C9A44C] ring-2 ring-[#C9A44C]/40 scale-102 shadow-md' : 'border-stone-200 opacity-75 hover:opacity-100 hover:border-stone-400'
                   }`}
                 >
                   <Image
                     src={img.url}
-                    alt={img.caption || `Thumbnail ${idx}`}
+                    alt={img.caption || `Thumbnail ${idx + 1}`}
                     fill
-                    className="object-cover"
+                    sizes="112px"
+                    className="object-contain object-center"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute bottom-1 right-1 bg-black/70 text-[10px] text-white px-1 rounded">
+                  <div className="absolute bottom-1 right-1 bg-black/75 text-[10px] text-white px-1 rounded">
                     {idx + 1}
                   </div>
                 </button>
@@ -292,22 +406,30 @@ export default function PropertyDetailClient({
               </div>
 
               {/* Price Callout */}
-              <div className="mt-6 flex flex-wrap items-baseline gap-4 pt-4 border-t border-[#E2DCCB]">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E2DCCB]">
                 <div>
-                  <span className="text-xs text-stone-500 uppercase tracking-wider block">Asking Price</span>
-                  <span className="font-serif text-3xl sm:text-4xl text-[#302D22] font-normal">
-                    {property.priceDisplay}
-                  </span>
+                  <span className="text-xs text-stone-500 uppercase tracking-wider block">Starting Price</span>
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <span className="font-serif text-3xl sm:text-4xl text-[#302D22] font-normal tabular-nums">
+                      {property.priceDisplay}
+                    </span>
+                    {property.pricePerSqFt > 0 && (
+                      <span className="text-xs text-[#777263] tabular-nums">
+                        ₹ {property.pricePerSqFt.toLocaleString('en-IN')} / sq.ft.
+                      </span>
+                    )}
+                  </div>
                 </div>
-                {property.pricePerSqFt > 0 && (
-                  <span className="text-xs text-stone-500">
-                    (₹ {property.pricePerSqFt.toLocaleString('en-IN')} / sq.ft.)
+
+                <a
+                  href="#property-emi-calculator"
+                  className="inline-flex items-center gap-2 bg-[#F1EDE2] hover:bg-[#E2DCCB] border border-[#E2DCCB] text-[#292719] px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors min-h-[42px]"
+                >
+                  <Calculator className="w-4 h-4 text-[#706028]" />
+                  <span className="tabular-nums">
+                    EMI est. <strong>{formatIndianCurrency(quickEmi.monthlyEmi)}/mo</strong>
                   </span>
-                )}
-                <div className="ml-auto flex items-center gap-1 text-xs text-emerald-700 font-medium bg-emerald-50 px-2.5 py-1 rounded">
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Immediate Availability</span>
-                </div>
+                </a>
               </div>
             </div>
 
@@ -412,12 +534,22 @@ export default function PropertyDetailClient({
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {property.amenities.map((amenity, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 text-xs text-stone-800 p-2.5 bg-[#FAF9F4] border border-[#E2DCCB] rounded">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C9A44C] flex-shrink-0" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#C9A44C] shrink-0" />
                     <span>{amenity}</span>
                   </div>
                 ))}
               </div>
             </section>
+
+            {/* Pre-filled EMI, Stamp Duty & Cost Breakdown */}
+            <CostCalculator
+              id="property-emi-calculator"
+              initialPrice={property.price}
+              initialCity={property.location.city}
+              initialAvailability={property.availability}
+              propertyTitle={property.title}
+              compact
+            />
 
             {/* Google Maps Location & Nearby Facilities */}
             <section className="space-y-4">
@@ -461,14 +593,20 @@ export default function PropertyDetailClient({
             {/* Assigned Partner Profile */}
             <section className="bg-white border border-[#E2DCCB] rounded-xl p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="relative w-16 h-16 rounded-full overflow-hidden bg-stone-200 flex-shrink-0 border-2 border-[#C9A44C]/50 shadow-sm">
-                  <Image
-                    src={resolvePartnerPhoto(property.agent.name, property.agent.photo)}
-                    alt={property.agent.name}
-                    fill
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
+                <div className="relative w-16 h-16 rounded-full overflow-hidden bg-[#292719] flex-shrink-0 border-2 border-[#C9A44C]/60 shadow-sm flex items-center justify-center">
+                  {resolvePartnerPhoto(property.agent.name, property.agent.photo) ? (
+                    <Image
+                      src={resolvePartnerPhoto(property.agent.name, property.agent.photo)}
+                      alt={property.agent.name}
+                      fill
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="font-serif text-lg font-medium text-[#E5D18A] tracking-wider">
+                      {getInitials(property.agent.name)}
+                    </span>
+                  )}
                 </div>
                 <div>
                   <span className="text-[10px] font-semibold tracking-wider text-[#C9A44C] uppercase block">
@@ -690,10 +828,45 @@ export default function PropertyDetailClient({
       </main>
 
       <Footer />
-      <FloatingContactSystem />
+      <CompareDrawer
+        properties={SAMPLE_PROPERTIES}
+        bottomOffsetClass="bottom-[76px] md:bottom-5"
+      />
+      <FloatingContactSystem hideMobileStack />
+
+      {/* Mobile Sticky Conversion Action Bar (<= 10% viewport height, clean single row) */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2DCCB] px-3 py-2 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <div className="grid grid-cols-12 gap-2 items-center">
+          <a
+            href={`tel:${property.agent.phone}`}
+            aria-label="Call property advisor"
+            className="col-span-3 min-h-[46px] rounded-xl border border-[#E2DCCB] bg-[#FAF9F4] text-[#292719] text-xs font-semibold flex items-center justify-center gap-1"
+          >
+            <Phone className="w-4 h-4 text-[#706028]" />
+            <span>Call</span>
+          </a>
+          <a
+            href={whatsappDirectHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="col-span-4 min-h-[46px] rounded-xl bg-[#25D366] text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+          >
+            <MessageSquare className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsSiteVisitOpen(true)}
+            className="col-span-5 min-h-[46px] rounded-xl bg-[#292719] text-[#FAF9F4] text-xs font-semibold flex items-center justify-center gap-1.5"
+          >
+            <Calendar className="w-4 h-4 text-[#E5D18A]" />
+            <span>Book Visit</span>
+          </button>
+        </div>
+      </div>
 
       {/* Fullscreen Interactive Lightbox Modal */}
-      {isLightboxOpen && (
+      {isLightboxOpen && property.images.length > 0 && (
         <div 
           className="fixed inset-0 z-50 bg-[#292719]/95 backdrop-blur-xl flex flex-col justify-between p-3 sm:p-6 h-[100dvh] pb-safe animate-in fade-in duration-200"
           role="dialog"
@@ -790,17 +963,18 @@ export default function PropertyDetailClient({
                   <button
                     key={idx}
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-14 sm:w-16 h-10 sm:h-12 rounded overflow-hidden flex-shrink-0 border-2 transition-all ${
+                    className={`relative w-14 sm:w-16 h-10 sm:h-12 rounded overflow-hidden flex-shrink-0 border-2 bg-[#292719] transition-all ${
                       activeImageIndex === idx
                         ? 'border-[#C9A44C] scale-105 opacity-100 ring-2 ring-[#C9A44C]/50'
-                        : 'border-stone-800 opacity-50 hover:opacity-80'
+                        : 'border-stone-800 opacity-60 hover:opacity-90'
                     }`}
                   >
                     <Image
                       src={img.url}
-                      alt={img.caption || `Thumbnail ${idx}`}
+                      alt={img.caption || `Thumbnail ${idx + 1}`}
                       fill
-                      className="object-cover"
+                      sizes="64px"
+                      className="object-contain object-center"
                       referrerPolicy="no-referrer"
                     />
                   </button>

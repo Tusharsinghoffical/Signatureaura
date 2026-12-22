@@ -20,7 +20,8 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Expand
+  Expand,
+  Calculator
 } from 'lucide-react';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Navbar from '@/components/layout/Navbar';
@@ -28,8 +29,16 @@ import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
 import PropertyCard from '@/components/properties/PropertyCard';
 import PropertyFilters, { FilterState, LUXURY_AMENITIES } from '@/components/properties/PropertyFilters';
+import CostCalculator from '@/components/properties/CostCalculator';
+import CompareDrawer from '@/components/properties/CompareDrawer';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_PROPERTIES } from '@/lib/data/sample-data';
 import { Property } from '@/types/real-estate';
+import {
+  FAVORITES_UPDATED_EVENT,
+  SAVED_PROPERTIES_KEY,
+  setSavedPropertyIds,
+} from '@/lib/client-storage';
 
 interface ConstructionPhoto {
   id: string;
@@ -40,117 +49,41 @@ interface ConstructionPhoto {
   siteName: string;
 }
 
-const CONSTRUCTION_GALLERY: ConstructionPhoto[] = [
-  {
-    id: 'con-1',
-    url: '/assets/aistudio/Under-Construction_Residential_Building_03baacab.jpeg',
-    title: 'Multi-Storey RCC Superstructure & Scaffolding',
-    stage: 'RCC Superstructure',
-    location: 'Pune',
-    siteName: 'Baner-Sus, Pune'
-  },
-  {
-    id: 'con-2',
-    url: '/assets/aistudio/IMG-20261116-WA0067_7b815992.jpg',
-    title: 'Active Tower Construction with Safety Netting & Crane',
-    stage: 'Tower Elevation',
-    location: 'Pune',
-    siteName: 'Sus-Balewadi, Pune'
-  },
-  {
-    id: 'con-3',
-    url: '/assets/aistudio/IMG-20261116-WA0014_78fd81ee.jpg',
-    title: 'High-Rise Wing RCC Slab Casting & Tower Crane',
-    stage: 'High-Rise Casting',
-    location: 'Panvel, Mumbai',
-    siteName: 'New Panvel, Mumbai'
-  },
-  {
-    id: 'con-4',
-    url: '/assets/aistudio/lJXkgFsTot5Gz6J1N5znEaXgWoJU_Z2qxXqvOJwSG_HIcgsngImunx6rv_URMrxbZxYqSBTzeMzdRPza3rdSKjQaO_PtISE-KuBcZGiQosR-JFCDTvrx_qkldgJIHSf8SZnQXX5vGmA6lBP1yZu8chtzrn6vA4udlW-pYvK7e3B5-McTU1Jfrhlo6De7R0Bt_86163b9b.jpeg',
-    title: 'Tower Crane Concrete Bucket Hoisting & Upper Slab Pour',
-    stage: 'Concrete Pouring',
-    location: 'Panvel, Mumbai',
-    siteName: 'Panvel Expressway, Mumbai'
-  },
-  {
-    id: 'con-5',
-    url: '/assets/aistudio/Exterior_Plastering___Building_Structure_1a3b7057.jpeg',
-    title: 'Twin Wing Exterior Plastering & Architectural Primer',
-    stage: 'Exterior Finishing',
-    location: 'Pune',
-    siteName: 'Baner-Sus, Pune'
-  },
-  {
-    id: 'con-6',
-    url: '/assets/aistudio/RCC_Steel_Reinforcement_Workers_9f02dc24.jpeg',
-    title: 'Mivan Formwork & High-Grade TMT Steel Reinforcement',
-    stage: 'Steel & Formwork',
-    location: 'Pune',
-    siteName: 'Sus-Balewadi, Pune'
-  },
-  {
-    id: 'con-7',
-    url: '/assets/aistudio/RCC_Slab_Reinforcement___Electrical_Conduits_e0eb8e67.jpeg',
-    title: 'RCC Deck Rebar Mesh & Concealed Electrical Conduits',
-    stage: 'Slab & Conduits',
-    location: 'Panvel, Mumbai',
-    siteName: 'New Panvel, Mumbai'
-  },
-  {
-    id: 'con-8',
-    url: '/assets/aistudio/Civil_Engineer___Site_Inspection_aaea9e8b.jpeg',
-    title: 'Senior Civil Engineer On-Site Structural Quality Audit',
-    stage: 'Quality Audit',
-    location: 'Nashik',
-    siteName: 'Gangapur Road, Nashik'
-  },
-  {
-    id: 'con-9',
-    url: '/assets/aistudio/Indian_Workers___Brick_Masonry_7ecf27e6.jpeg',
-    title: 'Precision Red Clay Brick Masonry & Partition Walls',
-    stage: 'Brick Masonry',
-    location: 'Nashik',
-    siteName: 'Gangapur Road, Nashik'
-  },
-  {
-    id: 'con-10',
-    url: '/assets/aistudio/Scaffolding___Exterior_Plastering_5cc96a00.jpeg',
-    title: 'Double-Coat Waterproof Exterior Plastering & Balconies',
-    stage: 'Waterproof Plaster',
-    location: 'Nashik',
-    siteName: 'Gangapur Road, Nashik'
-  },
-  {
-    id: 'con-11',
-    url: '/assets/aistudio/Electrical_Conduit_Installation_a884ec25.jpeg',
-    title: 'Concealed FRLS Electrical Conduit & Ceiling Piping',
-    stage: 'MEP & Electrical',
-    location: 'Pune',
-    siteName: 'Baner-Sus, Pune'
-  },
-  {
-    id: 'con-12',
-    url: '/assets/aistudio/Plumbing___MEP_Installation_dc3058f5.jpeg',
-    title: 'Internal Wall Grooving & Concealed Plumbing Alignment',
-    stage: 'Plumbing & MEP',
-    location: 'Panvel, Mumbai',
-    siteName: 'Panvel Expressway, Mumbai'
-  }
-];
+const CONSTRUCTION_GALLERY: ConstructionPhoto[] = SAMPLE_PROPERTIES.flatMap((prop) =>
+  prop.images
+    .filter((img) => img && img.url)
+    .map((img, idx) => ({
+      id: `${prop.id}-img-${idx}`,
+      url: img.url,
+      title: img.caption || prop.title,
+      stage: prop.availability,
+      location: (
+        prop.location.city.includes('Panvel')
+          ? 'Panvel, Mumbai'
+          : prop.location.city.includes('Nashik')
+            ? 'Nashik'
+            : 'Pune'
+      ) as 'Pune' | 'Panvel, Mumbai' | 'Nashik',
+      siteName: prop.title,
+    }))
+);
 
 function getSavedSnapshot(): string {
   if (typeof window === 'undefined') return '[]';
-  return localStorage.getItem('aura_saved_properties') || '[]';
+  try {
+    return localStorage.getItem(SAVED_PROPERTIES_KEY) || '[]';
+  } catch {
+    return '[]';
+  }
 }
 
 function subscribeSaved(callback: () => void) {
   if (typeof window === 'undefined') return () => {};
   window.addEventListener('storage', callback);
-  window.addEventListener('aura_favorites_updated', callback);
+  window.addEventListener(FAVORITES_UPDATED_EVENT, callback);
   return () => {
     window.removeEventListener('storage', callback);
-    window.removeEventListener('aura_favorites_updated', callback);
+    window.removeEventListener(FAVORITES_UPDATED_EVENT, callback);
   };
 }
 
@@ -247,10 +180,7 @@ function PropertiesContent() {
   };
 
   const handleClearAllSaved = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('aura_saved_properties', JSON.stringify([]));
-      window.dispatchEvent(new Event('aura_favorites_updated'));
-    }
+    setSavedPropertyIds([]);
   };
 
   // Filter and sort properties
@@ -389,12 +319,12 @@ function PropertiesContent() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="font-serif text-3xl sm:text-4xl text-[#302D22]">
-                {activeTab === 'saved' ? 'My Saved Favorites' : 'Luxury Real Estate Portfolio'}
+                {activeTab === 'saved' ? 'My Saved Shortlist' : '2 & 3 BHK Residences (₹45L – ₹85L)'}
               </h1>
               <p className="text-xs sm:text-sm text-[#777263] mt-1 max-w-2xl font-light leading-relaxed">
-                {activeTab === 'saved' 
-                  ? 'Your private shortlisted portfolio. Heart residences to bookmark them for site visit bookings or partner consultation.'
-                  : 'Explore RERA-compliant residences with live on-site construction progress across Pune, Nashik, and Panvel, Mumbai.'}
+                {activeTab === 'saved'
+                  ? 'Your shortlisted MahaRERA homes. Compare up to 3 properties side by side or request a private site visit.'
+                  : 'Explore MahaRERA-verified 2 & 3 BHK homes across Pune (Baner-Sus), Nashik (Gangapur Road), and Panvel, Mumbai — with live site progress photos.'}
               </p>
             </div>
 
@@ -443,11 +373,19 @@ function PropertiesContent() {
             </button>
 
             <a
+              href="#emi-calculator"
+              className="touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] text-[#706028] hover:bg-[#F1EDE2]"
+            >
+              <Calculator className="w-4 h-4 text-[#C9A44C]" />
+              <span>EMI & Stamp Duty</span>
+            </a>
+
+            <a
               href="#construction-gallery"
               className="touch-manipulation text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 min-h-[44px] text-[#706028] hover:bg-[#F1EDE2]"
             >
               <HardHat className="w-4 h-4 text-[#C9A44C]" />
-              <span>Construction Gallery ({CONSTRUCTION_GALLERY.length})</span>
+              <span>Site Progress ({CONSTRUCTION_GALLERY.length})</span>
             </a>
           </div>
 
@@ -528,9 +466,13 @@ function PropertiesContent() {
           </div>
         )}
 
-        {/* =========================================================================
-            LIVE ON-SITE CONSTRUCTION PROGRESS & ENGINEERING GALLERY
-           ========================================================================= */}
+        {/* Interactive EMI & Maharashtra Stamp Duty Calculator */}
+        <div className="mt-14">
+          <CostCalculator id="emi-calculator" />
+        </div>
+
+        {/* Live Construction Gallery (hidden while empty) */}
+        {CONSTRUCTION_GALLERY.length > 0 && (
         <section
           id="construction-gallery"
           className="mt-16 pt-12 border-t border-[#E2DCCB] scroll-mt-24"
@@ -580,15 +522,15 @@ function PropertiesContent() {
                 className="group text-left bg-white border border-[#E2DCCB] hover:border-[#C9A44C] rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#C9A44C]"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#292719]">
-                  <Image
+                  <SmartPropertyImage
                     src={photo.url}
                     alt={photo.title}
-                    fill
-                    loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    containerRatio={4 / 3}
+                    loading="lazy"
+                    hoverZoom
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#292719]/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#292719]/75 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity pointer-events-none" />
                   <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] text-[#FAF9F4]">
                     <span className="font-medium truncate">{photo.stage}</span>
                     <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#292719]/70 border border-[#C9A44C]/50 text-[#E5D18A] shrink-0">
@@ -610,6 +552,7 @@ function PropertiesContent() {
             ))}
           </div>
         </section>
+        )}
 
       </main>
 
@@ -690,6 +633,7 @@ function PropertiesContent() {
       )}
 
       <Footer />
+      <CompareDrawer properties={properties} />
       <FloatingContactSystem />
     </div>
   );

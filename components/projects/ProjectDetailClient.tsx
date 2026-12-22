@@ -30,6 +30,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import FloatingContactSystem from '@/components/floating/FloatingContactSystem';
 import SharePageButton from '@/components/common/SharePageButton';
+import SmartPropertyImage from '@/components/common/SmartPropertyImage';
 import { SAMPLE_PROJECTS } from '@/lib/data/sample-data';
 import { createStoredLead, validateGenuineContact } from '@/lib/client-storage';
 import { getWhatsAppLink, createWhatsAppRedirectUrl, redirectToWhatsApp } from '@/lib/config';
@@ -58,19 +59,7 @@ export default function ProjectDetailClient({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeVideo, setActiveVideo] = useState<ProjectWorkVideo | null>(null);
 
-  // Fallback construction updates if not defined
-  const updates: ConstructionWorkUpdate[] = project.constructionGallery || [
-    {
-      id: 'work-1',
-      title: 'Active Scaffolding & Site Works',
-      category: 'masonry',
-      stage: 'On-Site Progress',
-      date: 'Live Updates',
-      description: 'Active superstructure and facade construction work underway on site.',
-      imageUrl: project.heroImage,
-      badge: 'Live Site'
-    }
-  ];
+  const updates: ConstructionWorkUpdate[] = project.constructionGallery || [];
 
   const videos: ProjectWorkVideo[] = project.constructionVideos || [];
 
@@ -189,16 +178,18 @@ export default function ProjectDetailClient({
         </div>
 
         {/* Hero Banner */}
-        <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] w-full rounded-2xl overflow-hidden bg-stone-900 shadow-xl border border-[#E2DCCB] mb-10">
-          <Image
-            src={project.heroImage}
-            alt={project.title}
-            fill
-            priority
-            className="object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+        <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[580px] w-full rounded-2xl overflow-hidden bg-[#292719] shadow-xl border border-[#E2DCCB] mb-10">
+          {project.heroImage && (
+            <SmartPropertyImage
+              src={project.heroImage}
+              alt={project.title}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              containerRatio={16 / 9}
+              priority
+              quality={85}
+            />
+          )}
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
           
           <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 bg-[#C9A44C] text-white text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full shadow-md">
@@ -456,14 +447,14 @@ export default function ProjectDetailClient({
                         className="group relative bg-[#FAF9F4] border border-[#E2DCCB] hover:border-[#C9A44C] rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col"
                       >
                         {/* Image Box */}
-                        <div className="relative aspect-[16/10] overflow-hidden bg-stone-900">
-                          <Image
+                        <div className="relative aspect-[4/3] overflow-hidden bg-[#292719]">
+                          <SmartPropertyImage
                             src={item.imageUrl}
                             alt={item.title}
-                            fill
                             sizes="(max-width: 768px) 100vw, 40vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                            referrerPolicy="no-referrer"
+                            containerRatio={4 / 3}
+                            quality={80}
+                            hoverZoom
                           />
                           
                           {/* Badge */}
@@ -508,6 +499,16 @@ export default function ProjectDetailClient({
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {!showVideosSection && filteredUpdates.length === 0 && (
+                <div className="rounded-xl border border-dashed border-[#E2DCCB] bg-[#FAF9F4] py-12 px-6 text-center">
+                  <Camera className="w-7 h-7 text-[#C9A44C] mx-auto mb-2.5" />
+                  <p className="font-serif text-lg text-[#302D22]">Site photos &amp; media coming soon</p>
+                  <p className="text-xs text-[#777263] mt-1">
+                    Updated project photography will be published here shortly.
+                  </p>
                 </div>
               )}
 
